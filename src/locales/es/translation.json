@@ -603,6 +603,289 @@
       "cta": "Ver el caso de IO"
     }
   },
+  "arte": {
+    "summary": {
+      "title": "Arte y automatización",
+      "dateRange": "nov 2025 - actualidad",
+      "description": "Una serie de mejoras al proceso de arte de marketing en Ben & Frank y Bombavista. Automaticé los pedidos, armé una biblioteca de autoservicio, desarrollé plugins para Figma y sumé una revisión de calidad automática.",
+      "role": [
+        "Product Design Chapter Lead",
+        "Diseño del proceso y desarrollo de las herramientas"
+      ],
+      "sector": "DesignOps, automatización, marketing, IA aplicada",
+      "team": "Yo, para los equipos de arte, marketing y visual merchandising"
+    },
+    "anchors": {
+      "context": {
+        "id": "contexto",
+        "label": "Contexto"
+      },
+      "ask": {
+        "id": "pedir-bien",
+        "label": "Pedir bien"
+      },
+      "library": {
+        "id": "servirse-solo",
+        "label": "Servirse solo"
+      },
+      "plugins": {
+        "id": "dejar-lo-repetitivo",
+        "label": "Dejar lo repetitivo"
+      },
+      "qa": {
+        "id": "revisar-antes-de-salir",
+        "label": "Revisar antes de salir"
+      },
+      "result": {
+        "id": "el-resultado",
+        "label": "El resultado"
+      }
+    },
+    "context": {
+      "title": "El contexto",
+      "intro": "Una campaña de lentes no es una pieza: son anuncios, correos, redes, pantallas y material de tienda, para dos marcas y tres países. Cada una empieza con un pedido y termina en una entrega que alguien tiene que revisar.",
+      "brands": {
+        "value": "2 marcas",
+        "desc": "Ben & Frank y Bombavista"
+      },
+      "countries": {
+        "value": "3 países",
+        "desc": "México, Colombia y Chile"
+      },
+      "areas": {
+        "value": "7 áreas",
+        "desc": "En cada campaña: visual merch, estrategia, ads, email, redes, web y pantallas"
+      },
+      "turn": "Entre una cosa y otra había mucho trabajo que no era diseñar: crear tareas, abrir carpetas, repetir formatos, buscar errores. Me propuse quitarle ese peso al equipo, paso por paso.",
+      "participationIntro": "Mi participación se centró en cuatro mejoras:",
+      "goToAlt": "Ir a {{title}}",
+      "bullets": [
+        {
+          "title": "1. Pedir bien.",
+          "description": "Una solicitud arma el proyecto completo."
+        },
+        {
+          "title": "2. Servirse solo.",
+          "description": "Templates y elementos listos para marketing y visual merchandising."
+        },
+        {
+          "title": "3. Dejar lo repetitivo.",
+          "description": "Dos plugins de Figma para las tareas más mecánicas."
+        },
+        {
+          "title": "4. Revisar antes de salir.",
+          "description": "Un QA automático que lee cada entrega."
+        }
+      ]
+    },
+    "ask": {
+      "title": "Pedir bien",
+      "body": "Todo empieza con una sola solicitud: marca, país, tipo de campaña y fecha de salida. Con eso, el sistema crea el proyecto en ClickUp, reparte las tareas a siete áreas, agrega los entregables que pide ese tipo de campaña y abre las carpetas en Drive.",
+      "formTitle": "Una solicitud",
+      "fields": [
+        {
+          "label": "Marca",
+          "value": "Ben & Frank"
+        },
+        {
+          "label": "País",
+          "value": "México"
+        },
+        {
+          "label": "Campaña",
+          "value": "Lanzamiento"
+        },
+        {
+          "label": "Salida",
+          "value": "28 de febrero"
+        }
+      ],
+      "areas": [
+        "Visual merch",
+        "Estrategia",
+        "Ads",
+        "Email",
+        "Redes",
+        "Web",
+        "Pantallas"
+      ],
+      "legendTasks": "Tareas y entregables en ClickUp",
+      "legendFolder": "Carpeta en Drive",
+      "datesIntro": "Las fechas también se calculan solas, contando hacia atrás desde la salida:",
+      "dates": [
+        "Material de tienda para imprimir",
+        "Textos de redes",
+        "Estrategia",
+        "Ads, email, web y pantallas",
+        "Junta de revisión",
+        "Salida"
+      ],
+      "datesUnit": "Días antes de la salida en que cada cosa debe estar lista.",
+      "status": "También ordené los status, para que cada pedido diga en qué va sin tener que preguntar."
+    },
+    "library": {
+      "title": "Servirse solo",
+      "body": "No todo pedido necesita a un diseñador. Armé una biblioteca en Figma con templates y elementos de marca que marketing y visual merchandising pueden usar por su cuenta.",
+      "tabsLabel": "Tipo de template",
+      "groups": {
+        "campaigns": {
+          "label": "Campañas",
+          "description": "Anuncios en todos sus formatos, aperturas y descuentos",
+          "alt": "Un mismo anuncio de descuentos en formato de story, de feed y cuadrado"
+        },
+        "email": {
+          "label": "Correo",
+          "description": "Newsletters y transaccionales",
+          "alt": "Cuatro templates de newsletter con el espacio de la foto marcado"
+        },
+        "web": {
+          "label": "Web",
+          "description": "Banners y popups",
+          "alt": "Templates de banner para escritorio y para celular"
+        },
+        "store": {
+          "label": "Tienda",
+          "description": "Imanes de precio, portacanvas, horarios y QR",
+          "alt": "Templates de portacanvas con precio y de letrero de horario"
+        },
+        "support": {
+          "label": "Apoyo",
+          "description": "Infografías y guías de formato",
+          "alt": "Templates de guía de exhibición para las tiendas de las dos marcas"
+        }
+      },
+      "note": "Templates reales de la biblioteca. Los cuadros grises marcan dónde va la foto."
+    },
+    "plugins": {
+      "title": "Dejar lo repetitivo",
+      "magnets": {
+        "title": "Creador de imanes",
+        "body": "Cada par de lentes en tienda lleva un imán con su modelo y su precio, y cambia según el país. El plugin lee la hoja de precios, genera los imanes, los acomoda en hojas A4 y entrega un PDF listo para imprenta. Si encuentra un precio en ceros o un modelo repetido, avisa.",
+        "tabsLabel": "País",
+        "tabs": {
+          "mx": "México",
+          "co": "Colombia",
+          "cl": "Chile"
+        },
+        "columns": {
+          "model": "Modelo",
+          "from": "Desde",
+          "graded": "Graduado"
+        },
+        "steps": {
+          "sheet": "Lee la hoja de precios",
+          "magnets": "Genera los imanes",
+          "print": "Arma el PDF para imprenta"
+        },
+        "note": "Precios de ejemplo. Lo que en México es graduación, en Colombia es fórmula y en Chile, receta."
+      },
+      "gif": {
+        "title": "FrameToGIF",
+        "body": "Convierte frames de Figma en GIF, WebP o video sin salir del archivo. Respeta las transiciones del prototipo, trabaja en lote y ajusta el peso al límite que se le pida.",
+        "frame": "Frame {{number}}",
+        "alt": "Los tres frames convertidos en una animación",
+        "features": [
+          "Respeta las transiciones del prototipo",
+          "Exporta por lotes",
+          "Se ajusta al peso que se le pida"
+        ]
+      }
+    },
+    "qa": {
+      "title": "Revisar antes de salir",
+      "body": "Quien entrega solo pega su link de Drive en la tarea, como siempre. De ahí en adelante, la revisión corre sola:",
+      "steps": [
+        {
+          "label": "Detecta",
+          "description": "La entrega en el comentario de ClickUp"
+        },
+        {
+          "label": "Descarga",
+          "description": "Las imágenes y videos de la carpeta"
+        },
+        {
+          "label": "Mide",
+          "description": "Formato, tamaño, color, zonas seguras, contraste y nombre"
+        },
+        {
+          "label": "Mira",
+          "description": "Claude lee la pieza: ortografía, modelos, palabras de cada país, tipografía y composición"
+        },
+        {
+          "label": "Responde",
+          "description": "En el mismo hilo, con un semáforo, la acción concreta y las imágenes marcadas"
+        },
+        {
+          "label": "Compara",
+          "description": "Con la entrega anterior: qué se corrigió y qué falta"
+        }
+      ],
+      "flagsTitle": "Qué suele advertir y qué cuida",
+      "exampleLabel": "Un caso real",
+      "protectsLabel": "Qué cuida",
+      "flags": [
+        {
+          "title": "Contraste y textos pequeños",
+          "example": "Etiquetas claras sobre una foto clara",
+          "protects": "Que se lea en un celular"
+        },
+        {
+          "title": "Nombre del archivo",
+          "example": "Falta plataforma, formato o campaña",
+          "protects": "Que cada pieza se encuentre y llegue a donde va"
+        },
+        {
+          "title": "Zonas seguras",
+          "example": "Texto debajo de los botones de una story",
+          "protects": "Que la interfaz no tape el mensaje"
+        },
+        {
+          "title": "Modelos",
+          "example": "Un nombre que no está en el catálogo",
+          "protects": "Que el cliente encuentre los lentes que vio"
+        },
+        {
+          "title": "Ortografía y precios",
+          "example": "«Agata» por «Ágata», «$1990» por «$1,990»",
+          "protects": "La credibilidad de la marca"
+        },
+        {
+          "title": "Composición",
+          "example": "Una patilla cortada o un sello sobre el titular",
+          "protects": "Que el producto sea el protagonista"
+        },
+        {
+          "title": "Formato y color",
+          "example": "Piezas de exterior en CMYK, no en RGB",
+          "protects": "Que el color salga como se diseñó"
+        },
+        {
+          "title": "Palabras de cada país",
+          "example": "«Gafas» en una pieza para México",
+          "protects": "Que suene a casa"
+        }
+      ],
+      "pieceNote": "Pieza dibujada para esta página, con errores a propósito. Las marcas van de lo más a lo menos frecuente.",
+      "value": "1 de cada 5",
+      "valueDesc": "salió en rojo, con algo que corregir o confirmar antes de publicarse",
+      "dotsAlt": "485 revisiones: 95 en rojo, 282 en amarillo y 108 en verde",
+      "levels": {
+        "red": "en rojo: errores que no deben publicarse",
+        "yellow": "en amarillo: sugiere, y arte decide",
+        "green": "en verde: lista para salir"
+      },
+      "caution": "Son 485 revisiones de piezas en sus primeras seis semanas. Lo que el modelo no ve con claridad, no lo reporta.",
+      "anecdote": "En una campaña, «fotocrómaticas» aparecía en seis piezas. En la siguiente entrega ya no estaba en ninguna."
+    },
+    "result": {
+      "title": "El resultado",
+      "body": "Menos vueltas para pedir, menos piezas desde cero y un segundo par de ojos en cada entrega.",
+      "chartTitle": "Tareas de marketing cerradas a tiempo",
+      "before": "Último trimestre de 2025",
+      "now": "Último trimestre de 2026",
+      "note": "Tareas con fecha límite en ClickUp, de todas las áreas de marketing, con un día de tolerancia. La mejora coincide con esta serie de cambios, pero no se debe solo a ella."
+    }
+  },
   "glue": {
     "summary": {
       "title": "GLUE y DesignOps",
@@ -790,7 +1073,10 @@
       "serversLabel": "Servidores (2 herramientas)",
       "plugins": {
         "projectSetter": {
-          "users": { "team": "Todo el equipo de UX", "count": "15 personas" },
+          "users": {
+            "team": "Todo el equipo de UX",
+            "count": "15 personas"
+          },
           "title": [
             "PROJECT",
             "SETTER"
@@ -812,7 +1098,10 @@
           ]
         },
         "plpFiller": {
-          "users": { "team": "Equipo de Search and Browse", "count": "4 personas" },
+          "users": {
+            "team": "Equipo de Search and Browse",
+            "count": "4 personas"
+          },
           "title": [
             "PLP",
             "FILLER"
@@ -829,7 +1118,10 @@
           ]
         },
         "frameReferencer": {
-          "users": { "team": "Equipo de herramientas internas", "count": "4 a 5 personas" },
+          "users": {
+            "team": "Equipo de herramientas internas",
+            "count": "4 a 5 personas"
+          },
           "title": [
             "FRAME",
             "REFERENCER"
@@ -1818,6 +2110,10 @@
       "title": "Topito Writer, la marca en boca de todos | Caso de estudio",
       "description": "Asistente de copy con IA que escribe con la voz de Ben & Frank y Bombavista desde Slack, Figma y Google Workspace."
     },
+    "arte": {
+      "title": "Arte y automatización | Caso de estudio",
+      "description": "Cómo automaticé pedidos, templates, tareas repetitivas y control de calidad en el arte de marketing de Ben & Frank y Bombavista."
+    },
     "glue": {
       "title": "GLUE y DesignOps | Caso de estudio",
       "description": "Como parte de la evolución del sistema de diseño en Liverpool, integramos herramientas de automatización, adoptamos variables de Figma y optimizamos la auditoría y administración del sistema."
@@ -2022,8 +2318,14 @@
         "desc": "Al entrar ya existían flujos como Login, registro N2 sencillo, perfilador, fondear cuenta, etc."
       },
       "highlights": {
-        "signups": { "value": "1,400", "desc": "registros en su primer fin de semana" },
-        "funded": { "value": "40%", "desc": "de las cuentas, fondeadas en su primer trimestre" }
+        "signups": {
+          "value": "1,400",
+          "desc": "registros en su primer fin de semana"
+        },
+        "funded": {
+          "value": "40%",
+          "desc": "de las cuentas, fondeadas en su primer trimestre"
+        }
       },
       "flowsToAdd": {
         "value": "8 flujos a sumar",

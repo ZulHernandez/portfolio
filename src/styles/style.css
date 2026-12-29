@@ -4218,6 +4218,1228 @@ footer img {
   font-weight: normal;
 }
 
+@keyframes arte-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem);
+  }
+}
+.arte-areas-figure {
+  flex-wrap: wrap;
+  max-width: 24rem;
+}
+
+.arte-request {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+}
+.arte-request .io-connector {
+  margin-top: 0;
+}
+@media (max-width: 860px) {
+  .arte-request {
+    flex-direction: column;
+  }
+}
+.arte-request__form {
+  box-sizing: border-box;
+  flex: none;
+  width: 34rem;
+  padding: 3rem;
+  border-radius: 2rem;
+  background-color: #ff2079;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .arte-request__form {
+    width: 100%;
+    padding: 24px;
+  }
+}
+.arte-request__form h3 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(2.8rem, 18px);
+  text-decoration: none;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .arte-request__form h3 {
+    font-size: max(3.36rem, 18px);
+  }
+}
+.arte-request__form dl {
+  margin: 2rem 0 0;
+}
+.arte-request__form dl div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+.arte-request__form dt {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .arte-request__form dt {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.arte-request__form dd {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .arte-request__form dd {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.arte-request__form dd {
+  margin: 0;
+  font-variant-numeric: lining-nums;
+}
+.arte-request__areas {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.6rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1200px) {
+  .arte-request__areas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .arte-request__areas {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}
+.arte-request__areas li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1rem;
+  animation: arte-in 0.4s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arte-request__areas li {
+    animation: none;
+  }
+}
+.arte-request__areas li {
+  color: #ff2079;
+}
+.arte-request__areas strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(2rem, 16px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-request__areas strong {
+    font-size: max(2.4rem, 16px);
+  }
+}
+.arte-request__areas span {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .arte-request__areas span {
+    font-size: max(1.68rem, 12px);
+  }
+}
+.arte-request__areas .is-legend {
+  justify-content: center;
+}
+
+.arte-countdown {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(100% - 12rem);
+  height: 27rem;
+  margin: 0 9rem 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+.arte-countdown::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  left: 0;
+  width: 100%;
+  height: 0.6rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #ffc7dd, #ff2079);
+}
+.arte-countdown li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.4rem;
+  position: absolute;
+  bottom: 50%;
+  left: calc(var(--at) * 100%);
+  box-sizing: border-box;
+  width: 17rem;
+  height: 50%;
+  padding: 0 0 3.6rem 1.4rem;
+  border-left: 0.2rem solid #ff2079;
+}
+.arte-countdown li::before {
+  content: "";
+  position: absolute;
+  bottom: -0.9rem;
+  left: -1rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background-color: #ff2079;
+}
+.arte-countdown li:nth-child(even) {
+  top: 50%;
+  bottom: auto;
+  justify-content: flex-start;
+  padding: 3.6rem 0 0 1.4rem;
+}
+.arte-countdown li:nth-child(even)::before {
+  top: -0.9rem;
+  bottom: auto;
+}
+.arte-countdown strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(4.8rem, 22px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-countdown strong {
+    font-size: max(5.76rem, 22px);
+  }
+}
+.arte-countdown strong {
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.arte-countdown span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .arte-countdown span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.arte-countdown span {
+  line-height: 1.25;
+}
+.arte-countdown .is-launch strong {
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .arte-countdown {
+    width: 100%;
+    height: 520px;
+    margin: 10px 0 40px;
+  }
+  .arte-countdown::before {
+    top: 0;
+    left: 8px;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #ffc7dd, #ff2079);
+  }
+  .arte-countdown li,
+  .arte-countdown li:nth-child(even) {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    top: calc(var(--at) * 100% - 16px);
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    padding: 0 0 0 32px;
+    border: none;
+  }
+  .arte-countdown li::before,
+  .arte-countdown li:nth-child(even)::before {
+    top: 8px;
+    bottom: auto;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+  }
+  .arte-countdown strong {
+    width: 40px;
+    font-size: 26px;
+  }
+}
+
+.arte-library {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4rem;
+  width: 100%;
+}
+.arte-library__stage {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: 480px;
+  padding: 3rem;
+  border-radius: 2rem;
+  background-color: #1e1e1e;
+}
+.arte-library__stage img {
+  animation: arte-in 0.4s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arte-library__stage img {
+    animation: none;
+  }
+}
+.arte-library__stage img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: -moz-max-content;
+  max-width: max-content;
+  max-height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  border-radius: 6px;
+}
+@media (max-width: 860px) {
+  .arte-library__stage {
+    justify-content: flex-start;
+    height: 320px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+  .arte-library__stage img {
+    flex: none;
+    height: 100%;
+    max-width: none;
+  }
+}
+.arte-library p {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(2.4rem, 18px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-library p {
+    font-size: max(2.88rem, 18px);
+  }
+}
+.arte-library p {
+  margin: 0;
+  text-align: center;
+}
+
+.arte-plugin-title {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(3.6rem, 22px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .arte-plugin-title {
+    font-size: max(4.32rem, 22px);
+  }
+}
+.arte-plugin-title {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.arte-flow {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4rem;
+  width: 100%;
+}
+.arte-flow .io-connector {
+  flex-basis: 2rem;
+  margin: 0 0 4rem;
+}
+.arte-flow figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+.arte-flow figure.is-paper {
+  flex: none;
+  width: 198px;
+}
+.arte-flow figcaption {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.8rem, 14px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-flow figcaption {
+    font-size: max(2.16rem, 14px);
+  }
+}
+.arte-flow figcaption {
+  text-align: center;
+}
+@media (max-width: 1400px) {
+  .arte-flow {
+    flex-direction: column;
+  }
+  .arte-flow .io-connector {
+    flex: none;
+    width: 0.4rem;
+    height: 4rem;
+    margin: 0;
+    background-image: linear-gradient(180deg, #ff2079 50%, transparent 50%);
+    background-size: 0.4rem 1.6rem;
+    animation-name: io-connector-move-vertical;
+  }
+  .arte-flow figure {
+    max-width: 100%;
+  }
+}
+
+.arte-sheet {
+  border-collapse: collapse;
+  background-color: #fff;
+}
+.arte-sheet th,
+.arte-sheet td {
+  padding: 1rem 1.2rem;
+  border: 1px solid #dcdfe3;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: left;
+}
+.arte-sheet th {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.5rem, 12px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-sheet th {
+    font-size: max(1.8rem, 12px);
+  }
+}
+.arte-sheet th {
+  background-color: #e3f1e6;
+}
+.arte-sheet td {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-sheet td {
+    font-size: max(1.92rem, 12px);
+  }
+}
+
+.arte-magnets {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.4rem;
+  max-width: 100%;
+}
+
+.arte-magnet {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  box-sizing: border-box;
+  width: 410px;
+  max-width: 100%;
+  min-height: 56px;
+  padding: 6px 14px;
+  background-color: #000;
+}
+@media (max-width: 560px) {
+  .arte-magnet {
+    padding: 6px 8px;
+  }
+}
+.arte-magnet div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding-right: 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.6);
+}
+.arte-magnet strong {
+  font: 700 20px/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.arte-magnet span {
+  font: 12px/1.4 "Hanken Grotesk", sans-serif;
+  color: #fff;
+  white-space: nowrap;
+}
+.arte-magnet p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+  padding-left: 12px;
+  white-space: nowrap;
+}
+.arte-magnet p span {
+  font-size: 14px;
+}
+.arte-magnet p b {
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .arte-magnet p {
+    padding-left: 8px;
+  }
+  .arte-magnet p span {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 560px) {
+  .arte-magnet div span {
+    font-size: 10px;
+  }
+}
+
+.arte-paper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 5px 7px;
+  box-sizing: border-box;
+  width: 198px;
+  height: 280px;
+  padding: 16px 14px;
+  background-color: #fff;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+}
+.arte-paper i {
+  height: 15px;
+  outline: 1px dashed #b3b3b3;
+  outline-offset: 1px;
+  background: linear-gradient(#fff, #fff) 5px 50%/20px 4px no-repeat, linear-gradient(#bbb, #bbb) 34px 4px/38px 2px no-repeat, linear-gradient(#bbb, #bbb) 34px 9px/42px 2px no-repeat, #000;
+}
+
+.arte-gif {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+}
+.arte-gif .io-connector {
+  flex-shrink: 0;
+  margin-top: 2rem;
+}
+@media (max-width: 860px) {
+  .arte-gif {
+    flex-direction: column;
+  }
+  .arte-gif .io-connector {
+    margin: 0;
+  }
+}
+.arte-gif figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.8rem;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.arte-gif figcaption {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .arte-gif figcaption {
+    font-size: max(1.68rem, 12px);
+  }
+}
+.arte-gif figcaption {
+  min-height: 2.6rem;
+}
+.arte-gif figcaption b {
+  padding: 0.3rem 1rem;
+  border-radius: 1rem;
+  background-color: #ff2079;
+  color: #fff;
+  font-weight: normal;
+}
+.arte-gif__frames {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.6rem;
+  flex: 3 1 0;
+}
+@media (max-width: 860px) {
+  .arte-gif__frames {
+    width: 100%;
+  }
+}
+.arte-gif .arte-gif__result {
+  flex: 1.5 1 0;
+}
+@media (max-width: 860px) {
+  .arte-gif .arte-gif__result {
+    flex: none;
+    width: 70%;
+  }
+}
+.arte-gif .arte-gif__result > div {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+}
+.arte-gif .arte-gif__result .arte-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  animation: arte-gif 4.5s infinite;
+}
+.arte-gif .arte-gif__result .arte-frame:nth-child(1) {
+  animation-delay: -4.5s;
+}
+.arte-gif .arte-gif__result .arte-frame:nth-child(2) {
+  animation-delay: -3s;
+}
+.arte-gif .arte-gif__result .arte-frame:nth-child(3) {
+  animation-delay: -1.5s;
+}
+.arte-gif .arte-gif__result .arte-frame strong {
+  font-size: max(3.6rem, 26px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arte-gif .arte-gif__result .arte-frame {
+    animation: none;
+  }
+}
+
+@keyframes arte-gif {
+  0% {
+    z-index: 2;
+    transform: translateX(100%);
+  }
+  9% {
+    z-index: 2;
+    transform: none;
+  }
+  33% {
+    z-index: 1;
+    transform: none;
+  }
+  43% {
+    z-index: 1;
+    transform: none;
+  }
+  44%, 100% {
+    z-index: 0;
+    transform: translateX(100%);
+  }
+}
+.arte-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.arte-frame strong {
+  font: 500 max(2.4rem, 14px)/1.1 "Hanken Grotesk", sans-serif;
+  color: #202020;
+}
+.arte-frame img {
+  width: 92%;
+  mix-blend-mode: multiply;
+}
+
+.arte-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .arte-features {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+.arte-features li {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.4rem;
+  color: #ff2079;
+}
+.arte-features span {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-features span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+
+.arte-qa {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8rem;
+  width: 100%;
+}
+@media (max-width: 1200px) {
+  .arte-qa {
+    gap: 5rem;
+  }
+}
+@media (max-width: 860px) {
+  .arte-qa {
+    flex-direction: column;
+    gap: 4rem;
+  }
+}
+.arte-qa__piece {
+  position: relative;
+  flex: none;
+  width: 320px;
+  margin: 44px 24px 0;
+}
+@media (max-width: 860px) {
+  .arte-qa__piece {
+    margin-inline: 0;
+  }
+}
+.arte-qa__file {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0 44px;
+}
+.arte-qa__file span {
+  font: 13px/1.4 ui-monospace, Consolas, monospace;
+  color: #4d4d4d;
+}
+.arte-qa__mark {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background-color: #4d4d4d;
+  color: #fff;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: 16px;
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease-in-out;
+}
+.arte-qa__mark::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.arte-qa__mark:hover, .arte-qa__mark.is-active {
+  background-color: #ff2079;
+}
+.arte-qa__mark.is-active {
+  box-shadow: 0 0 0 6px rgba(255, 32, 121, 0.3);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+.arte-qa__detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3rem;
+  flex: 1;
+  min-width: 0;
+  max-width: 64rem;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail {
+    width: 100%;
+    max-width: none;
+  }
+}
+.arte-qa__detail > div {
+  animation: arte-in 0.4s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arte-qa__detail > div {
+    animation: none;
+  }
+}
+.arte-qa__detail > div {
+  min-height: 30rem;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail > div {
+    min-height: 230px;
+  }
+}
+.arte-qa__detail h3 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(3.6rem, 22px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail h3 {
+    font-size: max(4.32rem, 22px);
+  }
+}
+.arte-qa__detail h3 {
+  margin: 1rem 0 2rem;
+}
+.arte-qa__detail dl {
+  margin: 0;
+}
+.arte-qa__detail dt {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.5rem, 12px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail dt {
+    font-size: max(1.8rem, 12px);
+  }
+}
+.arte-qa__detail dd {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(2.2rem, 16px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail dd {
+    font-size: max(2.64rem, 16px);
+  }
+}
+.arte-qa__detail dd {
+  margin: 0.2rem 0 1.6rem;
+  font-variant-numeric: lining-nums;
+}
+.arte-qa__detail ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arte-qa__detail button {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail button {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.arte-qa__detail button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.8rem 0;
+  border: none;
+  border-top: 1px solid #cccccc;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.arte-qa__detail button b {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 860px) {
+  .arte-qa__detail button b {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.arte-qa__detail button b {
+  min-width: 1em;
+  font-variant-numeric: lining-nums;
+}
+.arte-qa__detail button:hover, .arte-qa__detail button.is-active {
+  color: #ff2079;
+}
+
+.arte-story {
+  position: relative;
+  aspect-ratio: 9/16;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffd98a 0%, #ffe9bd 55%, #f6e3c2 100%);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+.arte-story > * {
+  position: absolute;
+}
+.arte-story__logo {
+  top: 34px;
+  left: 50%;
+  height: 13px;
+  transform: translateX(-50%);
+}
+.arte-story strong {
+  top: 112px;
+  left: 0;
+  width: 100%;
+  font: 500 36px/1.1 "Hanken Grotesk", sans-serif;
+  letter-spacing: -0.03em;
+  color: #202020;
+}
+.arte-story__badge {
+  top: 66px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background-color: #d7263d;
+  color: #fff;
+  font: 700 20px/1 "Hanken Grotesk", sans-serif;
+  transform: rotate(10deg);
+}
+.arte-story__photo {
+  top: 200px;
+  left: -58px;
+  width: 400px;
+  mix-blend-mode: multiply;
+}
+.arte-story em {
+  top: 376px;
+  left: 0;
+  width: 100%;
+  font: 500 24px/1.1 "Hanken Grotesk", sans-serif;
+  color: #202020;
+}
+.arte-story small {
+  top: 351px;
+  left: 58px;
+  font: 12px/1 "Hanken Grotesk", sans-serif;
+  color: #fff;
+}
+.arte-story p {
+  bottom: 28px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font: 500 17px/1.2 "Hanken Grotesk", sans-serif;
+  color: #202020;
+}
+.arte-story__ui {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  color: #fff;
+}
+.arte-story__ui span {
+  flex: 1;
+  padding: 11px 16px;
+  border: 1.5px solid #fff;
+  border-radius: 99px;
+  background-color: rgba(60, 50, 40, 0.55);
+  color: #fff;
+  font: 13px/1.2 "Hanken Grotesk", sans-serif;
+  text-align: left;
+}
+
+.arte-reviews {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+@media (max-width: 860px) {
+  .arte-reviews .topito-big strong {
+    font-size: clamp(40px, 12vw, 88px);
+  }
+}
+.arte-reviews svg {
+  display: block;
+  width: 100%;
+}
+.arte-reviews path.is-red {
+  fill: #e5383b;
+}
+.arte-reviews path.is-yellow {
+  fill: #f2b01e;
+}
+.arte-reviews path.is-green {
+  fill: #3fae5a;
+}
+.arte-reviews ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .arte-reviews ul {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
+.arte-reviews li {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.5rem;
+}
+.arte-reviews li strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(4.8rem, 22px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-reviews li strong {
+    font-size: max(5.76rem, 22px);
+  }
+}
+.arte-reviews li strong {
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.arte-reviews li::before {
+  content: "";
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+}
+.arte-reviews li.is-red::before {
+  background-color: #e5383b;
+}
+.arte-reviews li.is-yellow::before {
+  background-color: #f2b01e;
+}
+.arte-reviews li.is-green::before {
+  background-color: #3fae5a;
+}
+.arte-reviews li span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .arte-reviews li span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+
+.arte-clocks {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6rem;
+  width: 100%;
+}
+.arte-clocks > img {
+  width: 5rem;
+  transform: rotate(45deg);
+}
+@media (max-width: 860px) {
+  .arte-clocks {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .arte-clocks > img {
+    transform: rotate(135deg);
+  }
+}
+
+.arte-clock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.6rem;
+  color: #808080;
+}
+.arte-clock.is-now {
+  color: #ff2079;
+}
+.arte-clock svg {
+  width: 26rem;
+}
+@media (max-width: 860px) {
+  .arte-clock svg {
+    width: 200px;
+  }
+}
+.arte-clock svg line {
+  stroke: #4d4d4d;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.arte-clock__face {
+  fill: none;
+  stroke: #4d4d4d;
+  stroke-width: 5;
+}
+.arte-clock__fill {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 80;
+}
+.arte-clock .arte-clock__hand {
+  stroke-width: 6;
+}
+.arte-clock__pin {
+  fill: #4d4d4d;
+}
+.arte-clock strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(9rem, 22px);
+  text-decoration: none;
+  color: currentColor;
+}
+@media (max-width: 860px) {
+  .arte-clock strong {
+    font-size: max(10.8rem, 22px);
+  }
+}
+.arte-clock strong {
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+@media (max-width: 860px) {
+  .arte-clock strong {
+    font-size: 56px;
+  }
+}
+.arte-clock span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.8rem, 14px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .arte-clock span {
+    font-size: max(2.16rem, 14px);
+  }
+}
+
 #sumario,
 #summary {
   padding-top: 15rem;

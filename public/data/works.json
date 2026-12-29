@@ -59,6 +59,35 @@
    "featured": false
   },
   {
+    "slug": "arte",
+    "title": {
+      "en": "Art and automation",
+      "es": "Arte y automatización"
+    },
+    "highlight": "automation",
+    "description": {
+      "en": "Automations, a library, Figma plugins and an AI review for the marketing art process",
+      "es": "Automatizaciones, biblioteca, plugins de Figma y revisión con IA para el proceso de arte de marketing"
+    },
+    "tags": {
+      "en": [
+        "DesignOps",
+        "Automation",
+        "AI"
+      ],
+      "es": [
+        "DesignOps",
+        "Automatización",
+        "IA"
+      ]
+    },
+    "company": "Galileo: Ben&Frank - Bombavista",
+    "startDate": "2025-11-01",
+    "endDate": null,
+    "hasDetail": true,
+    "featured": false
+  },
+  {
    "slug": "glue",
    "title": {
     "en": "GLUE & DesignOps",

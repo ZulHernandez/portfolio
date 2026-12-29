@@ -144,7 +144,8 @@ const edgeDistance = (point, { from, to }) => {
 	return Math.hypot(...sub(point, along(from, line, t)));
 };
 
-const encodePng = (pixels, size) => {
+// `channels`: 1 en grises, 3 a color.
+const encodePng = (pixels, size, channels) => {
 	const chunk = (type, data) => {
 		const body = Buffer.concat([Buffer.from(type, "latin1"), data]);
 		const out = Buffer.alloc(body.length + 8);
@@ -156,9 +157,11 @@ const encodePng = (pixels, size) => {
 	const header = Buffer.alloc(13);
 	header.writeUInt32BE(size, 0);
 	header.writeUInt32BE(size, 4);
-	header[8] = 8; // 8 bits, escala de grises
-	const rows = Buffer.alloc((size + 1) * size);
-	for (let y = 0; y < size; y++) pixels.copy(rows, y * (size + 1) + 1, y * size, (y + 1) * size);
+	header[8] = 8; // 8 bits por canal
+	header[9] = channels === 3 ? 2 : 0;
+	const row = size * channels;
+	const rows = Buffer.alloc((row + 1) * size);
+	for (let y = 0; y < size; y++) pixels.copy(rows, y * (row + 1) + 1, y * row, (y + 1) * row);
 	return Buffer.concat([
 		Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
 		chunk("IHDR", header),
@@ -173,12 +176,15 @@ const encodePng = (pixels, size) => {
  * (0 es un hueco transparente si el modelo usa `cutout` en worksAssets.ts), y
  * los colores en `smooth` quedan lisos: sin grano, orillas gastadas ni sombra.
  * `grain` cambia el grano de todo el modelo y `sizes`, los tamaños permitidos.
+ * Si `paint` devuelve [r, g, b] (de 0 a 1), ese punto va a color, sin sombra ni
+ * grano: es para imágenes, como lo que se ve en una pantalla, sobre piezas blancas.
+ * `detail` ({ color: veces }) da más pixeles a las piezas de ese color.
  */
-export const bakeTexture = (triangles, { density = DENSITY, smooth = [], grain = GRAIN, sizes = SIZES, paint } = {}) => {
+export const bakeTexture = (triangles, { density = DENSITY, smooth = [], grain = GRAIN, sizes = SIZES, detail = {}, paint } = {}) => {
 	const faces = findFaces(triangles);
 	let size;
 	for (;;) {
-		faces.forEach((face) => layOut(face, density));
+		faces.forEach((face) => layOut(face, density * (detail[face.triangles[0].color] ?? 1)));
 		size = sizes.find((option) => pack(faces, option));
 		if (size) break;
 		density *= 0.9;
@@ -186,7 +192,8 @@ export const bakeTexture = (triangles, { density = DENSITY, smooth = [], grain =
 	}
 
 	const floor = Math.min(...triangles.flatMap(({ corners }) => corners.map((corner) => corner[1])));
-	const pixels = Buffer.alloc(size * size, NEUTRAL);
+	const pixels = Buffer.alloc(size * size * 3, NEUTRAL);
+	let channels = 1;
 	for (const face of faces) {
 		const { color } = face.triangles[0];
 		const plain = smooth.includes(color);
@@ -228,9 +235,13 @@ export const bakeTexture = (triangles, { density = DENSITY, smooth = [], grain =
 					value += (noise(x, y) - 0.5) * 2 * grain - (blocked / RAYS) * CORNER_SHADOW;
 					if (worn) value += EDGE_LIGHT;
 				}
-				if (paint) value *= paint({ color, point });
-				const level = Math.round(((value * NEUTRAL) / 255) * (LEVELS - 1)) / (LEVELS - 1);
-				pixels[y * size + x] = Math.min(255, Math.max(0, Math.round(level * 255)));
+				const painted = paint ? paint({ color, point }) : 1;
+				if (Array.isArray(painted)) channels = 3;
+				for (let c = 0; c < 3; c++) {
+					const tone = Array.isArray(painted) ? painted[c] : (value * painted * NEUTRAL) / 255;
+					const level = Math.round(tone * (LEVELS - 1)) / (LEVELS - 1);
+					pixels[(y * size + x) * 3 + c] = Math.min(255, Math.max(0, Math.round(level * 255)));
+				}
 			}
 		}
 		for (const triangle of face.triangles) {
@@ -242,5 +253,6 @@ export const bakeTexture = (triangles, { density = DENSITY, smooth = [], grain =
 			]);
 		}
 	}
-	return { png: encodePng(pixels, size), size };
+	const data = channels === 3 ? pixels : Buffer.from(pixels.filter((_, i) => i % 3 === 0));
+	return { png: encodePng(data, size, channels), size };
 };
