@@ -77,6 +77,8 @@ export interface ExperienceData {
 export interface WorkEntry {
 	slug: string;
 	title: Bilingual;
+	/** Parte de title.en que va en cursiva en la miniatura para compartir. */
+	highlight?: string;
 	description: Bilingual;
 	tags: Bilingual<string[]>;
 	company: string;

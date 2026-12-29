@@ -54,6 +54,7 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			src: GLUEmodel,
 			background: "#d8caff",
 			textured: true,
+			view: { spin: 5.3, tilt: 0.6 },
 			palette: {
 				FAFBEF: "#e0119d",
 				"202020": "#46206e",

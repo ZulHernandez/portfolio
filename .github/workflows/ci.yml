@@ -39,3 +39,14 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Generate share thumbnails
+        run: npm run og
+
+      # Para poder verlas en la página de cada corrida antes de publicar.
+      - name: Keep thumbnails
+        uses: actions/upload-artifact@v4
+        with:
+          name: miniaturas
+          path: dist/og/
+          retention-days: 7

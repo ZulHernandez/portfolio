@@ -1,0 +1,119 @@
+@font-face {
+	font-family: Raleway;
+	font-weight: 600;
+	src: url(../assets/fonts/Raleway/Raleway-SemiBold.TTF);
+}
+@font-face {
+	font-family: Raleway;
+	font-weight: 800;
+	src: url(../assets/fonts/Raleway/Raleway-ExtraBold.TTF);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	position: relative;
+	width: 1200px;
+	height: 630px;
+	overflow: hidden;
+	background: radial-gradient(circle at 2px 2px, #ececec 1.8px, transparent 2.2px) 0 -10px / 24px 24px #fafafa;
+	color: #474747;
+	font: 800 80px/1.18 Raleway;
+}
+
+p {
+	color: #ff2079;
+	font-weight: 600;
+	font-size: 44px;
+	line-height: 1.25;
+}
+
+.photo {
+	position: absolute;
+	top: 100px;
+	left: 50px;
+	width: 430px;
+	border-radius: 50%;
+}
+
+.text {
+	position: absolute;
+	left: 530px;
+	width: 620px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+h2 {
+	font-size: 48px;
+}
+
+h1 {
+	font-size: inherit;
+	overflow-wrap: break-word;
+}
+
+.mosaic {
+	position: absolute;
+	top: 0;
+	left: 50px;
+	display: flex;
+	gap: 11px;
+}
+.mosaic div {
+	display: grid;
+	gap: 11px;
+	align-content: start;
+}
+.mosaic img {
+	display: block;
+	width: 136px;
+	height: 136px;
+	border-radius: 28px;
+	object-fit: cover;
+}
+
+.cover {
+	position: absolute;
+	top: 50px;
+	left: 50px;
+	width: 530px;
+	height: 530px;
+	border-radius: 28px;
+	object-fit: cover;
+}
+
+.project {
+	position: absolute;
+	top: 66px;
+	left: 630px;
+	width: 520px;
+}
+.project p {
+	margin-top: 8px;
+	font-size: 29px;
+	line-height: 1.22;
+}
+
+.tags {
+	position: absolute;
+	right: 50px;
+	bottom: 70px;
+	width: 520px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 12px;
+}
+.tags span {
+	padding: 12px 20px;
+	border-radius: 15px;
+	background: #4d4d4d;
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	line-height: 18px;
+}

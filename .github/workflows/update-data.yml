@@ -1,7 +1,7 @@
 name: Update experience data
 
-# Corre solo cuando el push toca public/data/ (dar de alta o editar un
-# trabajo/colaboración en experience.json) — sube nada más esa carpeta por
+# Corre solo cuando el push toca experience.json (dar de alta o editar un
+# trabajo/colaboración) — sube nada más public/data/ por
 # FTPS, sin instalar dependencias ni rehacer el build de la app. Tarda
 # segundos en vez de los ~3 minutos del deploy completo (deploy.yml).
 #
@@ -11,7 +11,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "public/data/**"
+      - "public/data/experience.json"
   workflow_dispatch: {}
 
 jobs:
