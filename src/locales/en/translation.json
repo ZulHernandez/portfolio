@@ -645,7 +645,7 @@
       "title": "Context",
       "intro": "An eyewear campaign is not one piece: it is ads, emails, social, screens and store material, for two brands and three countries. Each one starts with a request and ends in a delivery someone has to review.",
       "campaign": {
-        "caption": "The holiday campaign on the web, for both brands and in two formats.",
+        "caption": "The holiday campaign on the web, for both brands and in two formats. Public banners from benandfrank.com and bombavista.mx.",
         "alts": [
           "Ben & Frank holiday banner for desktop: six frames on a blue table and a line in Spanish for those still without a gift",
           "The same Ben & Frank banner for phones, with the frames on top and the text below",
@@ -769,18 +769,17 @@
       "title": "Drop the repetitive",
       "magnets": {
         "title": "Magnet maker",
-        "body": "Every pair of glasses in store has a magnet with its model and price, and it changes by country. The plugin reads the price sheet, generates the magnets, lays them out on A4 sheets and delivers a print-ready PDF. If it finds a zero price or a repeated model, it says so.",
-        "shotAlt": "Magnet maker plugin window: optical file loaded, country choice, magnet preview, A4 sheet measurements and two warnings, one for a zero price and one for a repeated model",
-        "tabsLabel": "Country",
+        "body": "Every pair of glasses in store has a magnet with its model and price, and it changes by brand and country. The plugin reads the price sheet, generates the magnets, lays them out on A4 sheets and delivers a print-ready PDF. If it finds a zero price or a repeated model, it says so.",
+        "shotAlt": {
+          "bf": "Magnet maker plugin window with a Ben & Frank file and {{country}} selected: magnet preview, heights and A4 sheet measurements",
+          "bv": "Magnet maker plugin window with a Bombavista file: blue magnet preview and A4 sheet measurements"
+        },
+        "tabsLabel": "Brand or country",
         "tabs": {
           "mx": "Mexico",
           "co": "Colombia",
-          "cl": "Chile"
-        },
-        "columns": {
-          "model": "Model",
-          "from": "From",
-          "graded": "Prescription"
+          "cl": "Chile",
+          "bv": "Bombavista"
         },
         "steps": {
           "sheet": "Reads the price sheet",
@@ -792,21 +791,19 @@
       "gif": {
         "title": "FrameToGIF",
         "body": "Turns Figma frames into GIF, WebP or video without leaving the file. It keeps the prototype’s transitions, works in batches and adjusts the weight to the limit you set.",
-        "framesShotAlt": "FrameToGIF window with three frames loaded and the options for format, time per frame and transition",
-        "previewShotAlt": "FrameToGIF window with the GIF preview, which weighs 972 KB to stay under the 1 MB limit",
-        "frame": "Frame {{number}}",
-        "frameAlts": [
-          "Ben & Frank holiday banner",
-          "Banner for Ben & Frank’s Frutilentes quiz",
-          "Bombavista’s Bombatoppings banner"
-        ],
-        "alt": "The three frames turned into an animation",
+        "framesAlt": "Six of the 16 frames of Ben & Frank’s Flip-On email: a man flips the sun lenses on his glasses up and down",
+        "shotAlt": "FrameToGIF window with the email preview: 16 frames in a 700 KB GIF, under the 1 MB limit",
+        "alt": "The Flip-On email, now animated: the man flips the sun lenses up and back down",
+        "steps": {
+          "frames": "Takes the email’s frames",
+          "plugin": "Animates them and adjusts the weight",
+          "result": "Delivers GIF, WebP or video"
+        },
         "features": [
           "Keeps the prototype’s transitions",
           "Exports in batches",
           "Fits the weight you ask for"
-        ],
-        "note": "Public banners from benandfrank.com and bombavista.mx."
+        ]
       }
     },
     "qa": {
@@ -839,12 +836,12 @@
         }
       ],
       "flagsTitle": "What it usually flags and what it protects",
-      "exampleLabel": "A real case",
+      "exampleLabel": "In this piece",
       "protectsLabel": "What it protects",
       "flags": [
         {
           "title": "Contrast and small text",
-          "example": "Light labels over a light photo",
+          "example": "The white “Clip-on Molina” label on a light background",
           "protects": "Reading it on a phone"
         },
         {
@@ -853,37 +850,38 @@
           "protects": "Finding each piece and sending it where it goes"
         },
         {
-          "title": "Safe zones",
-          "example": "Text under a story’s buttons",
-          "protects": "A message the interface doesn’t cover"
-        },
-        {
-          "title": "Models",
-          "example": "A name that isn’t in the catalog",
-          "protects": "Customers finding the glasses they saw"
-        },
-        {
-          "title": "Spelling and prices",
-          "example": "“Agata” for “Ágata”, “$1990” for “$1,990”",
-          "protects": "The brand’s credibility"
-        },
-        {
           "title": "Composition",
-          "example": "A cropped temple or a badge over the headline",
+          "example": "The badge covers “Molina” in the headline",
           "protects": "The product as the hero"
         },
         {
           "title": "Format and color",
-          "example": "Outdoor pieces in CMYK instead of RGB",
+          "example": "A digital piece in CMYK instead of RGB",
           "protects": "Color that comes out as designed"
         },
         {
           "title": "Each country’s words",
-          "example": "“Gafas” in a piece for Mexico",
+          "example": "“Gafas” in a piece for Mexico, where people say “lentes”",
           "protects": "Sounding local"
         }
       ],
-      "pieceNote": "Piece drawn for this page, with mistakes on purpose. The marks go from most to least frequent.",
+      "pieceAlt": "Ben & Frank piece with two clip-on frames on a blue background, the Spanish headline “Nuevas Gafas Maria y Molina” and an orange limited-time badge",
+      "pieceNote": "Sample piece, with mistakes on purpose.",
+      "othersTitle": "In other pieces it also checks",
+      "others": [
+        {
+          "title": "Safe zones",
+          "example": "Text under a story’s buttons"
+        },
+        {
+          "title": "Models",
+          "example": "A name that isn’t in the catalog"
+        },
+        {
+          "title": "Spelling and prices",
+          "example": "“Agata” for “Ágata”, “$1990” for “$1,990”"
+        }
+      ],
       "value": "1 in 5",
       "valueDesc": "came back red, with something to fix or confirm before publishing",
       "dotsAlt": "485 reviews: 95 red, 282 yellow and 108 green",

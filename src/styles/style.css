@@ -4637,72 +4637,9 @@ footer img {
   margin: 0;
 }
 
-.arte-plugin {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6rem;
-  width: 100%;
-  margin-top: 2rem;
-}
-.arte-plugin.is-reversed {
-  flex-direction: row-reverse;
-  gap: 4rem;
-}
-.arte-plugin__text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 3rem;
-  flex: 1 1 0;
-  min-width: 0;
-}
-.arte-plugin__windows {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 2rem;
-  flex: none;
-}
-.arte-plugin__windows .arte-window {
-  width: 320px;
-}
-.arte-plugin__windows .arte-window:last-child {
-  margin-top: 5rem;
-}
-@media (max-width: 1023px) {
-  .arte-plugin, .arte-plugin.is-reversed {
-    flex-direction: column;
-    gap: 4rem;
-  }
-  .arte-plugin__text {
-    flex: none;
-    width: 100%;
-  }
-}
-@media (max-width: 720px) {
-  .arte-plugin__windows {
-    width: 100%;
-  }
-  .arte-plugin__windows .arte-window {
-    width: 380px;
-  }
-  .arte-plugin__windows .arte-window:first-child {
-    display: none;
-  }
-  .arte-plugin__windows .arte-window:last-child {
-    margin-top: 0;
-  }
-}
-
 .arte-window {
-  flex: none;
   box-sizing: border-box;
-  width: 380px;
-  max-width: 100%;
+  width: 100%;
   overflow: hidden;
   border-radius: 12px;
   background-color: #fff;
@@ -4738,13 +4675,13 @@ footer img {
 .arte-flow {
   display: flex;
   flex-direction: row;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 2.4rem;
+  gap: 1.2rem;
   width: 100%;
 }
 .arte-flow .io-connector {
-  flex-basis: 2rem;
+  flex: 1 1 2rem;
   margin: 0 0 4rem;
 }
 .arte-flow figure {
@@ -4752,14 +4689,13 @@ footer img {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
-  flex: 0 1 auto;
-  min-width: 0;
+  gap: 1.8rem;
+  flex: none;
+  width: 280px;
   margin: 0;
 }
-.arte-flow figure.is-paper {
-  flex: none;
-  width: 198px;
+.arte-flow figure.is-window {
+  width: 340px;
 }
 .arte-flow figcaption {
   font-family: "Raleway-Bold", sans-serif;
@@ -4775,44 +4711,55 @@ footer img {
 .arte-flow figcaption {
   text-align: center;
 }
-@media (max-width: 1400px) {
+@media (max-width: 1300px) {
+  .arte-flow figure,
+  .arte-flow figure.is-window {
+    width: 28%;
+  }
+}
+@media (max-width: 860px) {
   .arte-flow {
     flex-direction: column;
+    gap: 20px;
   }
   .arte-flow .io-connector {
     flex: none;
-    width: 0.4rem;
-    height: 4rem;
+    height: 28px;
     margin: 0;
-    background-image: linear-gradient(180deg, #ff2079 50%, transparent 50%);
-    background-size: 0.4rem 1.6rem;
-    animation-name: io-connector-move-vertical;
   }
-  .arte-flow figure {
+  .arte-flow figure,
+  .arte-flow figure.is-window {
+    width: 280px;
     max-width: 100%;
   }
 }
 
 .arte-sheet {
+  width: 100%;
   border-collapse: collapse;
   background-color: #fff;
 }
 .arte-sheet th,
 .arte-sheet td {
-  padding: 1rem 1.2rem;
+  padding: 1rem 0.4rem;
   border: 1px solid #dcdfe3;
   font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+.arte-sheet th:first-child,
+.arte-sheet td:first-child {
+  padding-left: 0.8rem;
   text-align: left;
 }
 .arte-sheet th {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: max(1.5rem, 12px);
+  font-size: max(1.3rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .arte-sheet th {
-    font-size: max(1.8rem, 12px);
+    font-size: max(1.56rem, 12px);
   }
 }
 .arte-sheet th {
@@ -4820,60 +4767,61 @@ footer img {
 }
 .arte-sheet td {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: max(1.6rem, 12px);
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .arte-sheet td {
-    font-size: max(1.92rem, 12px);
+    font-size: max(1.68rem, 12px);
   }
 }
 
-.arte-magnets {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-  gap: 1.4rem;
-  max-width: 100%;
+.arte-print {
+  --magnet: #000;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
+  width: 100%;
+}
+.arte-print.is-bv {
+  --magnet: #233981;
+}
+
+.arte-paper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 6px 8px;
+  box-sizing: border-box;
+  width: 80%;
+  aspect-ratio: 210/297;
+  padding: 7%;
+  background-color: #fff;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+}
+.arte-paper i {
+  aspect-ratio: 6;
+  outline: 1px dashed #b3b3b3;
+  outline-offset: 1px;
+  background: linear-gradient(#fff, #fff) 8% 50%/24% 28% no-repeat, linear-gradient(#bbb, #bbb) 85% 25%/48% 14% no-repeat, linear-gradient(#bbb, #bbb) 92% 72%/54% 14% no-repeat, var(--magnet);
 }
 
 .arte-magnet {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 30cqw 1fr;
   align-items: center;
   box-sizing: border-box;
-  width: 410px;
-  max-width: 100%;
-  min-height: 56px;
-  padding: 6px 14px;
-  background-color: #000;
-}
-@media (max-width: 560px) {
-  .arte-magnet {
-    padding: 6px 8px;
-  }
-}
-.arte-magnet div {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-  padding-right: 8px;
-  border-right: 1px solid rgba(255, 255, 255, 0.6);
-}
-.arte-magnet strong {
-  font: 700 20px/1.1 Georgia, "Times New Roman", serif;
-  letter-spacing: -0.04em;
+  width: 100%;
+  aspect-ratio: 420/62;
+  margin-top: -22cqw;
+  background-color: var(--magnet);
+  box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.35);
   color: #fff;
+  font: 3.3cqw/1.35 "Hanken Grotesk", sans-serif;
 }
-.arte-magnet span {
-  font: 12px/1.4 "Hanken Grotesk", sans-serif;
-  color: #fff;
-  white-space: nowrap;
-}
+.arte-magnet div,
 .arte-magnet p {
   display: flex;
   flex-direction: column;
@@ -4881,194 +4829,108 @@ footer img {
   align-items: flex-start;
   gap: 0;
   margin: 0;
-  padding-left: 12px;
   white-space: nowrap;
 }
-.arte-magnet p span {
-  font-size: 14px;
+.arte-magnet div {
+  align-items: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.6);
 }
-.arte-magnet p b {
+.arte-magnet p {
+  padding-left: 3cqw;
+}
+.arte-magnet strong {
+  font: 700 5.4cqw/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.04em;
+}
+.arte-magnet span,
+.arte-magnet small {
+  color: inherit;
+  font: inherit;
+}
+.arte-magnet small {
+  font-size: 2.9cqw;
+}
+.arte-magnet b {
   font-weight: 700;
 }
-@media (max-width: 560px) {
-  .arte-magnet p {
-    padding-left: 8px;
-  }
-  .arte-magnet p span {
-    font-size: 10.5px;
-  }
+.arte-magnet.is-bv {
+  grid-template-columns: auto 1fr;
+  aspect-ratio: 268/45;
+  padding: 0 5cqw;
+  position: relative;
 }
-@media (max-width: 560px) {
-  .arte-magnet div span {
-    font-size: 10px;
-  }
+.arte-magnet.is-bv::before {
+  content: "";
+  position: absolute;
+  inset: 0.4cqw;
+  border: 1px solid #fff;
+  border-radius: 99px;
+}
+.arte-magnet.is-bv div {
+  align-items: flex-start;
+  border: none;
+}
+.arte-magnet.is-bv p {
+  align-items: flex-end;
+}
+.arte-magnet.is-bv strong {
+  font: 400 7cqw/1.1 "Hanken Grotesk", sans-serif;
+  letter-spacing: 0;
+}
+.arte-magnet.is-bv svg {
+  width: 8cqw;
+  fill: #fff;
+}
+.arte-magnet.is-bv b {
+  font-size: 6.6cqw;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.arte-magnet.is-bv small {
+  font-size: 2.8cqw;
 }
 
-.arte-paper {
+.arte-strip {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-content: start;
-  gap: 5px 7px;
-  box-sizing: border-box;
-  width: 198px;
-  height: 280px;
-  padding: 16px 14px;
-  background-color: #fff;
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+  gap: 10px;
+  width: 84%;
 }
-.arte-paper i {
-  height: 15px;
-  outline: 1px dashed #b3b3b3;
-  outline-offset: 1px;
-  background: linear-gradient(#fff, #fff) 5px 50%/20px 4px no-repeat, linear-gradient(#bbb, #bbb) 34px 4px/38px 2px no-repeat, linear-gradient(#bbb, #bbb) 34px 9px/42px 2px no-repeat, #000;
-}
-
-.arte-gif {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem;
-  width: 100%;
-}
-.arte-gif .io-connector {
-  flex-shrink: 0;
-  margin-top: 2rem;
-}
-@media (max-width: 860px) {
-  .arte-gif {
-    flex-direction: column;
-  }
-  .arte-gif .io-connector {
-    margin: 0;
-  }
-}
-.arte-gif figure {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 0.8rem;
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-}
-.arte-gif figure > img {
+.arte-strip img {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 1rem;
-}
-.arte-gif figcaption {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 0.8rem;
-  font-family: "Raleway-Bold", sans-serif;
-  font-size: max(1.4rem, 12px);
-  text-decoration: none;
-  color: #666666;
+  border-radius: 8px;
 }
 @media (max-width: 860px) {
-  .arte-gif figcaption {
-    font-size: max(1.68rem, 12px);
-  }
-}
-.arte-gif figcaption {
-  min-height: 2.6rem;
-}
-.arte-gif figcaption b {
-  padding: 0.3rem 1rem;
-  border-radius: 1rem;
-  background-color: #ff2079;
-  color: #fff;
-  font-weight: normal;
-}
-.arte-gif__frames {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: stretch;
-  gap: 1.6rem;
-  flex: 3 1 0;
-}
-@media (max-width: 860px) {
-  .arte-gif__frames {
+  .arte-strip {
+    grid-template-columns: repeat(3, 1fr);
     width: 100%;
   }
 }
-.arte-gif .arte-gif__result {
-  flex: 1.5 1 0;
-}
-@media (max-width: 860px) {
-  .arte-gif .arte-gif__result {
-    flex: none;
-    width: 70%;
-  }
-}
-.arte-gif .arte-gif__result > div {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
+
+.arte-result {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600/746;
   border-radius: 1.6rem;
   box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
 }
-.arte-gif .arte-gif__result > div img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
-  animation: arte-gif 4.5s infinite;
-}
-.arte-gif .arte-gif__result > div img:nth-child(1) {
-  animation-delay: -4.5s;
-}
-.arte-gif .arte-gif__result > div img:nth-child(2) {
-  animation-delay: -3s;
-}
-.arte-gif .arte-gif__result > div img:nth-child(3) {
-  animation-delay: -1.5s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .arte-gif .arte-gif__result > div img {
-    animation: none;
-  }
-}
 
-@keyframes arte-gif {
-  0% {
-    z-index: 2;
-    transform: translateX(100%);
-  }
-  9% {
-    z-index: 2;
-    transform: none;
-  }
-  33% {
-    z-index: 1;
-    transform: none;
-  }
-  43% {
-    z-index: 1;
-    transform: none;
-  }
-  44%, 100% {
-    z-index: 0;
-    transform: translateX(100%);
-  }
-}
 .arte-features {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
   width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+@media (max-width: 860px) {
+  .arte-features {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
 }
 .arte-features li {
   display: flex;
@@ -5088,6 +4950,20 @@ footer img {
   .arte-features span {
     font-size: max(1.92rem, 12px);
   }
+}
+.arte-features small {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .arte-features small {
+    font-size: max(1.68rem, 12px);
+  }
+}
+.arte-features small {
+  display: block;
 }
 
 .arte-qa {
@@ -5112,13 +4988,16 @@ footer img {
 .arte-qa__piece {
   position: relative;
   flex: none;
-  width: 320px;
-  margin: 44px 24px 0;
+  width: 400px;
+  max-width: 100%;
+  margin: 44px 0 0;
 }
-@media (max-width: 860px) {
-  .arte-qa__piece {
-    margin-inline: 0;
-  }
+.arte-qa__piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
 }
 .arte-qa__file {
   display: flex;
@@ -5297,92 +5176,20 @@ footer img {
   color: #ff2079;
 }
 
-.arte-story {
-  position: relative;
-  aspect-ratio: 9/16;
-  overflow: hidden;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #ffd98a 0%, #ffe9bd 55%, #f6e3c2 100%);
-  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
-  text-align: center;
+.arte-others-title {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(2rem, 16px);
+  text-decoration: none;
+  color: #4d4d4d;
 }
-.arte-story > * {
-  position: absolute;
+@media (max-width: 860px) {
+  .arte-others-title {
+    font-size: max(2.4rem, 16px);
+  }
 }
-.arte-story__logo {
-  top: 34px;
-  left: 50%;
-  height: 13px;
-  transform: translateX(-50%);
-}
-.arte-story strong {
-  top: 112px;
-  left: 0;
-  width: 100%;
-  font: 500 36px/1.1 "Hanken Grotesk", sans-serif;
-  letter-spacing: -0.03em;
-  color: #202020;
-}
-.arte-story__badge {
-  top: 66px;
-  right: 18px;
-  display: grid;
-  place-items: center;
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  background-color: #d7263d;
-  color: #fff;
-  font: 700 20px/1 "Hanken Grotesk", sans-serif;
-  transform: rotate(10deg);
-}
-.arte-story__photo {
-  top: 200px;
-  left: -58px;
-  width: 400px;
-  mix-blend-mode: multiply;
-}
-.arte-story em {
-  top: 376px;
-  left: 0;
-  width: 100%;
-  font: 500 24px/1.1 "Hanken Grotesk", sans-serif;
-  color: #202020;
-}
-.arte-story small {
-  top: 351px;
-  left: 58px;
-  font: 12px/1 "Hanken Grotesk", sans-serif;
-  color: #fff;
-}
-.arte-story p {
-  bottom: 28px;
-  left: 0;
+.arte-others-title {
   width: 100%;
   margin: 0;
-  font: 500 17px/1.2 "Hanken Grotesk", sans-serif;
-  color: #202020;
-}
-.arte-story__ui {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  color: #fff;
-}
-.arte-story__ui span {
-  flex: 1;
-  padding: 11px 16px;
-  border: 1.5px solid #fff;
-  border-radius: 99px;
-  background-color: rgba(60, 50, 40, 0.55);
-  color: #fff;
-  font: 13px/1.2 "Hanken Grotesk", sans-serif;
-  text-align: left;
 }
 
 .arte-reviews {

@@ -645,7 +645,7 @@
       "title": "El contexto",
       "intro": "Una campaña de lentes no es una pieza: son anuncios, correos, redes, pantallas y material de tienda, para dos marcas y tres países. Cada una empieza con un pedido y termina en una entrega que alguien tiene que revisar.",
       "campaign": {
-        "caption": "La campaña de Navidad en web, para las dos marcas y en dos formatos.",
+        "caption": "La campaña de Navidad en web, para las dos marcas y en dos formatos. Banners públicos de benandfrank.com y bombavista.mx.",
         "alts": [
           "Banner navideño de Ben & Frank para escritorio: seis armazones sobre una mesa azul y la frase «Para quienes siguen sin regalo y quieren lucirse»",
           "El mismo banner de Ben & Frank para celular, con los armazones arriba y el texto abajo",
@@ -769,18 +769,17 @@
       "title": "Dejar lo repetitivo",
       "magnets": {
         "title": "Creador de imanes",
-        "body": "Cada par de lentes en tienda lleva un imán con su modelo y su precio, y cambia según el país. El plugin lee la hoja de precios, genera los imanes, los acomoda en hojas A4 y entrega un PDF listo para imprenta. Si encuentra un precio en ceros o un modelo repetido, avisa.",
-        "shotAlt": "Ventana del plugin Creador de imanes: archivo de ópticos cargado, elección de país, previo del imán, medidas de la hoja A4 y dos avisos, uno por un precio en ceros y otro por un modelo repetido",
-        "tabsLabel": "País",
+        "body": "Cada par de lentes en tienda lleva un imán con su modelo y su precio, y cambia según la marca y el país. El plugin lee la hoja de precios, genera los imanes, los acomoda en hojas A4 y entrega un PDF listo para imprenta. Si encuentra un precio en ceros o un modelo repetido, avisa.",
+        "shotAlt": {
+          "bf": "Ventana del plugin Creador de imanes con un archivo de Ben & Frank y {{country}} elegido: previo del imán, alturas y medidas de la hoja A4",
+          "bv": "Ventana del plugin Creador de imanes con un archivo de Bombavista: previo del imán azul y medidas de la hoja A4"
+        },
+        "tabsLabel": "Marca o país",
         "tabs": {
           "mx": "México",
           "co": "Colombia",
-          "cl": "Chile"
-        },
-        "columns": {
-          "model": "Modelo",
-          "from": "Desde",
-          "graded": "Graduado"
+          "cl": "Chile",
+          "bv": "Bombavista"
         },
         "steps": {
           "sheet": "Lee la hoja de precios",
@@ -792,21 +791,19 @@
       "gif": {
         "title": "FrameToGIF",
         "body": "Convierte frames de Figma en GIF, WebP o video sin salir del archivo. Respeta las transiciones del prototipo, trabaja en lote y ajusta el peso al límite que se le pida.",
-        "framesShotAlt": "Ventana de FrameToGIF con tres frames cargados y las opciones de formato, tiempo por frame y transición",
-        "previewShotAlt": "Ventana de FrameToGIF con la vista previa del GIF, que pesa 972 KB para quedar bajo el límite de 1 MB",
-        "frame": "Frame {{number}}",
-        "frameAlts": [
-          "Banner navideño de Ben & Frank",
-          "Banner del test de los Frutilentes de Ben & Frank",
-          "Banner de Bombatoppings de Bombavista"
-        ],
-        "alt": "Los tres frames convertidos en una animación",
+        "framesAlt": "Seis de los 16 frames del mail de los Flip-On de Ben & Frank: un hombre levanta y baja los lentes de sol de su armazón",
+        "shotAlt": "Ventana de FrameToGIF con la vista previa del mail: 16 frames en un GIF de 700 KB, bajo el límite de 1 MB",
+        "alt": "El mail de los Flip-On ya animado: el hombre levanta los lentes de sol y los vuelve a bajar",
+        "steps": {
+          "frames": "Toma los frames del mail",
+          "plugin": "Los anima y ajusta el peso",
+          "result": "Entrega GIF, WebP o video"
+        },
         "features": [
           "Respeta las transiciones del prototipo",
           "Exporta por lotes",
           "Se ajusta al peso que se le pida"
-        ],
-        "note": "Banners públicos de benandfrank.com y bombavista.mx."
+        ]
       }
     },
     "qa": {
@@ -839,12 +836,12 @@
         }
       ],
       "flagsTitle": "Qué suele advertir y qué cuida",
-      "exampleLabel": "Un caso real",
+      "exampleLabel": "En esta pieza",
       "protectsLabel": "Qué cuida",
       "flags": [
         {
           "title": "Contraste y textos pequeños",
-          "example": "Etiquetas claras sobre una foto clara",
+          "example": "La etiqueta blanca «Clip-on Molina» sobre fondo claro",
           "protects": "Que se lea en un celular"
         },
         {
@@ -853,37 +850,38 @@
           "protects": "Que cada pieza se encuentre y llegue a donde va"
         },
         {
-          "title": "Zonas seguras",
-          "example": "Texto debajo de los botones de una story",
-          "protects": "Que la interfaz no tape el mensaje"
-        },
-        {
-          "title": "Modelos",
-          "example": "Un nombre que no está en el catálogo",
-          "protects": "Que el cliente encuentre los lentes que vio"
-        },
-        {
-          "title": "Ortografía y precios",
-          "example": "«Agata» por «Ágata», «$1990» por «$1,990»",
-          "protects": "La credibilidad de la marca"
-        },
-        {
           "title": "Composición",
-          "example": "Una patilla cortada o un sello sobre el titular",
+          "example": "El sello tapa «Molina» en el titular",
           "protects": "Que el producto sea el protagonista"
         },
         {
           "title": "Formato y color",
-          "example": "Piezas de exterior en CMYK, no en RGB",
+          "example": "Una pieza digital en CMYK, no en RGB",
           "protects": "Que el color salga como se diseñó"
         },
         {
           "title": "Palabras de cada país",
-          "example": "«Gafas» en una pieza para México",
+          "example": "«Gafas» en una pieza para México, donde se dice «lentes»",
           "protects": "Que suene a casa"
         }
       ],
-      "pieceNote": "Pieza dibujada para esta página, con errores a propósito. Las marcas van de lo más a lo menos frecuente.",
+      "pieceAlt": "Pieza de Ben & Frank con dos armazones con clip-on sobre fondo azul, el titular «Nuevas Gafas Maria y Molina» y un sello naranja que dice «¡Solo por tiempo limitado!»",
+      "pieceNote": "Pieza de ejemplo, con errores a propósito.",
+      "othersTitle": "En otras piezas también cuida",
+      "others": [
+        {
+          "title": "Zonas seguras",
+          "example": "Texto debajo de los botones de una story"
+        },
+        {
+          "title": "Modelos",
+          "example": "Un nombre que no está en el catálogo"
+        },
+        {
+          "title": "Ortografía y precios",
+          "example": "«Agata» por «Ágata», «$1990» por «$1,990»"
+        }
+      ],
       "value": "1 de cada 5",
       "valueDesc": "salió en rojo, con algo que corregir o confirmar antes de publicarse",
       "dotsAlt": "485 revisiones: 95 en rojo, 282 en amarillo y 108 en verde",

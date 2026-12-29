@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import CoTitle from "../../general/CoTitle";
 import CoIcon from "../io/CoIcon";
 import CoSeparador from "../io/CoSeparador";
-import { BRANDS } from "../io/brands";
+
+import piece from "../../../assets/imgs/works/arte/pieza-revision.webp";
 
 const STEP_ICONS = ["chat", "download", "straighten", "image_search", "traffic", "compare_arrows"];
 
@@ -20,24 +21,24 @@ const dots = (from: number, count: number) =>
 		return `M${x + 0.14} ${y + 0.5}a.36 .36 0 1 0 .72 0a.36 .36 0 1 0-.72 0`;
 	}).join("");
 
-// Qué advierte cada marca y dónde va sobre la pieza (porcentajes), en el orden de
-// `arte.qa.flags`, del más frecuente al menos.
+// Qué advierte cada marca y dónde va, junto a su detalle en la pieza (porcentajes),
+// en el orden de `arte.qa.flags`.
 const FLAGS = [
-	{ icon: "contrast", at: [12, 63] },
+	{ icon: "contrast", at: [33, 75] },
 	{ icon: "drive_file_rename_outline", at: [6, -3.4] },
-	{ icon: "crop_free", at: [88, 90] },
-	{ icon: "eyeglasses", at: [68, 67.5] },
-	{ icon: "spellcheck", at: [88, 32] },
-	{ icon: "crop", at: [88, 12] },
+	{ icon: "crop", at: [69, 34] },
 	{ icon: "palette", at: [94, -3.4] },
-	{ icon: "translate", at: [12, 26] },
+	{ icon: "translate", at: [90, 13.5] },
 ];
+// Lo que también revisa y no aparece en esta pieza, en el orden de `arte.qa.others`.
+const OTHER_ICONS = ["crop_free", "eyeglasses", "spellcheck"];
 
 const CoRevisar = () => {
 	const { t } = useTranslation();
 	const [flag, setFlag] = useState(0);
 	const steps = t("arte.qa.steps", { returnObjects: true }) as { label: string; description: string }[];
 	const flags = t("arte.qa.flags", { returnObjects: true }) as { title: string; example: string; protects: string }[];
+	const others = t("arte.qa.others", { returnObjects: true }) as { title: string; example: string }[];
 	const levels = t("arte.qa.levels", { returnObjects: true }) as Record<keyof typeof REVIEWS, string>;
 
 	return (
@@ -61,23 +62,7 @@ const CoRevisar = () => {
 						<span>arte_final_ok3.jpg</span>
 						<span>CMYK</span>
 					</p>
-					<div className="arte-story" lang="es" aria-hidden="true">
-						<img className="arte-story__logo" src={BRANDS.bf.logo} alt="" />
-						<strong>
-							Gafas nuevas
-							<br />
-							desde $1990
-						</strong>
-						<b className="arte-story__badge">-20%</b>
-						<img className="arte-story__photo" src={BRANDS.bf.products[1].photo} alt="" />
-						<em>Agata</em>
-						<small>Cacao claro</small>
-						<p>Solo esta semana en tu Templo</p>
-						<div className="arte-story__ui">
-							<span>Enviar mensaje</span>
-							<CoIcon name="favorite" size="2.2rem" />
-						</div>
-					</div>
+					<img src={piece} alt={t("arte.qa.pieceAlt")} width={1000} height={1402} loading="lazy" />
 					{flags.map(({ title }, index) => (
 						<button
 							key={title}
@@ -116,6 +101,18 @@ const CoRevisar = () => {
 				</div>
 			</div>
 			<small className="topito-note">{t("arte.qa.pieceNote")}</small>
+			<h4 className="arte-others-title">{t("arte.qa.othersTitle")}</h4>
+			<ul className="arte-features">
+				{others.map(({ title, example }, index) => (
+					<li key={title}>
+						<CoIcon name={OTHER_ICONS[index]} size="3.6rem" />
+						<span>
+							{title}
+							<small>{example}</small>
+						</span>
+					</li>
+				))}
+			</ul>
 			<div className="arte-reviews">
 				<div className="topito-big">
 					<strong>{t("arte.qa.value")}</strong>
