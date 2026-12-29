@@ -106,6 +106,12 @@
         @include fnFlex(column, flex-start, flex-start, 2rem);
         width: calc(min-content + 20rem);
         padding-bottom: 5rem;
+        // En celular cada tarjeta ocupa el ancho visible y su texto baja de línea
+        @include mobile {
+            flex: 0 0 100%;
+            width: 100%;
+            white-space: normal;
+        }
 
         &__head {
             @include fnFlex(row, flex-start, flex-start, 2rem);

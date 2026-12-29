@@ -630,6 +630,10 @@
         "id": "contexto",
         "label": "El contexto"
       },
+      "viz": {
+        "id": "visualizadores",
+        "label": "Visualizadores"
+      },
       "invest": {
         "id": "investigacion",
         "label": "Investigación"
@@ -684,6 +688,10 @@
         }
       },
       "goToAlt": "Ir a ({{title}})"
+    },
+    "viz": {
+      "title": "Lo que se construyó",
+      "intro": "El sitio convierte los reportes de ruido en mapas y gráficos que cualquiera puede explorar. Se apoyan en librerías de JavaScript como p5, noise y charts, y en APIs como la de Sketchfab."
     },
     "invest": {
       "title": "Investigación",
@@ -917,8 +925,7 @@
           "branchLabel": "2 ramas",
           "branchDesc": "La principal y una versión dedicada a la implementación de iframes"
         }
-      },
-      "vizIntro": "Muchos de los visualizadores gráficos se apoyan en librerías de JavaScript como p5, noise, charts o integraciones a APIs como la de Sketchfab. Estos son ejemplos de visualizadores que ya se encuentran programados:"
+      }
     },
     "future": {
       "title": "Otros medios y futuros pasos",
@@ -1032,6 +1039,11 @@
       },
       "mapIntro": "Una vez establecidos puntos importantes como el mapa a modo de pantalla principal, filtrado de resultados y flujos transaccionales prepago, se decidió maquetar una experiencia que se acercara a esta estructura y, al mismo tiempo, incluyese todas las ofertas y accionables que ofrecía la misma app. Esto derivó en un mapa como el siguiente:",
       "flowSchemaHint": "Pasa el cursor sobre un elemento de la leyenda para resaltar ese flujo en el diagrama.",
+      "benchmarkLabel": "Apps comparadas",
+      "preference": {
+        "first": "eligió la pantalla 1",
+        "second": "eligió la pantalla 2"
+      },
       "flowSchemaSwipe": "Desliza el diagrama para verlo completo y toca la leyenda para resaltar un flujo.",
       "flowSchemaAlt": "Mapa del sitio del flujo de la red de carga, desde los puntos de entrada del aplicativo pasando por el mapa, las acciones secundarias, el flujo transaccional de carga y las pantallas de gestión del monedero.",
       "flowSchema": {
@@ -1720,6 +1732,10 @@
       "existingFlows": {
         "value": "6 flujos",
         "desc": "Al entrar ya existían flujos como Login, registro N2 sencillo, perfilador, fondear cuenta, etc."
+      },
+      "highlights": {
+        "signups": { "value": "1,400", "desc": "registros en su primer fin de semana" },
+        "funded": { "value": "40%", "desc": "de las cuentas llegaron a estar fondeadas" }
       },
       "flowsToAdd": {
         "value": "8 flujos a sumar",

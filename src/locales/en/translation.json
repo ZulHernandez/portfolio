@@ -630,6 +630,10 @@
         "id": "context",
         "label": "Context"
       },
+      "viz": {
+        "id": "visualizers",
+        "label": "Visualizers"
+      },
       "invest": {
         "id": "research",
         "label": "Research"
@@ -684,6 +688,10 @@
         }
       },
       "goToAlt": "Go to ({{title}})"
+    },
+    "viz": {
+      "title": "What was built",
+      "intro": "The site turns noise reports into maps and charts anyone can explore. They rely on JavaScript libraries such as p5, noise and charts, and on APIs such as Sketchfab."
     },
     "invest": {
       "title": "Research",
@@ -917,8 +925,7 @@
           "branchLabel": "2 branches",
           "branchDesc": "The main one and another dedicated to the implementation of iframes"
         }
-      },
-      "vizIntro": "Many of the graphical viewers rely on JavaScript libraries such as p5, noise, charts, or integrations with APIs like Sketchfab. These are examples of viewers that are already programmed:"
+      }
     },
     "future": {
       "title": "Other media and future steps",
@@ -1032,6 +1039,11 @@
       },
       "mapIntro": "Once important points such as the map as the main screen, result filtering, and prepaid transactional flows were established, it was decided to mock up an experience that approached this structure and, at the same time, included all the offers and actionables that the app itself offered. This resulted in a map like the following:",
       "flowSchemaHint": "Hover over (or focus) a legend item to highlight that flow in the diagram.",
+      "benchmarkLabel": "Compared apps",
+      "preference": {
+        "first": "chose screen 1",
+        "second": "chose screen 2"
+      },
       "flowSchemaSwipe": "Swipe to see the whole diagram and tap the legend to highlight a flow.",
       "flowSchemaAlt": "Sitemap of the charging network flow, from the app's entry points through the map, secondary actions, the charging transactional flow, and the wallet management screens.",
       "flowSchema": {
@@ -1720,6 +1732,10 @@
       "existingFlows": {
         "value": "6 flows",
         "desc": "When I joined, flows like Login, simple N2 registration, profiler, and account funding already existed"
+      },
+      "highlights": {
+        "signups": { "value": "1,400", "desc": "sign-ups in its first weekend" },
+        "funded": { "value": "40%", "desc": "of accounts were funded at the peak" }
       },
       "flowsToAdd": {
         "value": "8 flows to add",

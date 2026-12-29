@@ -130,11 +130,11 @@
             @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
         }
         code {
-            font: 1.2rem/1.4 ui-monospace, Consolas, monospace;
+            font: max(1.2rem, 12px)/1.4 ui-monospace, Consolas, monospace;
             color: $shade-600;
             overflow-wrap: anywhere;
             @include mobile {
-                font-size: 1.8rem;
+                font-size: max(1.8rem, 12px);
             }
         }
     }
@@ -337,11 +337,11 @@
             }
         }
         code {
-            font: 1.2rem/1.4 ui-monospace, Consolas, monospace;
+            font: max(1.2rem, 12px)/1.4 ui-monospace, Consolas, monospace;
             color: $shade-600;
             overflow-wrap: anywhere;
             @include mobile {
-                font-size: 1.8rem;
+                font-size: max(1.8rem, 12px);
             }
         }
         div {
@@ -360,7 +360,7 @@
             transition: background-color 0.3s ease-in-out;
         }
         b {
-            font-size: 1.8rem;
+            font-size: max(1.8rem, 12px);
             font-weight: normal;
             font-variant-numeric: lining-nums;
             color: $shade-800;
@@ -391,12 +391,12 @@
         box-sizing: border-box;
         padding: 2.5rem;
         h5 {
-            font-size: 2.4rem;
+            font-size: max(2.4rem, 16px);
         }
         span {
-            font-size: 1.6rem;
+            font-size: max(1.6rem, 12px);
             @include mobile {
-                font-size: 2rem;
+                font-size: max(2rem, 12px);
             }
         }
     }
@@ -439,7 +439,7 @@
         background-color: $shade-900;
         color: $shade-200;
         span {
-            font: 1.3rem/1.4 ui-monospace, Consolas, monospace;
+            font: max(1.3rem, 12px)/1.4 ui-monospace, Consolas, monospace;
         }
     }
     pre {
@@ -448,7 +448,7 @@
         white-space: pre-wrap;
     }
     code {
-        font: 1.5rem/1.6 ui-monospace, Consolas, monospace;
+        font: max(1.5rem, 12px)/1.6 ui-monospace, Consolas, monospace;
         color: $shade-50;
     }
 }

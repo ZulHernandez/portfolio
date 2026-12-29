@@ -78,19 +78,44 @@
     .research {
         @include fnFlex(column, flex-start, center, 5rem);
         width: 100%;
-        &__brand {
-            @include fnFlex(column, flex-start, flex-start, 2rem);
+        &__tabs {
+            @include fnFlex(row, center, center, 1rem);
+            flex-wrap: wrap;
             width: 100%;
-            img {
-                height: 3rem;
-            }
-            &-screens {
-                @include fnFlex(row, flex-start, center, 3rem);
-                width: 100%;
-                flex-wrap: wrap;
-                img {
-                    height: 25rem;
+            button {
+                @include fnFlex(row, center, center, 0);
+                cursor: pointer;
+                height: max(5rem, 36px);
+                padding: 0 2rem;
+                border: 0.2rem solid $shade-200;
+                border-radius: 2.5rem;
+                background-color: transparent;
+                transition: all 0.3s ease-in-out;
+                &:hover {
+                    border-color: $shade-800;
                 }
+                &.active {
+                    border-color: $shade-800;
+                    background-color: $shade-0;
+                }
+                img {
+                    height: max(2.2rem, 14px);
+                }
+            }
+        }
+        // Tira horizontal: las pantallas de una app a la vez
+        &__screens {
+            @include fnFlex(row, flex-start, flex-start, 2rem);
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 2rem;
+            scroll-snap-type: x proximity;
+            img {
+                height: max(38rem, 300px);
+                width: auto;
+                flex-shrink: 0;
+                border-radius: 1.2rem;
+                scroll-snap-align: start;
             }
         }
     }
@@ -420,36 +445,6 @@
     .exercise {
         @include fnFlex(column, center, center, 3rem);
         width: 100%;
-        &__imgs {
-            @include fnFlex(row, center, center, 5rem);
-            justify-content: space-between;
-            width: 60%;
-            @include mobile {
-                width: 80%;
-                justify-content: center;
-            }
-            img {
-                width: 7.5rem;
-                @include mobile {
-                    width: 9rem;
-                }
-            }
-            #screen1,
-            #screen2,
-            #wordMap {
-                height: 20rem;
-                width: auto;
-            }
-            @include tablet {
-                #screen1,
-                #screen2 {
-                    display: none;
-                }
-                #wordMap {
-                    width: 100%;
-                }
-            }
-        }
         &__text {
             @include fnFlex(row, flex-start, flex-start, 5rem);
             @include mobile {
@@ -800,6 +795,17 @@
             .barra-data {
                 @include fnFlex(row, flex-start, center, 1rem);
                 width: 100%;
+                &__name {
+                    @include fnFont("Raleway-SemiBold", 1.4rem, none, $shade-700);
+                    flex: 0 0 max(11.5rem, 86px);
+                    text-align: left;
+                }
+                strong {
+                    @include fnFont("Raleway-Bold", 1.6rem, none, $red-800);
+                    font-variant-numeric: lining-nums tabular-nums;
+                    flex: 0 0 max(5rem, 42px);
+                    text-align: right;
+                }
                 img {
                     width: 2rem;
                     @include mobile {

@@ -21,7 +21,7 @@ const CoNavLeft = ({ anclas }: CoNavLeftProps) => {
 								?.scrollIntoView({ behavior: "smooth" });
 						}}
 					>
-						<span className="text-normal" style={{ fontSize: "1.4rem" }}>{ancla.text}</span>
+						<span className="text-normal" style={{ fontSize: "max(1.4rem, 12px)" }}>{ancla.text}</span>
 					</a>
 				);
 			})}

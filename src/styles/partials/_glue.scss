@@ -140,6 +140,9 @@
             @include fnFlex(row, space-between, center, 1rem);
             padding-bottom: 2rem;
             border-bottom: 0.2rem solid $shade-200;
+            > span {
+                @include fnFont("Raleway-SemiBold", 1.2rem, none, $shade-700);
+            }
             &-title {
                 @include fnFlex(row, center, center, 1rem);
                 img {
