@@ -119,87 +119,143 @@
     }
 }
 
-.activa-flow-block {
+// Los dos registros, paso a paso. En desktop son dos filas que caben completas;
+// de tablet para abajo, dos columnas lado a lado que se leen hacia abajo.
+.activa-flows {
+    @include fnFlex(column, flex-start, stretch, 5rem);
     width: 100%;
-    @include fnFlex(column, flex-start, flex-start, 1.5rem);
-    h5 {
-        @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
-        &.is-n4 {
-            color: $red-800;
+    @include tablet {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+    &__legend {
+        @include fnFlex(row, flex-start, center, 1.2rem);
+        flex-wrap: wrap;
+        @include tablet {
+            grid-column: 1 / -1;
         }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.4rem, none, $shade-700);
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            &.is-shared {
+                background-color: $red-100;
+            }
+            &.is-optional {
+                border: 0.15rem dashed $red-400;
+            }
+        }
+    }
+}
+
+.activa-flow {
+    --flow-color: #{$shade-700};
+    @include fnFlex(column, flex-start, stretch, 2rem);
+    min-width: 0;
+    &.is-n4 {
+        --flow-color: #{$red-800};
     }
     &__header {
         @include fnFlex(row, flex-start, center, 1rem);
         img {
             width: 2.4rem;
             height: 2.4rem;
+            min-width: 20px;
+        }
+        h5 {
+            @include fnFont("Raleway-Bold", 1.8rem, none, var(--flow-color));
         }
     }
-}
-
-#flujos {
-    .flow-schema {
-        @include fnFlex(row, flex-start, flex-start, 0rem);
-        width: 100%;
-        overflow-x: auto;
-        scroll-behavior: smooth;
-        padding-bottom: 1rem;
+    &__steps {
+        @include fnFlex(row, flex-start, flex-start, 0);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        @include tablet {
+            @include fnFlex(column, flex-start, stretch, 14px);
+        }
+        li {
+            position: relative;
+            @include fnFlex(column, flex-start, center, 0.8rem);
+            flex: 1 1 0;
+            min-width: 0;
+            text-align: center;
+            @include tablet {
+                display: grid;
+                grid-template-columns: 40px 1fr;
+                align-items: center;
+                gap: 6px 10px;
+                flex: none;
+                text-align: left;
+            }
+            // Conector con el paso siguiente
+            &:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                top: calc(2.5rem - 0.1rem);
+                left: calc(50% + 3rem);
+                width: calc(100% - 6rem);
+                border-top: 0.2rem dashed var(--flow-color);
+                opacity: 0.5;
+                @include tablet {
+                    top: 41px;
+                    left: 19px;
+                    width: 0;
+                    height: calc(100% - 28px);
+                    border-top: none;
+                    border-left: 2px dashed var(--flow-color);
+                }
+            }
+            &.is-shared .activa-flow__icon {
+                background-color: $red-100;
+            }
+        }
     }
-    .flow-schema-item {
-        @include fnFlex(column, center, center, 0.5rem);
-        width: 11rem;
+    &__icon {
+        @include fnFlex(row, center, center, 0);
+        width: 5rem;
+        height: 5rem;
+        border-radius: 50%;
         flex-shrink: 0;
-        text-align: center;
+        @include tablet {
+            width: 40px;
+            height: 40px;
+        }
         img {
-            width: 3.2rem;
-            height: 3.2rem;
-        }
-        span {
-            @include fnFont("Raleway-SemiBold", 1.3rem, none, $shade-700);
-            text-align: center;
+            width: 60%;
+            height: 60%;
         }
     }
-    .flow-connector {
-        width: 3rem;
-        height: 0.3rem;
-        min-width: 3rem;
-        margin-top: 2.5rem;
-        border-radius: 1rem;
-        background-image: linear-gradient(90deg, $shade-500 50%, transparent 50%);
-        background-size: 1.6rem 0.3rem;
-        animation: activa-flow-connector-move 1.2s linear infinite;
+    &__label {
+        @include fnFont("Raleway-SemiBold", 1.2rem, none, $shade-700);
+        padding: 0 0.3rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        hyphens: auto;
     }
-    .flow-schema.is-n4 .flow-connector {
-        background-image: linear-gradient(90deg, $red-800 50%, transparent 50%);
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .flow-connector {
-            animation: none;
-        }
-    }
-    .activa-flow-schema-column {
-        @include fnFlex(column, flex-start, center, 1rem);
-        flex-shrink: 0;
-    }
-    .activa-flow-branch {
-        @include fnFlex(column, center, center, 0);
-        width: 11rem;
-        border: 0.15rem dashed $red-300;
+    &__branch {
+        @include fnFlex(column, center, center, 0.4rem);
+        width: calc(100% - 1rem);
+        box-sizing: border-box;
+        border: 0.15rem dashed $red-400;
         border-radius: 0.8rem;
-        padding: 0.8rem;
-        span {
-            @include fnFont("Raleway-Medium", 1.15rem, none, $red-800);
-            text-align: center;
+        padding: 0.8rem 0.4rem;
+        @include tablet {
+            @include fnFlex(row, flex-start, center, 8px);
+            grid-column: 2;
+            width: 100%;
+            padding: 6px 8px;
         }
-    }
-}
-
-@keyframes activa-flow-connector-move {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 1.6rem 0;
+        img {
+            width: 2.4rem;
+            height: 2.4rem;
+            min-width: 20px;
+        }
+        span {
+            @include fnFont("Raleway-Medium", 1.2rem, none, $shade-700);
+            line-height: 1.25;
+        }
     }
 }
 

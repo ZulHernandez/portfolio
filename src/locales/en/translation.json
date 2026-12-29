@@ -1032,6 +1032,7 @@
       },
       "mapIntro": "Once important points such as the map as the main screen, result filtering, and prepaid transactional flows were established, it was decided to mock up an experience that approached this structure and, at the same time, included all the offers and actionables that the app itself offered. This resulted in a map like the following:",
       "flowSchemaHint": "Hover over (or focus) a legend item to highlight that flow in the diagram.",
+      "flowSchemaSwipe": "Swipe to see the whole diagram and tap the legend to highlight a flow.",
       "flowSchemaAlt": "Sitemap of the charging network flow, from the app's entry points through the map, secondary actions, the charging transactional flow, and the wallet management screens.",
       "flowSchema": {
         "pocket": "Pocket",
@@ -1817,6 +1818,8 @@
         "Beneficiary registration"
       ],
       "comparisonIntro": "Comparing the flows let us discern and fine-tune this information, avoid data overload, avoid duplication, and pin down which data was actually worth collecting here without causing flow abandonment:",
+      "sharedLabel": "{{total}} steps both accounts share",
+      "optionalLabel": "Optional steps",
       "n2FlowLabel": "N2 account",
       "n4FlowLabel": "N4 account"
     },

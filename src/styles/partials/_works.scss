@@ -63,7 +63,7 @@
                     .info {
                         @include fnFlex(column, flex-start, flex-start, 1rem);
                         &-date {
-                            @include fnFont("Raleway-Bold", 1.4rem, none, $shade-500);
+                            @include fnFont("Raleway-Bold", 1.4rem, none, $shade-600);
                         }
                         &__comp {
                             @include fnFlex(row, flex-start, center, 0.5rem);

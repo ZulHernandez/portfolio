@@ -1031,7 +1031,8 @@
         "alternateSequence": "Secuencia alterna"
       },
       "mapIntro": "Una vez establecidos puntos importantes como el mapa a modo de pantalla principal, filtrado de resultados y flujos transaccionales prepago, se decidió maquetar una experiencia que se acercara a esta estructura y, al mismo tiempo, incluyese todas las ofertas y accionables que ofrecía la misma app. Esto derivó en un mapa como el siguiente:",
-      "flowSchemaHint": "Pasa el cursor (o el foco) sobre un elemento de la leyenda para resaltar ese flujo en el diagrama.",
+      "flowSchemaHint": "Pasa el cursor sobre un elemento de la leyenda para resaltar ese flujo en el diagrama.",
+      "flowSchemaSwipe": "Desliza el diagrama para verlo completo y toca la leyenda para resaltar un flujo.",
       "flowSchemaAlt": "Mapa del sitio del flujo de la red de carga, desde los puntos de entrada del aplicativo pasando por el mapa, las acciones secundarias, el flujo transaccional de carga y las pantallas de gestión del monedero.",
       "flowSchema": {
         "pocket": "Pocket",
@@ -1669,29 +1670,29 @@
       "intro": "La sesión combinó entrevistas semiestructuradas (qué esperan de una app de inversión, qué les atrae de otras apps del mercado, cómo había sido su experiencia con Activa) con un ejercicio guiado: registrarse y fondear la cuenta.",
       "phases": [
         {
-          "title": "1er fase - Conocer",
+          "title": "1.ª fase - Conocer",
           "description": "Entender a los usuarios, ofrecer comida e introducir las actividades a realizar"
         },
         {
-          "title": "2da fase - Introducción de experiencia",
-          "description": "A travez de una seríe de preguntas guiadas recopilamos información sobre el como han interactuado con otras apps del mercado o con la misma activa"
+          "title": "2.ª fase - Introducción de experiencia",
+          "description": "A través de una serie de preguntas guiadas recopilamos información sobre cómo habían interactuado con otras apps del mercado o con la misma Activa"
         },
         {
-          "title": "3er fase - Experimentar la app",
-          "description": "Se les pidio a los participantes que generaran su cuenta o, en caso de poseer una, la fondearan e hiciera una inversión"
+          "title": "3.ª fase - Experimentar la app",
+          "description": "Se les pidió a los participantes que generaran su cuenta o, en caso de tener una, que la fondearan e hicieran una inversión"
         },
         {
-          "title": "4ta fase - Feedback y expectativas",
-          "description": "Al finalizar, se les pidió a los usuarios que nos comentaran cuales fueron los roses y problemas que tuvieron al usar la aplicación. También se les pidió que nos dejaran comentarios sobre que cosas les gustaría ver implementadas"
+          "title": "4.ª fase - Feedback y expectativas",
+          "description": "Al finalizar, se les pidió a los usuarios que nos comentaran cuáles fueron los roces y problemas que tuvieron al usar la aplicación. También se les pidió que nos dejaran comentarios sobre qué cosas les gustaría ver implementadas"
         }
       ],
       "participants": {
         "value": "15 usuarios",
-        "desc": "Dentre los que destacan perfiles como amas de casa, adultos jóvenes, estudiantes, inversionistas y trabajadores"
+        "desc": "Entre los que destacan perfiles como amas de casa, adultos jóvenes, estudiantes, inversionistas y trabajadores"
       },
       "duration": {
         "value": "6 horas",
-        "desc": "El ejercicio se realizo por alrededor de 6 horas, sin embargo, la preparación y definición del ejercicio tomo 2 días"
+        "desc": "El ejercicio duró alrededor de 6 horas; la preparación y definición tomaron 2 días"
       },
       "findings": {
         "value": "4 áreas de hallazgo",
@@ -1714,7 +1715,7 @@
       "intro": "Activa es la cuenta de ahorro con tarjeta de débito Visa y servicio de inversión 100% digital de Liverpool y Grupo Financiero Actinver — la entrada de Liverpool al sector financiero digital, operando a través de la app Liverpool Pocket. Ofrece un rendimiento equivalente al 50% de Cetes a 28 días, sin comisiones ni anualidad, y acceso a cuatro estrategias de inversión (conservadora, balanceada, agresiva, protección cambiaria) directamente desde el celular.",
       "years": {
         "value": "3 años",
-        "desc": "De desarrollo al momento de mi ingreso ya existían 3 años de trabajo previo"
+        "desc": "De trabajo previo ya existían al momento de mi ingreso"
       },
       "existingFlows": {
         "value": "6 flujos",
@@ -1725,7 +1726,7 @@
         "desc": "Flujos nuevos que se integraron al alta N4",
         "items": [
           "Registro N4 (con repercusiones en N2)",
-          "Seguridad con biométricos (afectando toda el app)",
+          "Seguridad con biométricos (afectando toda la app)",
           "Recuperación de contraseña",
           "Perfilación",
           "Dashboard",
@@ -1740,7 +1741,7 @@
       "bullets": [
         {
           "title": "1. Adaptación y mejora de flujos",
-          "description": "Adopción de y entendimiento técnico de los sistemas de seguridad biométrica, registro para aumentar las capacidades de la cuenta contra el flujo N2 existente y perfil de inversión + dashboard como explicación de conceptos de inversión, perfilación, simulador y flujos de verificación de datos para cuentas y tarjetas asociadas."
+          "description": "Adopción y entendimiento técnico de los sistemas de seguridad biométrica, registro para aumentar las capacidades de la cuenta contra el flujo N2 existente y perfil de inversión + dashboard como explicación de conceptos de inversión, perfilación, simulador y flujos de verificación de datos para cuentas y tarjetas asociadas."
         },
         {
           "title": "2. Investigación y feedback",
@@ -1786,7 +1787,7 @@
           "value": "9 pasos",
           "desc": "+ 2 opcionales según la información del perfil"
         },
-        "note": "En este flujo se buscaba hacer 2 cosas, recopilar la información faltante identificada en la cuenta, cumplir con la regulación bancaría y mejorar la calidad de los datos del perfil"
+        "note": "En este flujo se buscaba recopilar la información faltante identificada en la cuenta, cumplir con la regulación bancaria y mejorar la calidad de los datos del perfil"
       },
       "n2Steps": [
         "Permisos",
@@ -1816,7 +1817,9 @@
         "Proveedor de recursos",
         "Registro de beneficiario"
       ],
-      "comparisonIntro": "La comparación de flujos nos dío la capacidad de discernir y ajustar a medida esta información, evitar la saturación de datos, evitar la duplicación y delimitar cuales eran realmente los datos que valdría la pena recopilar aqui sin caer en abandono de flujo:",
+      "comparisonIntro": "La comparación de flujos nos dio la capacidad de discernir y ajustar a medida esta información, evitar la saturación y la duplicación de datos, y delimitar cuáles valía la pena recopilar aquí sin provocar el abandono del flujo:",
+      "sharedLabel": "{{total}} pasos que comparten ambas cuentas",
+      "optionalLabel": "Pasos opcionales",
       "n2FlowLabel": "Cuenta N2",
       "n4FlowLabel": "Cuenta N4"
     },
@@ -1835,15 +1838,15 @@
       },
       "profiles": {
         "value": "4 perfiles",
-        "desc": "Dentre los que opdias obetener perfiles: conservador, balanceado, agresivo y cambiario"
+        "desc": "Según tus respuestas, tu perfil podía ser conservador, balanceado, agresivo o cambiario"
       },
       "resultProfile": {
         "title": "Resultado y perfil",
-        "desc": "Dicho perfil permeaba y cambiaba la comunicación en diferentes puntos de la aplcicación"
+        "desc": "Dicho perfil permeaba y cambiaba la comunicación en diferentes puntos de la aplicación"
       },
       "dashboards": {
         "title": "Dashboards",
-        "desc": "Una vez perfilado, el dashboard de inversión se habilitaba y cambiaba segun tu perfil"
+        "desc": "Una vez perfilado, el dashboard de inversión se habilitaba y cambiaba según tu perfil"
       },
       "strategies": [
         {
@@ -1864,19 +1867,19 @@
       "title": "Biométricos",
       "intro": "Uno de los ejes más técnicamente retadores: adoptar login por huella y reconocimiento facial dentro de Pocket, algo que la app no había usado antes. El trabajo implicó el rediseño visual del flujo de login/sign-in y de activación (desde Mi Cuenta), y entender a fondo cómo operan los sistemas de seguridad biométrica en iOS y Android para diseñar estados de éxito, error y excepción consistentes en ambos.",
       "technologies": {
-        "value": "4 técnologías",
-        "desc": "Se tomaron en cuenta el uso activo de TouchID, FaceID y sus equivalentes en Android huella y rostro"
+        "value": "4 tecnologías",
+        "desc": "Se tomó en cuenta el uso de Touch ID, Face ID y sus equivalentes en Android, huella y rostro"
       },
       "screensKpi": {
         "value": "3 pantallas",
-        "desc": "Modulares, se reciclaban dependiendo el momento desde el cual disparabas el flujo que podría ser desde mi cuenta, login o un flujo de verificación de identidad"
+        "desc": "Modulares, se reciclaban dependiendo del momento desde el cual disparabas el flujo que podría ser desde mi cuenta, login o un flujo de verificación de identidad"
       }
     },
     "resultados": {
       "title": "Resultados y futuros pasos",
       "signups": {
         "value": "1,400 registros",
-        "desc": "Solo en su primer fin de semana, después, el crecimiento se mantuvo en un 7% semanal por tres meses"
+        "desc": "Solo en su primer fin de semana; después, el crecimiento se mantuvo en un 7% semanal por tres meses"
       },
       "funded": {
         "value": "40% fondeadas",

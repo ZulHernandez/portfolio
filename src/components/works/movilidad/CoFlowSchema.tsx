@@ -251,34 +251,34 @@ const CANVAS_H = 660;
 
 const CONNECTIONS: FlowConnectionDef[] = [
 	// Flujo principal (rosa, secuencia directa)
-	{ id: "pocket-servicesTab", from: "pocket", to: "servicesTab", d: "M99,90 L144,90", category: "main", sequence: "direct" },
-	{ id: "servicesTab-map", from: "servicesTab", to: "map", d: "M201,90 L246,90", category: "main", sequence: "direct" },
-	{ id: "map-qrScan", from: "map", to: "qrScan", d: "M275,135 L275,170", category: "main", sequence: "direct" },
-	{ id: "qrScan-chargeConfig", from: "qrScan", to: "chargeConfig", d: "M304,215 L349,215", category: "main", sequence: "direct" },
-	{ id: "chargeConfig-status1", from: "chargeConfig", to: "status1", d: "M406,215 L451,215", category: "main", sequence: "direct" },
-	{ id: "status1-status2", from: "status1", to: "status2", d: "M509,215 L554,215", category: "main", sequence: "direct" },
-	{ id: "status2-status3", from: "status2", to: "status3", d: "M611,215 L656,215", category: "main", sequence: "direct" },
-	{ id: "status3-thankYouPage", from: "status3", to: "thankYouPage", d: "M714,215 L759,215", category: "main", sequence: "direct" },
+	{ id: "pocket-servicesTab", from: "pocket", to: "servicesTab", d: "M92,90 L148,90", category: "main", sequence: "direct" },
+	{ id: "servicesTab-map", from: "servicesTab", to: "map", d: "M195,90 L250,90", category: "main", sequence: "direct" },
+	{ id: "map-qrScan", from: "map", to: "qrScan", d: "M275,128 L275,192", category: "main", sequence: "direct" },
+	{ id: "qrScan-chargeConfig", from: "qrScan", to: "chargeConfig", d: "M297,215 L353,215", category: "main", sequence: "direct" },
+	{ id: "chargeConfig-status1", from: "chargeConfig", to: "status1", d: "M400,215 L455,215", category: "main", sequence: "direct" },
+	{ id: "status1-status2", from: "status1", to: "status2", d: "M502,215 L558,215", category: "main", sequence: "direct" },
+	{ id: "status2-status3", from: "status2", to: "status3", d: "M605,215 L660,215", category: "main", sequence: "direct" },
+	{ id: "status3-thankYouPage", from: "status3", to: "thankYouPage", d: "M707,215 L763,215", category: "main", sequence: "direct" },
 	// Flujo principal (rosa, secuencia alterna: interrupción)
-	{ id: "status2-statusX", from: "status2", to: "statusX", d: "M583,260 L583,295", category: "main", sequence: "alternate" },
-	{ id: "status3-statusX", from: "status3", to: "statusX", d: "M685,260 L685,340 L611,340", category: "main", sequence: "alternate" },
+	{ id: "status2-statusX", from: "status2", to: "statusX", d: "M583,272 L583,316", category: "main", sequence: "alternate" },
+	{ id: "status3-statusX", from: "status3", to: "statusX", d: "M685,272 L685,340 L608,340", category: "main", sequence: "alternate" },
 	// Acciones secundarias (morado, secuencia directa): abanico desde Map
-	{ id: "map-legend", from: "map", to: "legend", d: "M275,45 L275,25 L378,25 L378,45", category: "secondary", sequence: "direct" },
-	{ id: "map-search", from: "map", to: "search", d: "M275,45 L275,25 L480,25 L480,45", category: "secondary", sequence: "direct" },
-	{ id: "map-filters", from: "map", to: "filters", d: "M275,45 L275,25 L583,25 L583,45", category: "secondary", sequence: "direct" },
-	{ id: "map-mapMode", from: "map", to: "mapMode", d: "M275,45 L275,25 L685,25 L685,45", category: "secondary", sequence: "direct" },
-	{ id: "map-stationDetail", from: "map", to: "stationDetail", d: "M275,45 L275,25 L788,25 L788,45", category: "secondary", sequence: "direct" },
-	{ id: "map-chargeHistoric", from: "map", to: "chargeHistoric", d: "M259,135 L259,300", category: "secondary", sequence: "direct" },
-	{ id: "map-help", from: "map", to: "help", d: "M267,135 L267,420", category: "secondary", sequence: "direct" },
+	{ id: "map-legend", from: "map", to: "legend", d: "M275,68 L275,30 L378,30 L378,66", category: "secondary", sequence: "direct" },
+	{ id: "map-search", from: "map", to: "search", d: "M275,68 L275,30 L480,30 L480,66", category: "secondary", sequence: "direct" },
+	{ id: "map-filters", from: "map", to: "filters", d: "M275,68 L275,30 L583,30 L583,66", category: "secondary", sequence: "direct" },
+	{ id: "map-mapMode", from: "map", to: "mapMode", d: "M275,68 L275,30 L685,30 L685,66", category: "secondary", sequence: "direct" },
+	{ id: "map-stationDetail", from: "map", to: "stationDetail", d: "M275,68 L275,30 L788,30 L788,66", category: "secondary", sequence: "direct" },
+	{ id: "map-chargeHistoric", from: "map", to: "chargeHistoric", d: "M297,90 L326,90 L326,340 L300,340", category: "secondary", sequence: "direct" },
+	{ id: "map-help", from: "map", to: "help", d: "M297,90 L326,90 L326,465 L300,465", category: "secondary", sequence: "direct" },
 	// Acciones secundarias (morado, secuencia alterna)
-	{ id: "chargeConfig-outstandingBalance", from: "chargeConfig", to: "outstandingBalance", d: "M378,260 L378,295", category: "secondary", sequence: "alternate" },
-	{ id: "statusX-thankYouPage", from: "statusX", to: "thankYouPage", d: "M583,385 L583,430 L788,430 L788,260", category: "secondary", sequence: "alternate" },
+	{ id: "chargeConfig-outstandingBalance", from: "chargeConfig", to: "outstandingBalance", d: "M378,272 L378,316", category: "secondary", sequence: "alternate" },
+	{ id: "statusX-thankYouPage", from: "statusX", to: "thankYouPage", d: "M583,396 L583,430 L788,430 L788,272", category: "secondary", sequence: "alternate" },
 	// Flujo deprecado (rosa pálido)
-	{ id: "map-operativeSystem", from: "map", to: "operativeSystem", d: "M259,120 L259,160 L70,160 L70,170", category: "deprecated", sequence: "alternate" },
-	{ id: "operativeSystem-qrScanLegacy", from: "operativeSystem", to: "qrScanLegacy", d: "M99,215 L144,215", category: "deprecated", sequence: "direct" },
-	{ id: "help-mobilityWallet", from: "help", to: "mobilityWallet", d: "M275,510 L275,545", category: "deprecated", sequence: "alternate" },
-	{ id: "mobilityWallet-addWallet", from: "mobilityWallet", to: "addWallet", d: "M304,590 L349,590", category: "deprecated", sequence: "alternate" },
-	{ id: "addWallet-manageWallet", from: "addWallet", to: "manageWallet", d: "M406,590 L451,590", category: "deprecated", sequence: "alternate" },
+	{ id: "map-operativeSystem", from: "map", to: "operativeSystem", d: "M275,152 L70,152 L70,192", category: "deprecated", sequence: "alternate" },
+	{ id: "operativeSystem-qrScanLegacy", from: "operativeSystem", to: "qrScanLegacy", d: "M92,215 L148,215", category: "deprecated", sequence: "direct" },
+	{ id: "help-mobilityWallet", from: "help", to: "mobilityWallet", d: "M275,504 L275,567", category: "deprecated", sequence: "alternate" },
+	{ id: "mobilityWallet-addWallet", from: "mobilityWallet", to: "addWallet", d: "M297,590 L353,590", category: "deprecated", sequence: "alternate" },
+	{ id: "addWallet-manageWallet", from: "addWallet", to: "manageWallet", d: "M400,590 L455,590", category: "deprecated", sequence: "alternate" },
 ];
 
 const COL_X = [70, 173, 275, 378, 480, 583, 685, 788];
@@ -410,7 +410,8 @@ const CoFlowSchema = () => {
 					</div>
 				</div>
 			</div>
-			<span className="text-normal flow-schema-diagram-hint">{t("movilidad.invest.flowSchemaHint")}</span>
+			<span className="text-normal flow-schema-diagram-hint is-hover">{t("movilidad.invest.flowSchemaHint")}</span>
+			<span className="text-normal flow-schema-diagram-hint is-swipe">{t("movilidad.invest.flowSchemaSwipe")}</span>
 		</div>
 	);
 };

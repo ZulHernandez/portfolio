@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 
 import CoTitle from "../../general/CoTitle";
@@ -76,6 +75,44 @@ const N4_STEPS: (Omit<FlowStep, "label"> & { branchIcon?: string })[] = [
 	{ icon: n4ArticlePerson },
 	{ icon: n4ContractEdit },
 ];
+
+// Pasos que piden lo mismo en las dos cuentas (mail, ID, selfie, domicilio y
+// firma de contratos), como índices de N2_STEPS y N4_STEPS.
+const SHARED_N2 = [3, 4, 5, 7, 9];
+const SHARED_N4 = [3, 4, 5, 6, 8];
+
+interface FlowListProps {
+	title: string;
+	icon: string;
+	steps: FlowStep[];
+	shared: number[];
+	isN4?: boolean;
+}
+
+const FlowList = ({ title, icon, steps, shared, isN4 }: FlowListProps) => (
+	<div className={`activa-flow ${isN4 ? "is-n4" : "is-n2"}`}>
+		<div className="activa-flow__header">
+			<img loading="lazy" src={icon} alt="" />
+			<h5>{title}</h5>
+		</div>
+		<ol className="activa-flow__steps">
+			{steps.map((step, index) => (
+				<li key={index} className={shared.includes(index) ? "is-shared" : undefined}>
+					<span className="activa-flow__icon">
+						<img loading="lazy" src={step.icon} alt="" />
+					</span>
+					<span className="activa-flow__label">{step.label}</span>
+					{step.branch && (
+						<span className="activa-flow__branch">
+							<img loading="lazy" src={step.branch.icon} alt="" />
+							<span>{step.branch.label}</span>
+						</span>
+					)}
+				</li>
+			))}
+		</ol>
+	</div>
+);
 
 const CoFlujos = () => {
 	const { t } = useTranslation();
@@ -173,48 +210,26 @@ const CoFlujos = () => {
 
 			<span className="text-normal">{t("activa.flujos.comparisonIntro")}</span>
 
-			<div className="activa-flow-block">
-				<div className="activa-flow-block__header">
-					<img loading="lazy" src={n2CreditCard} alt="" />
-					<h5>{t("activa.flujos.n2FlowLabel")}</h5>
+			<div className="activa-flows">
+				<div className="activa-flows__legend">
+					<span className="is-shared">
+						{t("activa.flujos.sharedLabel", { total: SHARED_N2.length })}
+					</span>
+					<span className="is-optional">{t("activa.flujos.optionalLabel")}</span>
 				</div>
-				<div className="flow-schema is-n2">
-					{n2Steps.map((step, index) => (
-						<Fragment key={index}>
-							{index !== 0 && <div className="flow-connector" />}
-							<div className="flow-schema-item">
-								<img loading="lazy" src={step.icon} alt="" />
-								<span>{step.label}</span>
-							</div>
-						</Fragment>
-					))}
-				</div>
-			</div>
-
-			<div className="activa-flow-block">
-				<div className="activa-flow-block__header">
-					<img loading="lazy" src={n4AddCard} alt="" />
-					<h5 className="is-n4">{t("activa.flujos.n4FlowLabel")}</h5>
-				</div>
-				<div className="flow-schema is-n4">
-					{n4Steps.map((step, index) => (
-						<Fragment key={index}>
-							{index !== 0 && <div className="flow-connector" />}
-							<div className="activa-flow-schema-column">
-								<div className="flow-schema-item">
-									<img loading="lazy" src={step.icon} alt="" />
-									<span>{step.label}</span>
-								</div>
-								{step.branch && (
-									<div className="activa-flow-branch">
-										<img loading="lazy" src={step.branch.icon} alt="" />
-										<span>{step.branch.label}</span>
-									</div>
-								)}
-							</div>
-						</Fragment>
-					))}
-				</div>
+				<FlowList
+					title={t("activa.flujos.n2FlowLabel")}
+					icon={n2CreditCard}
+					steps={n2Steps}
+					shared={SHARED_N2}
+				/>
+				<FlowList
+					title={t("activa.flujos.n4FlowLabel")}
+					icon={n4AddCard}
+					steps={n4Steps}
+					shared={SHARED_N4}
+					isN4
+				/>
 			</div>
 		</div>
 	);

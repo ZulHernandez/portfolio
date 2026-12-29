@@ -188,6 +188,10 @@ footer {
         @include fnFlex(column, space-between, center, 5rem);
     }
 
+    .nav-header__options button:not(.active) {
+        color: $shade-0;
+    }
+
     .footer__links {
         width: 100%;
         @include fnFlex(row, flex-start, flex-start, 5rem);

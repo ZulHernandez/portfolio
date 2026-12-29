@@ -38,7 +38,7 @@
             @include fnFont("Raleway-Bold", 20px, none, $shade-700);
         }
         &__separator {
-            @include fnFont("Raleway-Bold", 12px, none, $shade-500);
+            @include fnFont("Raleway-Bold", 12px, none, $shade-600);
         }
         &__tagline {
             @include fnFont("Raleway-Bold", 12px, none, $shade-700);
@@ -87,7 +87,7 @@
             &__bullets {
                 @include fnFlex(column, center, flex-start, 0.8mm);
                 p {
-                    @include fnFont("Raleway-Medium", 10px, none, $shade-500);
+                    @include fnFont("Raleway-Medium", 10px, none, $shade-600);
                 }
                 a {
                     p {
@@ -99,7 +99,7 @@
             // separada por comas, en vez de un bullet por renglón.
             &__inline-list {
                 width: 100%;
-                @include fnFont("Raleway-Medium", 10px, none, $shade-500);
+                @include fnFont("Raleway-Medium", 10px, none, $shade-600);
             }
         }
         &__body-card {
@@ -117,14 +117,14 @@
                     @include fnFont("Raleway-Medium", 10px, none, $shade-700);
                 }
                 &__ubicacion {
-                    @include fnFont("Raleway-Medium", 10px, none, $shade-500);
+                    @include fnFont("Raleway-Medium", 10px, none, $shade-600);
 
                     padding-bottom: 5mm;
                 }
                 ul {
                     margin: 0;
                     padding-left: 4mm;
-                    @include fnFont("Raleway-Medium", 10px, none, $shade-500);
+                    @include fnFont("Raleway-Medium", 10px, none, $shade-600);
                 }
             }
         }

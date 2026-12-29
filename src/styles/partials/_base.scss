@@ -378,7 +378,7 @@ a {
             @include fnFont("Raleway-Bold", 3.2rem, none, $shade-700);
         }
         .desc {
-            @include fnFont("Raleway-Medium", 1.4rem, none, $shade-500);
+            @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
         }
     }
     &__img {

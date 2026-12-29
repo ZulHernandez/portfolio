@@ -164,13 +164,13 @@ a {
 
 .text-normal {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .text-normal {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .text-normal {
@@ -187,13 +187,13 @@ a {
 }
 .div-title h2 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 3.2rem;
+  font-size: max(3.2rem, 22px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .div-title h2 {
-    font-size: 3.84rem;
+    font-size: max(3.84rem, 22px);
   }
 }
 .div-title img {
@@ -238,13 +238,13 @@ a {
   align-items: center;
   gap: 1rem;
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   .btn {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .btn {
@@ -267,14 +267,14 @@ a {
 }
 .btn.primary:hover {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   -webkit-text-decoration: underline dotted;
           text-decoration: underline dotted;
   color: #fff;
 }
 @media (max-width: 860px) {
   .btn.primary:hover {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .btn.primary:hover {
@@ -294,14 +294,14 @@ a {
 }
 .btn.secondary:hover {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   -webkit-text-decoration: underline dotted;
           text-decoration: underline dotted;
   color: #fff;
 }
 @media (max-width: 860px) {
   .btn.secondary:hover {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .btn.secondary:hover {
@@ -386,26 +386,26 @@ a {
 }
 .nav-header__links span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .nav-header__links span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 @media (max-width: 860px) {
   .nav-header__links span {
     font-family: "Raleway-SemiBold", sans-serif;
-    font-size: 7rem;
+    font-size: max(7rem, 22px);
     text-decoration: none;
     color: #333333;
   }
 }
 @media (max-width: 860px) and (max-width: 860px) {
   .nav-header__links span {
-    font-size: 8.4rem;
+    font-size: max(8.4rem, 22px);
   }
 }
 .nav-header__links span {
@@ -417,26 +417,26 @@ a {
 }
 .nav-header__links span.active {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   .nav-header__links span.active {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 @media (max-width: 860px) {
   .nav-header__links span.active {
     font-family: "Raleway-SemiBold", sans-serif;
-    font-size: 7rem;
+    font-size: max(7rem, 22px);
     text-decoration: none;
     color: #ff2079;
   }
 }
 @media (max-width: 860px) and (max-width: 860px) {
   .nav-header__links span.active {
-    font-size: 8.4rem;
+    font-size: max(8.4rem, 22px);
   }
 }
 .nav-header__links span.active {
@@ -445,14 +445,14 @@ a {
 .nav-header__options span,
 .nav-header__options button {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .nav-header__options span,
   .nav-header__options button {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .nav-header__options span,
@@ -575,13 +575,13 @@ a {
 }
 .tags-list__tag span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   .tags-list__tag span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .tags-list__tag.active {
@@ -589,13 +589,13 @@ a {
 }
 .tags-list__tag.active span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   .tags-list__tag.active span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .tags-list__tag.active img {
@@ -625,35 +625,35 @@ a {
 }
 .card-kpi__header h4 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .card-kpi__header h4 {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .card-kpi__header h5 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 3.2rem;
+  font-size: max(3.2rem, 22px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .card-kpi__header h5 {
-    font-size: 3.84rem;
+    font-size: max(3.84rem, 22px);
   }
 }
 .card-kpi__header .desc {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .card-kpi__header .desc {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .card-kpi__img {
@@ -739,27 +739,27 @@ a {
 #hola #hola-head h2,
 #hello #hola-head h2 {
   font-family: "Raleway-Regular", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #hola #hola-head h2,
   #hello #hola-head h2 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 #hola #hola-head h1,
 #hello #hola-head h1 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 8.5rem;
+  font-size: max(8.5rem, 22px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   #hola #hola-head h1,
   #hello #hola-head h1 {
-    font-size: 10.2rem;
+    font-size: max(10.2rem, 22px);
   }
 }
 #hola #hola-head h1,
@@ -784,14 +784,14 @@ a {
 #hola #hola-head #pd,
 #hello #hola-head #pd {
   font-family: "RockSalt-Regular", sans-serif;
-  font-size: 2.5rem;
+  font-size: max(2.5rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #hola #hola-head #pd,
   #hello #hola-head #pd {
-    font-size: 3rem;
+    font-size: max(3rem, 18px);
   }
 }
 #hola #hola-head #pd,
@@ -808,14 +808,14 @@ a {
 #hola #hola-head #point,
 #hello #hola-head #point {
   font-family: "Raleway-Black", sans-serif;
-  font-size: 2.5rem;
+  font-size: max(2.5rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #hola #hola-head #point,
   #hello #hola-head #point {
-    font-size: 3rem;
+    font-size: max(3rem, 18px);
   }
 }
 #hola #hola-head #point,
@@ -825,14 +825,14 @@ a {
 #hola #hola-head #sd,
 #hello #hola-head #sd {
   font-family: "IBM Plex Mono", sans-serif;
-  font-size: 2.5rem;
+  font-size: max(2.5rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #hola #hola-head #sd,
   #hello #hola-head #sd {
-    font-size: 3rem;
+    font-size: max(3rem, 18px);
   }
 }
 #hola #hola-head #sd,
@@ -867,14 +867,14 @@ a {
 #hola #hola-text p,
 #hello #hola-text p {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #hola #hola-text p,
   #hello #hola-text p {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #hola #hola-cta,
@@ -965,24 +965,24 @@ a {
 }
 #colab .colab-card__head__text h3 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #colab .colab-card__head__text h3 {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #colab .colab-card h4 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #colab .colab-card h4 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 #colab .colab-card ul {
@@ -990,13 +990,13 @@ a {
 }
 #colab .colab-card li {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #colab .colab-card li {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 
@@ -1040,14 +1040,14 @@ a {
 #conozcamonos .contact-card__text p,
 #getInTouch .contact-card__text p {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #conozcamonos .contact-card__text p,
   #getInTouch .contact-card__text p {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #conozcamonos .contact-card__text-link,
@@ -1072,14 +1072,14 @@ a {
 #conozcamonos .contact-card__text-link span,
 #getInTouch .contact-card__text-link span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #conozcamonos .contact-card__text-link span,
   #getInTouch .contact-card__text-link span {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 #conozcamonos .contact-card__redes,
@@ -1131,6 +1131,9 @@ footer {
     gap: 5rem;
   }
 }
+footer .nav-header__options button:not(.active) {
+  color: #fff;
+}
 footer .footer__links {
   width: 100%;
   display: flex;
@@ -1167,24 +1170,24 @@ footer .footer__links-card {
 }
 footer .footer__links-card h4 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   footer .footer__links-card h4 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 footer .footer__links-card span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   footer .footer__links-card span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 footer .footer__links-card span {
@@ -1196,13 +1199,13 @@ footer .footer__links-card span:hover {
 }
 footer .footer__links-card span.active {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   footer .footer__links-card span.active {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 footer .footer__links-card span.active {
@@ -1241,13 +1244,13 @@ footer img {
 }
 .div-error h1 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 4rem;
+  font-size: max(4rem, 22px);
   text-decoration: none;
   color: #ff3c8a;
 }
 @media (max-width: 860px) {
   .div-error h1 {
-    font-size: 4.8rem;
+    font-size: max(4.8rem, 22px);
   }
 }
 .div-error h1 {
@@ -1255,13 +1258,13 @@ footer img {
 }
 .div-error p {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .div-error p {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 .div-error .work__cta {
@@ -1308,14 +1311,14 @@ footer img {
   padding: 0.8rem 1.5rem;
   border-radius: 1rem;
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #mis-trabajos .work-card__body-info-tags span,
   #my-works .work-card__body-info-tags span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #mis-trabajos .work-list,
@@ -1396,14 +1399,14 @@ footer img {
 #mis-trabajos .work-list .work-card__body-info-head h3,
 #my-works .work-list .work-card__body-info-head h3 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #mis-trabajos .work-list .work-card__body-info-head h3,
   #my-works .work-list .work-card__body-info-head h3 {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #mis-trabajos .work-list .work-card__body-foot,
@@ -1426,14 +1429,14 @@ footer img {
 #mis-trabajos .work-list .work-card__body-foot .info-date,
 #my-works .work-list .work-card__body-foot .info-date {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   #mis-trabajos .work-list .work-card__body-foot .info-date,
   #my-works .work-list .work-card__body-foot .info-date {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #mis-trabajos .work-list .work-card__body-foot .info__comp,
@@ -1509,14 +1512,14 @@ footer img {
 #linea-del-tiempo .time-line-filters__boton span,
 #timeline .time-line-filters__boton span {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #linea-del-tiempo .time-line-filters__boton span,
   #timeline .time-line-filters__boton span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #linea-del-tiempo .time-line-filters__boton.active,
@@ -1526,14 +1529,14 @@ footer img {
 #linea-del-tiempo .time-line-filters__boton.active span,
 #timeline .time-line-filters__boton.active span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #linea-del-tiempo .time-line-filters__boton.active span,
   #timeline .time-line-filters__boton.active span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #linea-del-tiempo .time-line-filters__boton.active img,
@@ -1590,14 +1593,14 @@ footer img {
 #linea-del-tiempo .time-line-measure__line span,
 #timeline .time-line-measure__line span {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #linea-del-tiempo .time-line-measure__line span,
   #timeline .time-line-measure__line span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #linea-del-tiempo .time-line-squema,
@@ -1622,14 +1625,14 @@ footer img {
   background-color: #333333;
   padding: 0.5rem 1rem;
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #linea-del-tiempo .time-line-squema__container-item span,
   #timeline .time-line-squema__container-item span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #linea-del-tiempo .time-line-squema__container-item span,
@@ -1744,27 +1747,27 @@ footer img {
 #linea-del-tiempo .time-line-info__card-head__text h2,
 #timeline .time-line-info__card-head__text h2 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #linea-del-tiempo .time-line-info__card-head__text h2,
   #timeline .time-line-info__card-head__text h2 {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #linea-del-tiempo .time-line-info h3,
 #timeline .time-line-info h3 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #linea-del-tiempo .time-line-info h3,
   #timeline .time-line-info h3 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 #linea-del-tiempo .time-line-info h3,
@@ -2003,27 +2006,27 @@ footer img {
 #esto-soy-yo .tab-content__info-text h2,
 #this-is-me .tab-content__info-text h2 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .tab-content__info-text h2,
   #this-is-me .tab-content__info-text h2 {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #esto-soy-yo .tab-content__info-text h4,
 #this-is-me .tab-content__info-text h4 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .tab-content__info-text h4,
   #this-is-me .tab-content__info-text h4 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 #esto-soy-yo .tab-content__info-text__list,
@@ -2059,14 +2062,14 @@ footer img {
 #esto-soy-yo .tab-content__info-text__list-item span,
 #this-is-me .tab-content__info-text__list-item span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .tab-content__info-text__list-item span,
   #this-is-me .tab-content__info-text__list-item span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #esto-soy-yo .music-nav,
@@ -2144,14 +2147,14 @@ footer img {
 #esto-soy-yo .music-list .music-card__info h3,
 #this-is-me .music-list .music-card__info h3 {
   font-family: "Raleway-Black", sans-serif;
-  font-size: 3rem;
+  font-size: max(3rem, 22px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .music-list .music-card__info h3,
   #this-is-me .music-list .music-card__info h3 {
-    font-size: 3.6rem;
+    font-size: max(3.6rem, 22px);
   }
 }
 #esto-soy-yo .music-list .music-card__info h3,
@@ -2161,27 +2164,27 @@ footer img {
 #esto-soy-yo .music-list .music-card__info p,
 #this-is-me .music-list .music-card__info p {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .music-list .music-card__info p,
   #this-is-me .music-list .music-card__info p {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #esto-soy-yo .music-list .music-card__info #year,
 #this-is-me .music-list .music-card__info #year {
   font-family: "Raleway-Regular", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .music-list .music-card__info #year,
   #this-is-me .music-list .music-card__info #year {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #esto-soy-yo .frame-container,
@@ -2245,14 +2248,14 @@ footer img {
 #esto-soy-yo .receipe__ingredients h3,
 #this-is-me .receipe__ingredients h3 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .receipe__ingredients h3,
   #this-is-me .receipe__ingredients h3 {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #esto-soy-yo .receipe__ingredients-list,
@@ -2290,14 +2293,14 @@ footer img {
 #esto-soy-yo .receipe__instructions h3,
 #this-is-me .receipe__instructions h3 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #esto-soy-yo .receipe__instructions h3,
   #this-is-me .receipe__instructions h3 {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #esto-soy-yo .receipe__instructions-list,
@@ -2346,13 +2349,13 @@ footer img {
 
 .io-subtitle {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2.2rem;
+  font-size: max(2.2rem, 16px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-subtitle {
-    font-size: 2.64rem;
+    font-size: max(2.64rem, 16px);
   }
 }
 .io-subtitle {
@@ -2491,13 +2494,13 @@ footer img {
 }
 .io-levels__level strong {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 7.2rem;
+  font-size: max(7.2rem, 22px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .io-levels__level strong {
-    font-size: 8.64rem;
+    font-size: max(8.64rem, 22px);
   }
 }
 .io-levels__level strong {
@@ -2506,13 +2509,13 @@ footer img {
 }
 .io-levels__level span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-levels__level span {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 .io-levels__level code {
@@ -2551,13 +2554,13 @@ footer img {
 }
 .io-shared__legend strong {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 5.6rem;
+  font-size: max(5.6rem, 22px);
   text-decoration: none;
   color: #808080;
 }
 @media (max-width: 860px) {
   .io-shared__legend strong {
-    font-size: 6.72rem;
+    font-size: max(6.72rem, 22px);
   }
 }
 .io-shared__legend strong {
@@ -2566,13 +2569,13 @@ footer img {
 }
 .io-shared__legend span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-shared__legend span {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 .io-shared__legend .is-shared strong {
@@ -2834,13 +2837,13 @@ footer img {
 }
 .brand-demo__tokens em {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.2rem;
+  font-size: max(1.2rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .brand-demo__tokens em {
-    font-size: 1.44rem;
+    font-size: max(1.44rem, 12px);
   }
 }
 .brand-demo__tokens em {
@@ -2851,13 +2854,13 @@ footer img {
 }
 .brand-demo small {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .brand-demo small {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 
@@ -2912,13 +2915,13 @@ footer img {
 }
 .io-guides__figure strong {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 12rem;
+  font-size: max(12rem, 22px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   .io-guides__figure strong {
-    font-size: 14.4rem;
+    font-size: max(14.4rem, 22px);
   }
 }
 .io-guides__figure strong {
@@ -2927,13 +2930,13 @@ footer img {
 }
 .io-guides__figure span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .io-guides__figure span {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 
@@ -2998,13 +3001,13 @@ footer img {
 }
 .io-voices__row > span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-voices__row > span {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 .io-voices__row img {
@@ -3013,13 +3016,13 @@ footer img {
 }
 .io-voices__row p {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2.2rem;
+  font-size: max(2.2rem, 16px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   .io-voices__row p {
-    font-size: 2.64rem;
+    font-size: max(2.64rem, 16px);
   }
 }
 .io-voices__row p {
@@ -3065,24 +3068,24 @@ footer img {
 }
 .io-flow__step h4 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .io-flow__step h4 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .io-flow__step span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-flow__step span {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 
@@ -3105,24 +3108,24 @@ footer img {
 }
 .io-change span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-change span {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .io-change strong {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 5.6rem;
+  font-size: max(5.6rem, 22px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .io-change strong {
-    font-size: 6.72rem;
+    font-size: max(6.72rem, 22px);
   }
 }
 .io-change strong {
@@ -3221,13 +3224,13 @@ footer img {
 }
 .io-teams__card li span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .io-teams__card li span {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 .io-teams__header {
@@ -3241,13 +3244,13 @@ footer img {
 }
 .io-teams__header h4 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: currentColor;
 }
 @media (max-width: 860px) {
   .io-teams__header h4 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 
@@ -3276,13 +3279,13 @@ footer img {
 }
 .io-part__figure strong {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 14rem;
+  font-size: max(14rem, 22px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   .io-part__figure strong {
-    font-size: 16.8rem;
+    font-size: max(16.8rem, 22px);
   }
 }
 .io-part__figure strong {
@@ -3329,13 +3332,13 @@ footer img {
 }
 .io-credits__group h4 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: currentColor;
 }
 @media (max-width: 860px) {
   .io-credits__group h4 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .io-credits__group h4 {
@@ -3364,24 +3367,24 @@ footer img {
 }
 .io-credits__item h5 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .io-credits__item h5 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .io-credits__item span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .io-credits__item span {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 
@@ -3470,27 +3473,27 @@ footer img {
 #sumario .sumario-card__body-text-upper-head h2,
 #summary .sumario-card__body-text-upper-head h2 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #sumario .sumario-card__body-text-upper-head h2,
   #summary .sumario-card__body-text-upper-head h2 {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 #sumario .sumario-card__body-text-upper-head span,
 #summary .sumario-card__body-text-upper-head span {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #sumario .sumario-card__body-text-upper-head span,
   #summary .sumario-card__body-text-upper-head span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #sumario .sumario-card__body-text-lower,
@@ -3526,20 +3529,20 @@ footer img {
 #sumario .sumario-card__body-text-lower-bullets h3,
 #summary .sumario-card__body-text-lower-bullets h3 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #sumario .sumario-card__body-text-lower-bullets h3,
   #summary .sumario-card__body-text-lower-bullets h3 {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #sumario .sumario-card__body-text-lower-bullets #principal,
 #summary .sumario-card__body-text-lower-bullets #principal {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   -webkit-text-decoration: underline dotted;
           text-decoration: underline dotted;
   color: #666666;
@@ -3547,7 +3550,7 @@ footer img {
 @media (max-width: 860px) {
   #sumario .sumario-card__body-text-lower-bullets #principal,
   #summary .sumario-card__body-text-lower-bullets #principal {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 
@@ -3636,27 +3639,27 @@ footer img {
 #contexto .time-list .time-card-body__item-head h5,
 #context .time-list .time-card-body__item-head h5 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   #contexto .time-list .time-card-body__item-head h5,
   #context .time-list .time-card-body__item-head h5 {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #contexto .time-list .time-card-body__item-head h6,
 #context .time-list .time-card-body__item-head h6 {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #contexto .time-list .time-card-body__item-head h6,
   #context .time-list .time-card-body__item-head h6 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 #contexto .time-list .time-card-body__item-head h6,
@@ -3670,13 +3673,13 @@ footer img {
 
 .bullet-point__title {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .bullet-point__title {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 
@@ -3742,13 +3745,13 @@ footer img {
 }
 .tokens-list__card-header-title span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .tokens-list__card-header-title span {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 .tokens-list #beta {
@@ -3844,13 +3847,13 @@ footer img {
 }
 .kpis-list__card-header span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .kpis-list__card-header span {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 @media (max-width: 860px) {
@@ -3883,14 +3886,14 @@ footer img {
 #mejora-de-insumos .subtitle,
 #improvement-of-inputs .subtitle {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #mejora-de-insumos .subtitle,
   #improvement-of-inputs .subtitle {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #mejora-de-insumos .bullet,
@@ -3955,14 +3958,14 @@ footer img {
 #mejora-de-insumos .bullet__body__card-title,
 #improvement-of-inputs .bullet__body__card-title {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #mejora-de-insumos .bullet__body__card-title,
   #improvement-of-inputs .bullet__body__card-title {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 #mejora-de-insumos .bullet__carrousel,
@@ -4112,14 +4115,14 @@ footer img {
 #automatizacion-de-procesos .plugins-carrousel__card .subtitle,
 #automation-of-processes .plugins-carrousel__card .subtitle {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #automatizacion-de-procesos .plugins-carrousel__card .subtitle,
   #automation-of-processes .plugins-carrousel__card .subtitle {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #automatizacion-de-procesos .carrousel-nav,
@@ -4171,14 +4174,14 @@ footer img {
 #futuros-pasos .subtitle,
 #future-steps .subtitle {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   #futuros-pasos .subtitle,
   #future-steps .subtitle {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 #futuros-pasos .subtitle,
@@ -4262,14 +4265,16 @@ footer img {
 #future-steps .backlog__card-header {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: 1.5rem;
+  flex-wrap: wrap;
   width: 100%;
 }
 #futuros-pasos .backlog__card-header img,
 #future-steps .backlog__card-header img {
-  width: 6rem;
+  width: 3.2rem;
+  min-width: 24px;
 }
 #futuros-pasos .backlog__card-header-title,
 #future-steps .backlog__card-header-title {
@@ -4278,18 +4283,20 @@ footer img {
   justify-content: center;
   align-items: flex-start;
   gap: 0rem;
+  flex: 1 1 0;
+  min-width: 0;
 }
 #futuros-pasos .backlog__card-header-title span,
 #future-steps .backlog__card-header-title span {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #futuros-pasos .backlog__card-header-title span,
   #future-steps .backlog__card-header-title span {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 #futuros-pasos .backlog__card-header-title span,
@@ -4301,23 +4308,22 @@ footer img {
 #future-steps .backlog__card-header-tag {
   display: flex;
   flex-direction: row;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: flex-start;
   gap: 0rem;
-  width: 100%;
-  height: 100%;
+  flex-basis: 100%;
 }
 #futuros-pasos .backlog__card-header-tag span,
 #future-steps .backlog__card-header-tag span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #futuros-pasos .backlog__card-header-tag span,
   #future-steps .backlog__card-header-tag span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #futuros-pasos .backlog__card-header-tag span,
@@ -4341,13 +4347,13 @@ footer img {
   padding: 0.8rem 1.5rem;
   border-radius: 1rem;
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   .work-card__body-info-tags span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 
@@ -4417,13 +4423,13 @@ footer img {
 }
 .work-list .work-card__body-info-head h3 {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .work-list .work-card__body-info-head h3 {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 .work-list .work-card__body-foot {
@@ -4443,13 +4449,13 @@ footer img {
 }
 .work-list .work-card__body-foot .info-date {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .work-list .work-card__body-foot .info-date {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .work-list .work-card__body-foot .info__comp {
@@ -4475,11 +4481,9 @@ footer img {
   width: 100%;
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
   gap: 5rem;
-  clip-path: fill-box;
-  overflow-x: scroll;
 }
 @media (max-width: 860px) {
   #contexto .context-data,
@@ -4489,7 +4493,6 @@ footer img {
     justify-content: center;
     align-items: center;
     gap: 3rem;
-    overflow-x: visible;
   }
 }
 #contexto .context-data__uno,
@@ -4499,11 +4502,13 @@ footer img {
   justify-content: flex-start;
   align-items: center;
   gap: 3rem;
-  min-width: 60rem;
+  flex: 1 1 0;
+  min-width: 0;
 }
 @media (max-width: 860px) {
   #contexto .context-data__uno,
   #context .context-data__uno {
+    flex: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -4543,17 +4548,19 @@ footer img {
   justify-content: center;
   align-items: center;
   gap: 2rem;
-  padding: 0px 5rem;
+  flex: 0 1 auto;
+  max-width: 26rem;
 }
 @media (max-width: 860px) {
   #contexto .context-data__dos,
   #context .context-data__dos {
     width: 100%;
-    padding: 0px;
+    max-width: none;
   }
 }
 #contexto .context-data__dos img,
 #context .context-data__dos img {
+  max-width: 100%;
   height: 10rem;
 }
 #contexto .context-data__dos-pistolas,
@@ -4588,22 +4595,6 @@ footer img {
   #contexto .context-data__dos,
   #context .context-data__dos {
     padding-bottom: 0rem;
-  }
-}
-#contexto .context-data-nav,
-#context .context-data-nav {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  gap: -1rem;
-  width: 100%;
-  margin-top: 0.5rem;
-}
-@media (max-width: 860px) {
-  #contexto .context-data-nav,
-  #context .context-data-nav {
-    display: none;
   }
 }
 
@@ -4678,7 +4669,7 @@ footer img {
   justify-content: flex-start;
   align-items: flex-start;
   gap: 1.2rem;
-  width: 9rem;
+  width: 10.5rem;
   flex-shrink: 0;
   padding-top: 5rem;
 }
@@ -4720,16 +4711,16 @@ footer img {
 }
 #interfaz .schema-legenda__label,
 #interface .schema-legenda__label {
-  width: 6rem;
+  width: max(7.5rem, 75px);
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.15rem;
+  font-size: max(1.2rem, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   #interfaz .schema-legenda__label,
   #interface .schema-legenda__label {
-    font-size: 1.38rem;
+    font-size: max(1.44rem, 12px);
   }
 }
 #interfaz .schema-legenda__label,
@@ -4774,7 +4765,7 @@ footer img {
 #interface .flow-schema-diagram {
   position: relative;
   width: 100%;
-  min-width: 78rem;
+  min-width: max(78rem, 860px);
   aspect-ratio: 860/660;
 }
 #interfaz .flow-schema-diagram__connectors,
@@ -4817,32 +4808,34 @@ footer img {
 #interfaz .flow-schema-diagram__node,
 #interface .flow-schema-diagram__node {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -11px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: 0.4rem;
-  width: 7.8rem;
+  gap: 6px;
+  width: 92px;
   color: #333333;
   transition: opacity 0.25s ease-in-out;
 }
 #interfaz .flow-schema-diagram__node svg,
 #interface .flow-schema-diagram__node svg {
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
 }
 #interfaz .flow-schema-diagram__node span,
 #interface .flow-schema-diagram__node span {
+  line-height: 1.15;
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1rem;
+  font-size: max(1.2rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #interfaz .flow-schema-diagram__node span,
   #interface .flow-schema-diagram__node span {
-    font-size: 1.2rem;
+    font-size: max(1.44rem, 12px);
   }
 }
 #interfaz .flow-schema-diagram__node span,
@@ -4853,11 +4846,11 @@ footer img {
 }
 #interfaz .flow-schema-diagram__node.is-external,
 #interface .flow-schema-diagram__node.is-external {
-  color: #999999;
+  color: #666666;
 }
 #interfaz .flow-schema-diagram__node.is-external span,
 #interface .flow-schema-diagram__node.is-external span {
-  color: #999999;
+  color: #666666;
 }
 #interfaz .flow-schema-diagram__node.is-main,
 #interface .flow-schema-diagram__node.is-main {
@@ -4873,8 +4866,22 @@ footer img {
 }
 #interfaz .flow-schema-diagram-hint,
 #interface .flow-schema-diagram-hint {
-  color: #808080;
+  color: #666666;
   font-style: italic;
+}
+#interfaz .flow-schema-diagram-hint.is-swipe,
+#interface .flow-schema-diagram-hint.is-swipe {
+  display: none;
+}
+@media (max-width: 860px) {
+  #interfaz .flow-schema-diagram-hint.is-hover,
+  #interface .flow-schema-diagram-hint.is-hover {
+    display: none;
+  }
+  #interfaz .flow-schema-diagram-hint.is-swipe,
+  #interface .flow-schema-diagram-hint.is-swipe {
+    display: inline;
+  }
 }
 #interfaz .questions,
 #interface .questions {
@@ -4928,27 +4935,27 @@ footer img {
   gap: 0rem;
   padding: 2rem 3rem;
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #interfaz .questions__item-grafica-barra,
   #interface .questions__item-grafica-barra {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #interfaz .questions__item-grafica-preg span,
 #interface .questions__item-grafica-preg span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   #interfaz .questions__item-grafica-preg span,
   #interface .questions__item-grafica-preg span {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 #interfaz .questions__item-grafica-preg,
@@ -4956,14 +4963,14 @@ footer img {
   width: 100%;
   text-align: center;
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.25rem;
+  font-size: max(1.25rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   #interfaz .questions__item-grafica-preg,
   #interface .questions__item-grafica-preg {
-    font-size: 1.5rem;
+    font-size: max(1.5rem, 12px);
   }
 }
 #interfaz .questions__item-grafica-preg,
@@ -5066,14 +5073,14 @@ footer img {
 #interfaz .rank-bars__item-label span,
 #interface .rank-bars__item-label span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #interfaz .rank-bars__item-label span,
   #interface .rank-bars__item-label span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #interfaz .rank-bars__item-track,
@@ -5106,14 +5113,14 @@ footer img {
 #interfaz .rank-bars__item-fill span,
 #interface .rank-bars__item-fill span {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   #interfaz .rank-bars__item-fill span,
   #interface .rank-bars__item-fill span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #interfaz .exercise,
@@ -5217,14 +5224,14 @@ footer img {
 #interfaz .exercise__text-column__item h3,
 #interface .exercise__text-column__item h3 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #interfaz .exercise__text-column__item h3,
   #interface .exercise__text-column__item h3 {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 
@@ -5275,14 +5282,14 @@ footer img {
   align-items: center;
   gap: 0.8rem;
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #notificaciones .example .noti-tabs__tab,
   #notifications .example .noti-tabs__tab {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #notificaciones .example .noti-tabs__tab,
@@ -5382,6 +5389,16 @@ footer img {
   gap: 0.5rem;
   cursor: pointer;
   width: 10rem;
+}
+@media (max-width: 860px) {
+  #flujo-y-metodos .flow-schema-item,
+  #flow-and-methods .flow-schema-item {
+    width: 92px;
+    flex-shrink: 0;
+  }
+}
+#flujo-y-metodos .flow-schema-item,
+#flow-and-methods .flow-schema-item {
   transition: all 0.3s ease-in-out;
 }
 #flujo-y-metodos .flow-schema-item img,
@@ -5392,14 +5409,14 @@ footer img {
 #flujo-y-metodos .flow-schema-item span,
 #flow-and-methods .flow-schema-item span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.2rem;
+  font-size: max(1.2rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   #flujo-y-metodos .flow-schema-item span,
   #flow-and-methods .flow-schema-item span {
-    font-size: 1.44rem;
+    font-size: max(1.44rem, 12px);
   }
 }
 #flujo-y-metodos .flow-schema-item span,
@@ -5421,14 +5438,14 @@ footer img {
 #flujo-y-metodos .testflow-tabs__tab,
 #flow-and-methods .testflow-tabs__tab {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   #flujo-y-metodos .testflow-tabs__tab,
   #flow-and-methods .testflow-tabs__tab {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 #flujo-y-metodos .testflow-tabs__tab,
@@ -5528,6 +5545,16 @@ footer img {
   gap: 0.5rem;
   cursor: default;
   width: 10rem;
+}
+@media (max-width: 860px) {
+  #flujo-y-metodos .flow-description-content .flow-schema-item,
+  #flow-and-methods .flow-description-content .flow-schema-item {
+    width: 92px;
+    flex-shrink: 0;
+  }
+}
+#flujo-y-metodos .flow-description-content .flow-schema-item,
+#flow-and-methods .flow-description-content .flow-schema-item {
   transition: all 0.3s ease-in-out;
 }
 #flujo-y-metodos .flow-description-content .flow-schema-item img,
@@ -5538,14 +5565,14 @@ footer img {
 #flujo-y-metodos .flow-description-content .flow-schema-item span,
 #flow-and-methods .flow-description-content .flow-schema-item span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.2rem;
+  font-size: max(1.2rem, 12px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   #flujo-y-metodos .flow-description-content .flow-schema-item span,
   #flow-and-methods .flow-description-content .flow-schema-item span {
-    font-size: 1.44rem;
+    font-size: max(1.44rem, 12px);
   }
 }
 #flujo-y-metodos .flow-description-content .flow-schema-item span,
@@ -5674,13 +5701,13 @@ footer img {
 }
 .step-columns__item-legend div span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .step-columns__item-legend div span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .step-columns__item-legendList {
@@ -5718,13 +5745,13 @@ footer img {
 }
 .step-columns__item-legendList div span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .step-columns__item-legendList div span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .step-columns__item-barra {
@@ -5788,13 +5815,13 @@ footer img {
 .subtitle {
   width: 100%;
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .subtitle {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 
@@ -5880,13 +5907,13 @@ iframe {
 }
 .design-space .second-column .title {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .design-space .second-column .title {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 .design-space .second-column .title {
@@ -5900,13 +5927,13 @@ iframe {
 }
 .design-space .second-column .typo {
   font-family: "Raleway-Regular", sans-serif;
-  font-size: 2.4rem;
+  font-size: max(2.4rem, 18px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .design-space .second-column .typo {
-    font-size: 2.88rem;
+    font-size: max(2.88rem, 18px);
   }
 }
 .design-space .second-column .typo {
@@ -5957,13 +5984,13 @@ iframe {
   width: 100%;
   text-align: center;
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .design-space .second-column .colours div span {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 .design-space .second-column .colours div span {
@@ -6122,14 +6149,14 @@ iframe {
   width: 100%;
   text-align: center;
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   #programacion .tech-chart-element span,
   #programming .tech-chart-element span {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 #programacion .tech-chart-element div,
@@ -6215,13 +6242,13 @@ iframe {
 }
 .activa-context-row__logos-x {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #999999;
 }
 @media (max-width: 860px) {
   .activa-context-row__logos-x {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 .activa-context-row__stack {
@@ -6233,13 +6260,13 @@ iframe {
 }
 .activa-context-row__flows h5 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2rem;
+  font-size: max(2rem, 16px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .activa-context-row__flows h5 {
-    font-size: 2.4rem;
+    font-size: max(2.4rem, 16px);
   }
 }
 .activa-context-row__flows h5 {
@@ -6255,13 +6282,13 @@ iframe {
 }
 .activa-context-row__flows ul li {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .activa-context-row__flows ul li {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 
@@ -6275,13 +6302,13 @@ iframe {
 }
 .activa-ejes__title {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.5rem;
+  font-size: max(1.5rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .activa-ejes__title {
-    font-size: 1.8rem;
+    font-size: max(1.8rem, 12px);
   }
 }
 
@@ -6328,13 +6355,13 @@ iframe {
 }
 .activa-account-card h3 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 2.2rem;
+  font-size: max(2.2rem, 16px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .activa-account-card h3 {
-    font-size: 2.64rem;
+    font-size: max(2.64rem, 16px);
   }
 }
 .activa-account-card h3.is-n4 {
@@ -6358,139 +6385,235 @@ iframe {
   }
 }
 
-.activa-flow-block {
-  width: 100%;
+.activa-flows {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-items: flex-start;
-  gap: 1.5rem;
+  align-items: stretch;
+  gap: 5rem;
+  width: 100%;
 }
-.activa-flow-block h5 {
-  font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
-  text-decoration: none;
-  color: #4d4d4d;
-}
-@media (max-width: 860px) {
-  .activa-flow-block h5 {
-    font-size: 2.16rem;
+@media (max-width: 1200px) {
+  .activa-flows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
   }
 }
-.activa-flow-block h5.is-n4 {
-  color: #ff2079;
-}
-.activa-flow-block__header {
+.activa-flows__legend {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  gap: 1rem;
+  gap: 1.2rem;
+  flex-wrap: wrap;
 }
-.activa-flow-block__header img {
-  width: 2.4rem;
-  height: 2.4rem;
+@media (max-width: 1200px) {
+  .activa-flows__legend {
+    grid-column: 1/-1;
+  }
+}
+.activa-flows__legend span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .activa-flows__legend span {
+    font-size: max(1.68rem, 12px);
+  }
+}
+.activa-flows__legend span {
+  padding: 0.6rem 1.4rem;
+  border-radius: 2rem;
+}
+.activa-flows__legend span.is-shared {
+  background-color: #ffe3ee;
+}
+.activa-flows__legend span.is-optional {
+  border: 0.15rem dashed #ff90bc;
 }
 
-#flujos .flow-schema {
+.activa-flow {
+  --flow-color: #4d4d4d;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 2rem;
+  min-width: 0;
+}
+.activa-flow.is-n4 {
+  --flow-color: #ff2079;
+}
+.activa-flow__header {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+}
+.activa-flow__header img {
+  width: 2.4rem;
+  height: 2.4rem;
+  min-width: 20px;
+}
+.activa-flow__header h5 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.8rem, 14px);
+  text-decoration: none;
+  color: var(--flow-color);
+}
+@media (max-width: 860px) {
+  .activa-flow__header h5 {
+    font-size: max(2.16rem, 14px);
+  }
+}
+.activa-flow__steps {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 0rem;
-  width: 100%;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding-bottom: 1rem;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-#flujos .flow-schema-item {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  width: 11rem;
-  flex-shrink: 0;
-  text-align: center;
-}
-#flujos .flow-schema-item img {
-  width: 3.2rem;
-  height: 3.2rem;
-}
-#flujos .flow-schema-item span {
-  font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.3rem;
-  text-decoration: none;
-  color: #4d4d4d;
-}
-@media (max-width: 860px) {
-  #flujos .flow-schema-item span {
-    font-size: 1.56rem;
+@media (max-width: 1200px) {
+  .activa-flow__steps {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 14px;
   }
 }
-#flujos .flow-schema-item span {
-  text-align: center;
-}
-#flujos .flow-connector {
-  width: 3rem;
-  height: 0.3rem;
-  min-width: 3rem;
-  margin-top: 2.5rem;
-  border-radius: 1rem;
-  background-image: linear-gradient(90deg, #808080 50%, transparent 50%);
-  background-size: 1.6rem 0.3rem;
-  animation: activa-flow-connector-move 1.2s linear infinite;
-}
-#flujos .flow-schema.is-n4 .flow-connector {
-  background-image: linear-gradient(90deg, #ff2079 50%, transparent 50%);
-}
-@media (prefers-reduced-motion: reduce) {
-  #flujos .flow-connector {
-    animation: none;
-  }
-}
-#flujos .activa-flow-schema-column {
+.activa-flow__steps li {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  gap: 1rem;
-  flex-shrink: 0;
+  gap: 0.8rem;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
 }
-#flujos .activa-flow-branch {
+@media (max-width: 1200px) {
+  .activa-flow__steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    gap: 6px 10px;
+    flex: none;
+    text-align: left;
+  }
+}
+.activa-flow__steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.4rem;
+  left: calc(50% + 3rem);
+  width: calc(100% - 6rem);
+  border-top: 0.2rem dashed var(--flow-color);
+  opacity: 0.5;
+}
+@media (max-width: 1200px) {
+  .activa-flow__steps li:not(:last-child)::after {
+    top: 41px;
+    left: 19px;
+    width: 0;
+    height: calc(100% - 28px);
+    border-top: none;
+    border-left: 2px dashed var(--flow-color);
+  }
+}
+.activa-flow__steps li.is-shared .activa-flow__icon {
+  background-color: #ffe3ee;
+}
+.activa-flow__icon {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
   gap: 0;
-  width: 11rem;
-  border: 0.15rem dashed #ffabcd;
-  border-radius: 0.8rem;
-  padding: 0.8rem;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
-#flujos .activa-flow-branch span {
-  font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.15rem;
+@media (max-width: 1200px) {
+  .activa-flow__icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+.activa-flow__icon img {
+  width: 60%;
+  height: 60%;
+}
+.activa-flow__label {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.2rem, 12px);
   text-decoration: none;
-  color: #ff2079;
+  color: #4d4d4d;
 }
 @media (max-width: 860px) {
-  #flujos .activa-flow-branch span {
-    font-size: 1.38rem;
+  .activa-flow__label {
+    font-size: max(1.44rem, 12px);
   }
 }
-#flujos .activa-flow-branch span {
-  text-align: center;
+.activa-flow__label {
+  padding: 0 0.3rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.activa-flow__branch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  width: calc(100% - 1rem);
+  box-sizing: border-box;
+  border: 0.15rem dashed #ff90bc;
+  border-radius: 0.8rem;
+  padding: 0.8rem 0.4rem;
+}
+@media (max-width: 1200px) {
+  .activa-flow__branch {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    grid-column: 2;
+    width: 100%;
+    padding: 6px 8px;
+  }
+}
+.activa-flow__branch img {
+  width: 2.4rem;
+  height: 2.4rem;
+  min-width: 20px;
+}
+.activa-flow__branch span {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.2rem, 12px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .activa-flow__branch span {
+    font-size: max(1.44rem, 12px);
+  }
+}
+.activa-flow__branch span {
+  line-height: 1.25;
 }
 
-@keyframes activa-flow-connector-move {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 1.6rem 0;
-  }
-}
 .activa-steps-row {
   display: flex;
   flex-direction: row;
@@ -6590,13 +6713,13 @@ iframe {
 }
 .activa-simulator-steps li span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .activa-simulator-steps li span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 @media (max-width: 860px) {
@@ -6644,13 +6767,13 @@ iframe {
 }
 .activa-invest-phones-row__block h4 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #ff2079;
 }
 @media (max-width: 860px) {
   .activa-invest-phones-row__block h4 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .activa-invest-phones-row__block h4 {
@@ -6736,24 +6859,24 @@ iframe {
 }
 .activa-phase-card h5 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   .activa-phase-card h5 {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .activa-phase-card span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #fff;
 }
 @media (max-width: 860px) {
   .activa-phase-card span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 
@@ -6800,13 +6923,13 @@ iframe {
 }
 .activa-homologacion-bullets li {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.6rem;
+  font-size: max(1.6rem, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .activa-homologacion-bullets li {
-    font-size: 1.92rem;
+    font-size: max(1.92rem, 12px);
   }
 }
 
@@ -6841,13 +6964,13 @@ iframe {
 }
 .activa-tab-switcher__pill span {
   font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.4rem;
+  font-size: max(1.4rem, 12px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .activa-tab-switcher__pill span {
-    font-size: 1.68rem;
+    font-size: max(1.68rem, 12px);
   }
 }
 .activa-tab-switcher__pill.is-active {
@@ -6893,13 +7016,13 @@ iframe {
 }
 .activa-glue-compare__col h5 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .activa-glue-compare__col h5 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 .activa-glue-compare__screens {
@@ -6928,13 +7051,13 @@ iframe {
 }
 .activa-glue-compare__screen span {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 1.3rem;
+  font-size: max(1.3rem, 12px);
   text-decoration: none;
   color: #666666;
 }
 @media (max-width: 860px) {
   .activa-glue-compare__screen span {
-    font-size: 1.56rem;
+    font-size: max(1.56rem, 12px);
   }
 }
 
@@ -6973,13 +7096,13 @@ iframe {
 }
 .activa-future-card h4 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.8rem;
+  font-size: max(1.8rem, 14px);
   text-decoration: none;
   color: #333333;
 }
 @media (max-width: 860px) {
   .activa-future-card h4 {
-    font-size: 2.16rem;
+    font-size: max(2.16rem, 14px);
   }
 }
 
@@ -7038,35 +7161,35 @@ iframe {
 }
 .resume__sheet-header__name {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 20px;
+  font-size: max(20px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-header__name {
-    font-size: 24px;
+    font-size: max(24px, 12px);
   }
 }
 .resume__sheet-header__separator {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 12px;
+  font-size: max(12px, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .resume__sheet-header__separator {
-    font-size: 14.4px;
+    font-size: max(14.4px, 12px);
   }
 }
 .resume__sheet-header__tagline {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 12px;
+  font-size: max(12px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-header__tagline {
-    font-size: 14.4px;
+    font-size: max(14.4px, 12px);
   }
 }
 .resume__sheet-header hr {
@@ -7117,13 +7240,13 @@ iframe {
 }
 .resume__sheet-content__info-card h3 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 12px;
+  font-size: max(12px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__info-card h3 {
-    font-size: 14.4px;
+    font-size: max(14.4px, 12px);
   }
 }
 .resume__sheet-content__info-card__bullets {
@@ -7135,36 +7258,36 @@ iframe {
 }
 .resume__sheet-content__info-card__bullets p {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__info-card__bullets p {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 .resume__sheet-content__info-card__bullets a p {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__info-card__bullets a p {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 .resume__sheet-content__info-card__inline-list {
   width: 100%;
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__info-card__inline-list {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 .resume__sheet-content__body-card {
@@ -7177,24 +7300,24 @@ iframe {
 }
 .resume__sheet-content__body-card h3 {
   font-family: "Raleway-Bold", sans-serif;
-  font-size: 12px;
+  font-size: max(12px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__body-card h3 {
-    font-size: 14.4px;
+    font-size: max(14.4px, 12px);
   }
 }
 .resume__sheet-content__body-card-summary {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__body-card-summary {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 .resume__sheet-content__body-card-experiencia {
@@ -7202,24 +7325,24 @@ iframe {
 }
 .resume__sheet-content__body-card-experiencia h4 {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
   color: #4d4d4d;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__body-card-experiencia h4 {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 .resume__sheet-content__body-card-experiencia__ubicacion {
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__body-card-experiencia__ubicacion {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 .resume__sheet-content__body-card-experiencia__ubicacion {
@@ -7229,13 +7352,13 @@ iframe {
   margin: 0;
   padding-left: 4mm;
   font-family: "Raleway-Medium", sans-serif;
-  font-size: 10px;
+  font-size: max(10px, 12px);
   text-decoration: none;
-  color: #808080;
+  color: #666666;
 }
 @media (max-width: 860px) {
   .resume__sheet-content__body-card-experiencia ul {
-    font-size: 12px;
+    font-size: max(12px, 12px);
   }
 }
 
