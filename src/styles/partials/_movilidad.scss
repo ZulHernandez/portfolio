@@ -6,25 +6,21 @@
 // #context es compartido por MoviLidad y HUBBUB (ambos montan su bloque de
 // contexto con id="context"), así que este bloque y su nav de flechas
 // homologan la experiencia en las dos páginas a la vez. En desktop/tablet
-// sigue siendo una fila con scroll horizontal, ahora con flechas visibles
-// (mismo patrón que .carrousel-nav en GLUE); en mobile se apila vertical y
-// se quita el scroll, para no depender de una barra de scroll nativa como
-// única pista de que hay más contenido.
+// es una fila que cabe completa; en mobile se apila vertical.
 #contexto,
 #context {
     .context-data {
         width: 100%;
-        @include fnFlex(row, flex-start, center, 5rem);
-        clip-path: fill-box;
-        overflow-x: scroll;
+        @include fnFlex(row, space-evenly, center, 5rem);
         @include mobile {
             @include fnFlex(column, center, center, 3rem);
-            overflow-x: visible;
         }
         &__uno {
             @include fnFlex(row, flex-start, center, 3rem);
-            min-width: 60rem;
+            flex: 0 1 auto;
+            min-width: 0;
             @include mobile {
+                flex: none;
                 @include fnFlex(column, center, center, 2rem);
                 min-width: auto;
                 width: 100%;
@@ -43,25 +39,25 @@
         }
         &__dos {
             @include fnFlex(column, center, center, 2rem);
-            padding: 0px 5rem;
+            flex: 0 1 auto;
+            max-width: 26rem;
             @include mobile {
                 width: 100%;
-                padding: 0px;
+                max-width: none;
             }
             img {
+                max-width: 100%;
                 height: 10rem;
             }
             &-pistolas {
-                @include fnFlex(row, flex-start, center, 1.5rem);
-                padding: 0px;
-                margin: 0px;
-                flex-wrap: wrap;
-                width: 15rem;
+                display: grid;
+                grid-template-columns: repeat(3, 4.5rem);
+                gap: 2rem 2.5rem;
+                justify-content: center;
                 img {
-                    width: 4rem;
-                }
-                span {
-                    width: 15rem;
+                    width: 4.5rem;
+                    height: 4.5rem;
+                    object-fit: contain;
                 }
             }
             #brandColab {
@@ -73,14 +69,6 @@
             }
         }
     }
-    .context-data-nav {
-        @include fnFlex(row, flex-end, center, -1rem);
-        width: 100%;
-        margin-top: 0.5rem;
-        @include mobile {
-            display: none;
-        }
-    }
 }
 
 #interfaz,
@@ -88,19 +76,52 @@
     .research {
         @include fnFlex(column, flex-start, center, 5rem);
         width: 100%;
-        &__brand {
-            @include fnFlex(column, flex-start, flex-start, 2rem);
+        &__tabs {
+            @include fnFlex(row, center, center, 1rem);
+            flex-wrap: wrap;
             width: 100%;
-            img {
-                height: 3rem;
-            }
-            &-screens {
-                @include fnFlex(row, flex-start, center, 3rem);
-                width: 100%;
-                flex-wrap: wrap;
-                img {
-                    height: 25rem;
+            button {
+                @include fnFlex(row, center, center, 0);
+                cursor: pointer;
+                height: max(5rem, 36px);
+                padding: 0 2rem;
+                border: 0.2rem solid $shade-200;
+                border-radius: 2.5rem;
+                background-color: transparent;
+                transition: all 0.3s ease-in-out;
+                &:hover {
+                    border-color: $shade-800;
                 }
+                &.active {
+                    border-color: $shade-800;
+                    background-color: $shade-0;
+                }
+                img {
+                    height: max(2.2rem, 14px);
+                }
+            }
+        }
+        &__note {
+            @include fnFlex(row, center, center, 1.2rem);
+            text-align: center;
+            i {
+                flex-shrink: 0;
+                color: $red-800;
+            }
+        }
+        // Tira horizontal: las pantallas de una app a la vez
+        &__screens {
+            @include fnFlex(row, flex-start, flex-start, 2rem);
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 2rem;
+            scroll-snap-type: x proximity;
+            img {
+                height: max(38rem, 300px);
+                width: auto;
+                flex-shrink: 0;
+                border-radius: 1.2rem;
+                scroll-snap-align: start;
             }
         }
     }
@@ -132,7 +153,7 @@
         // estirado a 7.5rem de ancho en vez de cuadrado. Se le dio al
         // texto su propia clase (&__label) para que ya no choque con el
         // swatch, y de paso se redujo todo el bloque.
-        width: 9rem;
+        width: 10.5rem;
         flex-shrink: 0;
         padding-top: 5rem;
         @include mobile {
@@ -162,8 +183,8 @@
             }
         }
         &__label {
-            width: 6rem;
-            @include fnFont("Raleway-Medium", 1.15rem, none, $shade-500);
+            width: max(7.5rem, 75px);
+            @include fnFont("Raleway-Medium", 1.2rem, none, $shade-600);
             transition: color 0.2s ease-in-out;
         }
         &__swatch {
@@ -215,7 +236,7 @@
         // acerque más a la del diagrama original (900x712 ≈ 1.26:1); este
         // min-width y el aspect-ratio bajaron en la misma proporción.
         width: 100%;
-        min-width: 78rem;
+        min-width: max(78rem, 860px);
         aspect-ratio: 860 / 660;
         &__connectors {
             position: absolute;
@@ -249,17 +270,21 @@
         }
         &__node {
             position: absolute;
-            transform: translate(-50%, -50%);
-            @include fnFlex(column, center, center, 0.4rem);
-            width: 7.8rem;
+            // El centro del ícono (no el del bloque) cae sobre la cuadrícula:
+            // así las flechas llegan al ícono y nunca cruzan la etiqueta.
+            transform: translate(-50%, -11px);
+            @include fnFlex(column, flex-start, center, 6px);
+            width: 92px;
             color: $shade-800;
             transition: opacity 0.25s ease-in-out;
             svg {
-                width: 1.8rem;
-                height: 1.8rem;
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
             }
             span {
-                @include fnFont("Raleway-SemiBold", 1rem, none, $shade-700);
+                line-height: 1.15;
+                @include fnFont("Raleway-SemiBold", 1.2rem, none, $shade-700);
                 text-align: center;
                 // Red de seguridad: si una sola palabra (p. ej. "Configuración")
                 // no cabe en el ancho del nodo, que se parta en vez de
@@ -268,9 +293,9 @@
                 word-break: break-word;
             }
             &.is-external {
-                color: $shade-400;
+                color: $shade-600;
                 span {
-                    color: $shade-400;
+                    color: $shade-600;
                 }
             }
             &.is-main {
@@ -285,8 +310,19 @@
         }
     }
     .flow-schema-diagram-hint {
-        color: $shade-500;
+        color: $shade-600;
         font-style: italic;
+        &.is-swipe {
+            display: none;
+        }
+        @include mobile {
+            &.is-hover {
+                display: none;
+            }
+            &.is-swipe {
+                display: inline;
+            }
+        }
     }
     .questions {
         @include fnFlex(row, center, center, 10rem);
@@ -415,36 +451,6 @@
     .exercise {
         @include fnFlex(column, center, center, 3rem);
         width: 100%;
-        &__imgs {
-            @include fnFlex(row, center, center, 5rem);
-            justify-content: space-between;
-            width: 60%;
-            @include mobile {
-                width: 80%;
-                justify-content: center;
-            }
-            img {
-                width: 7.5rem;
-                @include mobile {
-                    width: 9rem;
-                }
-            }
-            #screen1,
-            #screen2,
-            #wordMap {
-                height: 20rem;
-                width: auto;
-            }
-            @include tablet {
-                #screen1,
-                #screen2 {
-                    display: none;
-                }
-                #wordMap {
-                    width: 100%;
-                }
-            }
-        }
         &__text {
             @include fnFlex(row, flex-start, flex-start, 5rem);
             @include mobile {
@@ -590,6 +596,10 @@
             @include fnFlex(column, center, center, 0.5rem);
             cursor: pointer;
             width: 10rem;
+            @include mobile {
+                width: 92px;
+                flex-shrink: 0;
+            }
             transition: all 0.3s ease-in-out;
             img {
                 width: 3.5rem;
@@ -671,6 +681,10 @@
                     // descripción por paso), así que ya no son botones.
                     cursor: default;
                     width: 10rem;
+                    @include mobile {
+                        width: 92px;
+                        flex-shrink: 0;
+                    }
                     transition: all 0.3s ease-in-out;
                     img {
                         width: 3.5rem;
@@ -787,6 +801,17 @@
             .barra-data {
                 @include fnFlex(row, flex-start, center, 1rem);
                 width: 100%;
+                &__name {
+                    @include fnFont("Raleway-SemiBold", 1.4rem, none, $shade-700);
+                    flex: 0 0 max(11.5rem, 86px);
+                    text-align: left;
+                }
+                strong {
+                    @include fnFont("Raleway-Bold", 1.6rem, none, $red-800);
+                    font-variant-numeric: lining-nums tabular-nums;
+                    flex: 0 0 max(5rem, 42px);
+                    text-align: right;
+                }
                 img {
                     width: 2rem;
                     @include mobile {
@@ -994,9 +1019,9 @@ iframe {
 }
 
 // Flechas para hojear .my-book (mismo componente/estilo que
-// .context-data-nav, pero centradas debajo del libro en vez de alineadas a
+// .carrousel-nav, pero centradas debajo del libro en vez de alineadas a
 // la derecha arriba, porque el libro está centrado y no es parte de una
-// fila con contenido a su izquierda). A diferencia de .context-data-nav no
+// fila con contenido a su izquierda). A diferencia de .carrousel-nav no
 // se ocultan en mobile: ahí el carrusel de tarjetas se reemplaza por swipe
 // nativo del scroll, pero el libro seguía sin ninguna pista visual de que
 // se puede interactuar con él, que era justamente el problema reportado.

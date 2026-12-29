@@ -84,10 +84,280 @@
       "next": "Siguiente"
     }
   },
+  "io": {
+    "summary": {
+      "title": "IO, un sistema para tres marcas",
+      "dateRange": "sep 2025 - actualidad",
+      "description": "IO reúne a Ben & Frank, Bombavista y Galileo en un solo sistema. Los componentes son los mismos y cada marca es un tema. Sus reglas están escritas para personas y para agentes de IA, así que otros equipos ya crean interfaces con la marca correcta desde el primer borrador.",
+      "role": [
+        "Product Design Chapter Lead",
+        "Arquitecto de tokens y diseñador del sistema"
+      ],
+      "sector": "Sistema de diseño, DesignOps, e-commerce, herramientas internas",
+      "team": "Dos personas senior de diseño, desarrollo frontend, PMs y BI"
+    },
+    "anchors": {
+      "context": {
+        "id": "contexto",
+        "label": "Contexto"
+      },
+      "architecture": {
+        "id": "la-arquitectura",
+        "label": "Arquitectura"
+      },
+      "claude": {
+        "id": "claude-en-el-sistema",
+        "label": "Claude"
+      },
+      "delivery": {
+        "id": "la-entrega",
+        "label": "La entrega"
+      },
+      "result": {
+        "id": "el-resultado",
+        "label": "El resultado"
+      },
+      "part": {
+        "id": "mi-participacion",
+        "label": "Mi participación"
+      }
+    },
+    "context": {
+      "title": "El contexto",
+      "intro": "Las interfaces no estaban homologadas. Cuando otro equipo proponía una pantalla, no cumplía con la UI definida o entraba a una revisión de UX de una a dos semanas.",
+      "brands": {
+        "value": "3 marcas",
+        "desc": "Ben & Frank, Bombavista y Galileo, cada una con su propia interfaz"
+      },
+      "review": {
+        "value": "1 a 2 semanas",
+        "desc": "Tomaba revisar en UX la propuesta de otro equipo"
+      },
+      "teams": {
+        "value": "4 equipos",
+        "desc": "BI, Customer Journey, Fulfillment y Foundational Services ya crean interfaces con IO"
+      },
+      "turn": "Con la reestructura de la dirección de TI, Product Design se volvió un área habilitadora. La meta dejó de ser diseñar cada pantalla: ahora había que lograr que otros equipos pudieran crearlas bien y rápido.",
+      "participationIntro": "Mi participación en IO se centró en tres áreas:",
+      "goToAlt": "Ir a {{title}}",
+      "bullets": [
+        {
+          "title": "1. Una arquitectura para tres marcas.",
+          "description": "Definí la estructura de variables y los componentes para que cada marca sea un tema del mismo sistema."
+        },
+        {
+          "title": "2. Claude como agente del sistema.",
+          "description": "Lo integré para auditar, documentar y crear interfaces con las reglas y la voz de cada marca."
+        },
+        {
+          "title": "3. La entrega a otros equipos.",
+          "description": "Conecté Figma con desarrollo y con los equipos que arman sus propias interfaces."
+        }
+      ]
+    },
+    "architecture": {
+      "title": "La arquitectura",
+      "body": "Las variables tienen dos niveles principales. Las primitivas guardan los valores y las semánticas dicen dónde se usan. Los componentes solo consumen semánticas, así que una marca nueva es un tema y no otro sistema.",
+      "levels": [
+        {
+          "value": "382",
+          "label": "variables primitivas",
+          "example": "Color/BV/Primary/500"
+        },
+        {
+          "value": "858",
+          "label": "variables semánticas",
+          "example": "Cards/Product/Color/icon-color"
+        },
+        {
+          "value": "75",
+          "label": "component sets de interfaz",
+          "example": "product-card"
+        }
+      ],
+      "sharedTitle": "Más de la mitad del sistema se comparte",
+      "sharedAlt": "526 de las 858 variables semánticas valen lo mismo en las tres marcas",
+      "sharedLabel": "valen lo mismo en las tres marcas",
+      "variesLabel": "cambian según la marca. Cada punto es una variable semántica"
+    },
+    "demo": {
+      "title": "Un componente, tres marcas",
+      "hint": "Elige una marca: la tarjeta de producto toma sus valores y, donde hace falta, su propio acomodo.",
+      "tabsLabel": "Marca",
+      "sharedTag": "Compartida",
+      "note": "Las tarjetas de Ben & Frank y Bombavista siguen las de sus tiendas en línea. La de Galileo es la versión compacta del sistema con su tema. Las fuentes son parecidas a las de cada marca."
+    },
+    "claude": {
+      "title": "Claude en el sistema",
+      "body": "Integré a Claude como agente de trabajo del sistema. La misma documentación que leen las personas la leen los agentes, y participa en cuatro tareas:",
+      "guidesTitle": "Guías para personas y agentes",
+      "guides": "componentes con guía propia. Este es un fragmento de la de Button.",
+      "voiceTitle": "También escribe como la marca",
+      "voice": "El design system en Claude está conectado a Topito Writer, nuestro asistente de copy. Una pantalla nueva sale con los componentes correctos y también con la voz de su marca:",
+      "voices": [
+        {
+          "topic": "Invitar a comprar",
+          "bf": "¡Yo quiero!",
+          "bv": "¡Quiero estrenar!"
+        },
+        {
+          "topic": "Nombrar las tiendas",
+          "bf": "Templos",
+          "bv": "Tiendas"
+        },
+        {
+          "topic": "Decir qué hacemos",
+          "bf": "La vida es muy corta para verla borrosa.",
+          "bv": "Lentes todo incluido."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Auditorías",
+          "description": "Revisa componentes, variables y contraste para encontrar inconsistencias."
+        },
+        {
+          "title": "Documentación",
+          "description": "Convierte las descripciones de Figma en guías de uso, propiedades, tokens y accesibilidad."
+        },
+        {
+          "title": "design.md",
+          "description": "Reúne las reglas del sistema en un formato que cualquier agente puede leer."
+        },
+        {
+          "title": "Design system en Claude",
+          "description": "Cualquier equipo pide una interfaz y la recibe con los componentes, tokens y tono de su marca."
+        }
+      ]
+    },
+    "delivery": {
+      "title": "La entrega",
+      "body": "El sistema sale de Figma por dos caminos: a producción y a los equipos que crean sus propias interfaces.",
+      "tabsLabel": "Camino",
+      "tabs": {
+        "code": "Desarrollo",
+        "teams": "Otros equipos"
+      },
+      "flows": {
+        "code": [
+          {
+            "label": "Figma",
+            "description": "Las variables y los componentes se definen en Figma."
+          },
+          {
+            "label": "Tokens y guías",
+            "description": "Las definiciones se convierten en tokens y guías."
+          },
+          {
+            "label": "React",
+            "description": "Frontend las traduce directo a componentes de React."
+          },
+          {
+            "label": "Storybook",
+            "description": "Los componentes se publican en una librería de Storybook."
+          }
+        ],
+        "teams": [
+          {
+            "label": "Figma",
+            "description": "Las variables y los componentes se definen en Figma."
+          },
+          {
+            "label": "Archivos MD",
+            "description": "Las reglas y guías quedan en archivos MD y en el design system en Claude."
+          },
+          {
+            "label": "Propuesta",
+            "description": "PMs y BI los usan para crear interfaces con su marca desde el inicio."
+          },
+          {
+            "label": "Aprobación",
+            "description": "La propuesta llega alineada, así que se aprueba en menos de un día (estimado)."
+          }
+        ]
+      },
+      "ready": "Lo que en Figma está marcado como listo para desarrollo ya está construido."
+    },
+    "result": {
+      "title": "El resultado",
+      "caption": "Tiempo estimado para que una propuesta de otro equipo quede aprobada. Cada cuadro es un día hábil.",
+      "teamsTitle": "Lo que ya crean otros equipos",
+      "teams": [
+        {
+          "title": "BI",
+          "description": "Antes simulaba la interfaz. Ahora sus herramientas nacen con la marca.",
+          "items": [
+            "Recomendación de micas",
+            "Parámetros de producción de lentes",
+            "Historial de usuarios"
+          ]
+        },
+        {
+          "title": "Foundational Services",
+          "description": "Ha creado sistemas internos completos con la marca.",
+          "items": [
+            "Administración de empleados",
+            "Control de plataformas de RRHH"
+          ]
+        },
+        {
+          "title": "Customer Journey",
+          "description": "Hace propuestas rápidas que ya influyeron en productos en uso.",
+          "items": [
+            "Sitio web",
+            "Punto de venta",
+            "Sistemas internos"
+          ]
+        }
+      ],
+      "before": {
+        "label": "Antes",
+        "value": "1 a 2 semanas"
+      },
+      "after": {
+        "label": "Ahora",
+        "value": "Menos de 1 día"
+      }
+    },
+    "part": {
+      "title": "Mi participación",
+      "label": "del trabajo base de Ben & Frank y Bombavista es mío (aprox.)",
+      "mine": {
+        "title": "Lo que hice",
+        "items": [
+          {
+            "title": "Variables y tokens",
+            "description": "La estructura de niveles y los temas de marca"
+          },
+          {
+            "title": "Componentes",
+            "description": "Su definición, estructura atómica y propiedades inteligentes"
+          },
+          {
+            "title": "UI base",
+            "description": "La interfaz de las dos marcas"
+          }
+        ]
+      },
+      "team": {
+        "title": "Lo que hizo mi equipo",
+        "items": [
+          {
+            "title": "Galileo",
+            "description": "Una persona senior lo construyó sobre esa base"
+          },
+          {
+            "title": "Actualizaciones",
+            "description": "Otra persona senior las lleva desde septiembre de 2026, junto con las mejoras de UI"
+          }
+        ]
+      }
+    }
+  },
   "glue": {
     "summary": {
       "title": "GLUE y DesignOps",
-      "dateRange": "feb 2023 - actualidad",
+      "dateRange": "feb 2023 - sep 2025",
       "description": "Como parte de la evolución y mejora constante del sistema de diseño en Liverpool, se decidió integrar herramientas de automatización de tareas, adoptar nuevas tecnologías, como las variables en Figma, y optimizar los procesos de auditoría y administración del sistema.",
       "role": [
         "Ingeniero de tokens",
@@ -114,8 +384,8 @@
         "label": "Automatización"
       },
       "future": {
-        "id": "futuros-pasos",
-        "label": "Futuros pasos"
+        "id": "lo-que-siguio",
+        "label": "Lo que siguió"
       }
     },
     "context": {
@@ -142,24 +412,28 @@
           "description": "Comienza una documentación detallada de los componentes, mientras un equipo interno de UX asume el mantenimiento del sistema y se difunden los logros de GLUE."
         },
         "stage4": {
-          "step": "Etapa 4 (Actualidad)",
+          "step": "Etapa 4",
           "title": "Design Ops e ingeniería",
           "description": "Se implementa la tokenización del sistema, mejorando la comunicación con desarrollo y automatizando procesos de diseño para optimizar tareas y eficiencia."
         }
       },
-      "participationIntro": "Mi participación en GLUE se centra en cuatro áreas clave:",
+      "adoption": {
+        "ux": "15 personas de UX lo usaban como fuente de verdad de los componentes",
+        "front": "Front-end partía de él para crear los suyos"
+      },
+      "participationIntro": "Mi participación en GLUE se centró en tres áreas clave:",
       "bullets": [
         {
           "title": "1. Tecnologías adoptadas.",
-          "description": "Busco desarrollar e integrar herramientas tecnológicas en el entorno de trabajo, con el objetivo de optimizar los flujos de trabajo, proporcionar recursos de diseño innovadores para los UXers y modernizar la administración y los procesos de diseño."
+          "description": "Busqué desarrollar e integrar herramientas tecnológicas en el entorno de trabajo, con el objetivo de optimizar los flujos de trabajo, proporcionar recursos de diseño innovadores para los UXers y modernizar la administración y los procesos de diseño."
         },
         {
           "title": "2. Mejora de insumos.",
-          "description": "A través de auditorías y la definición de estándares de calidad en los procesos de diseño, trabajo para fortalecer la gobernabilidad del sistema de diseño, facilitando su uso."
+          "description": "A través de auditorías y la definición de estándares de calidad en los procesos de diseño, trabajé para fortalecer la gobernabilidad del sistema de diseño, facilitando su uso."
         },
         {
           "title": "3. Automatización de procesos.",
-          "description": "Analizo y detecto procesos susceptibles de automatización con el fin de mejorar el rendimiento general y la eficiencia operativa."
+          "description": "Analicé y detecté procesos susceptibles de automatización con el fin de mejorar el rendimiento general y la eficiencia operativa."
         }
       ],
       "goToAlt": "Ir a ({{title}})"
@@ -181,7 +455,7 @@
         }
       },
       "release": {
-        "dateRange": "feb 2025 - actualidad",
+        "dateRange": "feb 2025 - sep 2025",
         "brandsAdded": {
           "title": "Marcas agregadas",
           "value": "+13 marcas",
@@ -208,7 +482,7 @@
           "desc": "(Basados en rem y normalizados para alta legibilidad)"
         }
       },
-      "improvementsIntro": "Desde el momento de implementación hasta el día de hoy se pudieron medir las siguientes mejoras:",
+      "improvementsIntro": "Con el cambio a variables se pudieron medir las siguientes mejoras:",
       "styleLib": {
         "label": "Librería basada en estilos",
         "designAtoms": {
@@ -251,82 +525,23 @@
       "intro": "Dentro de los procesos de HandOff de los proyectos se mejoraron diferentes dolencias que tenían equipos como Desarrollo y Business Analyst, lo que provocó una serie de trabajos para la atención a estos problemas:",
       "fonts": {
         "subtitle": "· Conglomeración y cuidado de tipografías",
-        "intro": "Se decidió crear un repositorio donde se conglomeraran todas las tipografías que son utilizadas a lo largo del e-commerce, herramientas internas y otros sitios pertenecientes a Liverpool. Este repositorio se generó en Drive y se construyó bajo las necesidades particulares del equipo de UX y los desarrolladores Front-End. Se generó una nomenclatura que sirviera para ambos equipos y se terminó por documentar la misma dentro de la librería de variables de Figma.",
-        "driveLabel": "Drive",
-        "files": [
-          "Tipografías",
-          "FontFamily-Marca1,MarcaN",
-          "FontFamily-FontWeight.otf"
-        ]
+        "intro": "Reunimos en un solo repositorio de Drive las tipografías del e-commerce, las herramientas internas y otros sitios de Liverpool. La nomenclatura servía tanto a UX como a Front-End y quedó documentada en la librería de variables de Figma."
       },
       "structure": {
         "subtitle": "· Estructura de documentos en Figma",
-        "intro": "Producto de una serie de acercamientos, pláticas y encuestas con equipos que consultan los documentos de Figma como parte de su flujo de trabajo, entre los que se incluyen Frontend devs, Business Analysts, Negocio y QA, se generó una estructura dentro de los documentos de Figma que funcionaba para acomodar de forma correcta y en orden de prioridad aquellas páginas que lo requirieran. Así se terminó por crear una estructura que comprende los siguientes puntos.",
-        "points": [
-          "Adición de emojis para mejorar la identificación de páginas",
-          "Agrupación de páginas por semántica parecida",
-          "Creación de tres tipos diferentes de documentos: proyectos UX, research y herramientas internas"
-        ],
-        "projects": {
-          "ux": {
-            "title": "Proyecto UX",
-            "bullets": [
-              "🖼️ Cover",
-              "🖍️ Ui / Ready for BA + DEV",
-              "📲 App",
-              "🖥️ Desktop",
-              "💊 Tablet",
-              "📱 Mobile",
-              "---",
-              "🤖 Prototype",
-              "---",
-              "📕 Historial de versiones",
-              "🔎 Business + Research",
-              "🧠 UX",
-              "---",
-              "🏝 Sandbox",
-              "🛠 Local Components + Tools"
-            ]
-          },
-          "internal": {
-            "title": "Proyecto Interno",
-            "bullets": [
-              "🖼️ Cover",
-              "🏬 Business",
-              "🏝 Sandbox",
-              "🧠 Brainstorming",
-              "🗺️ Sitemap",
-              "📕 Historial de versiones",
-              "Benchmark",
-              "Interviews",
-              "👁️ Visuales",
-              "🛠 Local Components + Tools"
-            ]
-          },
-          "research": {
-            "title": "Research",
-            "bullets": [
-              "🖼️ Cover",
-              "🤖 Prototype",
-              "---",
-              "📕 Historial de versiones",
-              "🧠 UX",
-              "---",
-              "🏝 Sandbox",
-              "🛠 Local Components + Tools"
-            ]
-          }
-        }
+        "intro": "A partir de pláticas y encuestas con Frontend, Business Analysts, Negocio y QA, definimos una estructura de páginas para los archivos de Figma, con tres tipos de documento: proyectos UX, research y herramientas internas."
       }
     },
     "automa": {
       "title": "Automatización de procesos",
       "intro": "Como parte de los esfuerzos para mejorar los procesos de diseño de los diseñadores UX se programaron 3 plugins para Figma más 2 servidores extra que permitieron aumentar la productividad del equipo:",
       "pluginsLabel": "PlugIns (3 herramientas)",
+      "usersLabel": "Quién lo usaba",
       "capabilitiesLabel": "Capacidades",
       "serversLabel": "Servidores (2 herramientas)",
       "plugins": {
         "projectSetter": {
+          "users": { "team": "Todo el equipo de UX", "count": "15 personas" },
           "title": [
             "PROJECT",
             "SETTER"
@@ -348,6 +563,7 @@
           ]
         },
         "plpFiller": {
+          "users": { "team": "Equipo de Search and Browse", "count": "4 personas" },
           "title": [
             "PLP",
             "FILLER"
@@ -364,6 +580,7 @@
           ]
         },
         "frameReferencer": {
+          "users": { "team": "Equipo de herramientas internas", "count": "4 a 5 personas" },
           "title": [
             "FRAME",
             "REFERENCER"
@@ -399,96 +616,9 @@
       }
     },
     "future": {
-      "title": "Futuros pasos",
-      "intro": "Conforme GLUE sigue madurando, la siguiente etapa se enfoca en cerrar la brecha entre diseño y desarrollo: entregar tokens y componentes en formatos que los equipos de front-end puedan consumir directamente, y reducir el trabajo manual que todavía toma hacer el hand-off de un proyecto hacia ellos.",
-      "toolsLabel": "· Herramientas de diseño",
-      "toolsIntro": "Se tiene en puerta la creación de al menos 4 plugins más que atenderán otras necesidades del proceso de diseño. También se plantea mejorar los que ya se tienen. De estas herramientas ya en desarrollo se tienen las siguientes.",
-      "steps": {
-        "superapp": {
-          "title": [
-            "SUPER",
-            "APP"
-          ],
-          "tag": "nuevo",
-          "description": "App pensada para la agrupación completa de todos los sub-plugins involucrados en el proceso de diseño"
-        },
-        "bolito": {
-          "title": [
-            "BOLITO",
-            "WRITER"
-          ],
-          "tag": "nuevo",
-          "description": "Implementación de un LLM (Llama) como asistente de copy writing, voz y tono, redacción y más"
-        },
-        "audit": {
-          "title": [
-            "AUDIT",
-            "ASSISTANT"
-          ],
-          "tag": "nuevo",
-          "description": "Asistente de auditorías automático para componentes, tokens e instancias"
-        },
-        "ecommerce": {
-          "title": [
-            "E-COMMERCE",
-            "FILLER"
-          ],
-          "tag": "mejora",
-          "description": "Mejora del PDP filler integrando PDP y otros espacios del e-commerce"
-        }
-      },
-      "handoffLabel": "· Procesos de hand-off",
-      "handoffIntro": "De cara a procesos de entrega y distribución de frameworks de diseño, más la integración de otros equipos de diseño como marketing, branding y otros, se ha optado por la investigación de métodos de tokenización y distribución de bibliotecas de diferentes formas a los equipos.",
-      "handoffFlows": {
-        "tabs": {
-          "distribution": "Distribución",
-          "extension": "Extensión"
-        },
-        "distribution": {
-          "steps": [
-            {
-              "label": "Tokens de diseño",
-              "description": "Los tokens y variables de diseño se definen y mantienen directamente en Figma."
-            },
-            {
-              "label": "Extracción y generación de JSON",
-              "description": "Un script obtiene las variables de Figma y genera los documentos JSON con los tokens."
-            },
-            {
-              "label": "Ingesta por CLI",
-              "description": "Se ejecutan comandos de CLI sobre esos JSON para activar el pipeline de procesamiento de tokens."
-            },
-            {
-              "label": "Almacenamiento y versión",
-              "description": "Los tokens procesados se suben, versionan y distribuyen a través de un repositorio."
-            },
-            {
-              "label": "Decodificación y aplicación",
-              "description": "Cada sistema de diseño decodifica los tokens distribuidos y los aplica como estilos reales."
-            }
-          ]
-        },
-        "extension": {
-          "steps": [
-            {
-              "label": "Extender el pipeline",
-              "description": "Cuando hay que dar de alta un nuevo sistema de diseño, se extiende la funcionalidad del pipeline de CLI para soportarlo."
-            },
-            {
-              "label": "Traducción de JSON",
-              "description": "Los JSON de tokens se traducen al formato que espera el nuevo sistema de diseño."
-            },
-            {
-              "label": "Ingesta de estilos",
-              "description": "Los estilos traducidos se integran de vuelta al repositorio compartido."
-            },
-            {
-              "label": "Vuelta a Distribución",
-              "description": "Desde aquí, el nuevo sistema de diseño se integra al flujo de Distribución y recibe actualizaciones como todos los demás."
-            }
-          ]
-        }
-      }
+      "title": "Lo que siguió",
+      "body": "Dejé Liverpool en septiembre de 2025. Varias ideas que quedaron planteadas en GLUE, como distribuir tokens a desarrollo y sumar IA al proceso, las retomé después en IO.",
+      "cta": "Ver el caso de IO"
     }
   },
   "hubbub": {
@@ -507,6 +637,10 @@
       "context": {
         "id": "contexto",
         "label": "El contexto"
+      },
+      "viz": {
+        "id": "visualizadores",
+        "label": "Visualizadores"
       },
       "invest": {
         "id": "investigacion",
@@ -563,6 +697,10 @@
       },
       "goToAlt": "Ir a ({{title}})"
     },
+    "viz": {
+      "title": "Lo que se construyó",
+      "intro": "El sitio, que hoy corre en local, convierte los reportes de ruido en mapas y gráficos que cualquiera puede explorar. Se apoyan en librerías de JavaScript como p5, noise y charts, y en APIs como la de Sketchfab."
+    },
     "invest": {
       "title": "Investigación",
       "intro": "Dentro de la etapa de investigación se realizaron diferentes esfuerzos no solamente relacionados con la parte de interfaz y experiencia; también se tuvieron que realizar marcos teóricos y un profundo entendimiento de los conceptos que se verterían dentro del proyecto. Incluso una etapa de definición de solución se dio dentro de esto, siendo, de forma muy sintetizada, una etapa compuesta por tres partes.",
@@ -591,7 +729,7 @@
         },
         "harmlessData": {
           "title": "Datos inocuos",
-          "text": "Los datos inocuos son aquellos que no causan daño ni afectan negativamente a las personas o al medio ambiente. En el contexto del ruido, es fundamental identificar y utilizar datos inocuos para garantizar un diseño responsable y sostenible."
+          "text": "Un dato inocuo es el que se queda solo en dato. Para que sirva tiene que provocar algo en quien lo lee: cuando una persona se apropia de él, lo convierte en información útil para distintos objetivos."
         },
         "nonProfessionals": {
           "title": "Alcance con no profesionales",
@@ -600,7 +738,7 @@
       },
       "researchSection": {
         "heading": "Apartado de research",
-        "intro": "Identificadas las problemáticas, objetivos y alcance del proyecto, se procedió a delimitar una solución de diseño bajo un enfoque de User Centred Design, por lo que se realizaron una serie de encuestas y acercamientos a interesados. Los resultados obtenidos se pueden ver en las siguientes gráficas."
+        "intro": "Identificadas las problemáticas, objetivos y alcance del proyecto, se procedió a delimitar una solución de diseño bajo un enfoque de User Centred Design, por lo que se realizaron encuestas y acercamientos a interesados. Respondieron 68 personas y cada figura de las primeras tres gráficas representa a una de ellas."
       },
       "areaCharts": {
         "ageRange": {
@@ -714,7 +852,7 @@
           "text": "Ejecución, QA y evaluación del sistema. Salida a productivo dentro de servidores de la universidad."
         }
       },
-      "implementationNote": "* Esta última etapa no se ha llevado a cabo pues continúa en espera del lado de negocio",
+      "implementationNote": "* Esta última etapa no se llevó a cabo: el sitio funciona en local y no llegó a producción",
       "planningSection": {
         "heading": "Apartado de planeación",
         "intro": "Partiendo de lo vaciado dentro de las Historias de Usuario, se pudo identificar sin problemas cuáles eran los módulos a trabajar, y así se pudo distribuir el esfuerzo a lo largo de sprints de dos semanas con juntas semanales para revisiones y entregas oficiales. Se distribuyó todo de la siguiente forma."
@@ -795,12 +933,11 @@
           "branchLabel": "2 ramas",
           "branchDesc": "La principal y una versión dedicada a la implementación de iframes"
         }
-      },
-      "vizIntro": "Muchos de los visualizadores gráficos se apoyan en librerías de JavaScript como p5, noise, charts o integraciones a APIs como la de Sketchfab. Estos son ejemplos de visualizadores que ya se encuentran programados:"
+      }
     },
     "future": {
       "title": "Otros medios y futuros pasos",
-      "intro": "Más allá de la salida a productivo del proyecto, al representar una investigación científica universitaria, ha permeado otros canales desde los cuales se plantea dar seguimiento o se pretende desarrollar aún más su alcance. De esto ya se han dado algunos eventos y otros se encuentran en camino.",
+      "intro": "Aunque el sitio no llegó a producción, al representar una investigación científica universitaria, ha permeado otros canales desde los cuales se plantea dar seguimiento o se pretende desarrollar aún más su alcance. De esto ya se han dado algunos eventos y otros se encuentran en camino.",
       "steps": {
         "coloquio": {
           "title": [
@@ -832,7 +969,7 @@
   "movilidad": {
     "summary": {
       "title": "Sistema de electrolineras, MoviLidad",
-      "dateRange": "oct 2024 - actualidad",
+      "dateRange": "oct 2024 - sep 2025",
       "description": "Aplicativo para el ofrecimiento de centro de carga para automóviles eléctricos",
       "role": [
         "Diseñador UX / UI",
@@ -909,7 +1046,18 @@
         "alternateSequence": "Secuencia alterna"
       },
       "mapIntro": "Una vez establecidos puntos importantes como el mapa a modo de pantalla principal, filtrado de resultados y flujos transaccionales prepago, se decidió maquetar una experiencia que se acercara a esta estructura y, al mismo tiempo, incluyese todas las ofertas y accionables que ofrecía la misma app. Esto derivó en un mapa como el siguiente:",
-      "flowSchemaHint": "Pasa el cursor (o el foco) sobre un elemento de la leyenda para resaltar ese flujo en el diagrama.",
+      "flowSchemaHint": "Pasa el cursor sobre un elemento de la leyenda para resaltar ese flujo en el diagrama.",
+      "benchmarkNotes": [
+        "Lo más interesante fue cómo organiza las opciones dentro de la interfaz.",
+        "Retomamos el filtrado de opciones y el manejo del mapa.",
+        "El mapa de navegación está muy bien resuelto: todos los flujos parten de la interacción con él."
+      ],
+      "benchmarkLabel": "Apps comparadas",
+      "preference": {
+        "first": "eligió la pantalla 1",
+        "second": "eligió la pantalla 2"
+      },
+      "flowSchemaSwipe": "Desliza el diagrama para verlo completo y toca la leyenda para resaltar un flujo.",
       "flowSchemaAlt": "Mapa del sitio del flujo de la red de carga, desde los puntos de entrada del aplicativo pasando por el mapa, las acciones secundarias, el flujo transaccional de carga y las pantallas de gestión del monedero.",
       "flowSchema": {
         "pocket": "Pocket",
@@ -1091,6 +1239,7 @@
       "testFlowsIntro": "Este flujo tuvo diferentes modificaciones basadas en las formas de pago y el tipo de pasarela de pago que se podía implementar dentro del mismo, lo que provocó una serie de iteraciones. Un resumen del tipo de flujos que se propusieron fue el siguiente:",
       "testFlows": {
         "autoCharge": {
+          "favorite": "La opción que más gustaba, parecida al cobro de un viaje en Uber",
           "title": "Flujo con cobro automático",
           "steps": [
             "Configuración de carga",
@@ -1124,7 +1273,7 @@
     },
     "future": {
       "title": "Futuros pasos",
-      "intro": "Se pretende que los siguientes pasos del producto caigan principalmente en tres mejoras puntuales con objetivos de negocio.",
+      "intro": "El proyecto quedó en pausa antes de salir a producción. Estas son las tres mejoras que estaban planeadas, cada una con un objetivo de negocio.",
       "steps": {
         "wallet": {
           "title": [
@@ -1412,6 +1561,10 @@
       "title": "Sobre mí | Saúl Hernández",
       "description": "Conoce a Saúl Hernández más allá del diseño: música, deportes, videojuegos, manga y comida."
     },
+    "io": {
+      "title": "IO, un sistema para tres marcas | Caso de estudio",
+      "description": "Sistema de diseño multimarca para Ben & Frank, Bombavista y Galileo, con reglas que usan diseñadores, desarrolladores y agentes de IA."
+    },
     "glue": {
       "title": "GLUE y DesignOps | Caso de estudio",
       "description": "Como parte de la evolución del sistema de diseño en Liverpool, integramos herramientas de automatización, adoptamos variables de Figma y optimizamos la auditoría y administración del sistema."
@@ -1543,29 +1696,50 @@
       "intro": "La sesión combinó entrevistas semiestructuradas (qué esperan de una app de inversión, qué les atrae de otras apps del mercado, cómo había sido su experiencia con Activa) con un ejercicio guiado: registrarse y fondear la cuenta.",
       "phases": [
         {
-          "title": "1er fase - Conocer",
+          "title": "1.ª fase - Conocer",
           "description": "Entender a los usuarios, ofrecer comida e introducir las actividades a realizar"
         },
         {
-          "title": "2da fase - Introducción de experiencia",
-          "description": "A travez de una seríe de preguntas guiadas recopilamos información sobre el como han interactuado con otras apps del mercado o con la misma activa"
+          "title": "2.ª fase - Introducción de experiencia",
+          "description": "A través de una serie de preguntas guiadas recopilamos información sobre cómo habían interactuado con otras apps del mercado o con la misma Activa"
         },
         {
-          "title": "3er fase - Experimentar la app",
-          "description": "Se les pidio a los participantes que generaran su cuenta o, en caso de poseer una, la fondearan e hiciera una inversión"
+          "title": "3.ª fase - Experimentar la app",
+          "description": "Se les pidió a los participantes que generaran su cuenta o, en caso de tener una, que la fondearan e hicieran una inversión"
         },
         {
-          "title": "4ta fase - Feedback y expectativas",
-          "description": "Al finalizar, se les pidió a los usuarios que nos comentaran cuales fueron los roses y problemas que tuvieron al usar la aplicación. También se les pidió que nos dejaran comentarios sobre que cosas les gustaría ver implementadas"
+          "title": "4.ª fase - Feedback y expectativas",
+          "description": "Al finalizar, se les pidió a los usuarios que nos comentaran cuáles fueron los roces y problemas que tuvieron al usar la aplicación. También se les pidió que nos dejaran comentarios sobre qué cosas les gustaría ver implementadas"
         }
       ],
+      "changes": {
+        "title": "Lo que encontramos y lo que cambió",
+        "items": [
+          [
+            "Interrupciones de servicio",
+            "Corregidas"
+          ],
+          [
+            "Oferta comercial pobre",
+            "Mejorada"
+          ],
+          [
+            "Problemas de comunicación",
+            ""
+          ],
+          [
+            "Autonomía de la cuenta respecto a Liverpool",
+            ""
+          ]
+        ]
+      },
       "participants": {
         "value": "15 usuarios",
-        "desc": "Dentre los que destacan perfiles como amas de casa, adultos jóvenes, estudiantes, inversionistas y trabajadores"
+        "desc": "Entre los que destacan perfiles como amas de casa, adultos jóvenes, estudiantes, inversionistas y trabajadores"
       },
       "duration": {
         "value": "6 horas",
-        "desc": "El ejercicio se realizo por alrededor de 6 horas, sin embargo, la preparación y definición del ejercicio tomo 2 días"
+        "desc": "El ejercicio duró alrededor de 6 horas; la preparación y definición tomaron 2 días"
       },
       "findings": {
         "value": "4 áreas de hallazgo",
@@ -1588,18 +1762,22 @@
       "intro": "Activa es la cuenta de ahorro con tarjeta de débito Visa y servicio de inversión 100% digital de Liverpool y Grupo Financiero Actinver — la entrada de Liverpool al sector financiero digital, operando a través de la app Liverpool Pocket. Ofrece un rendimiento equivalente al 50% de Cetes a 28 días, sin comisiones ni anualidad, y acceso a cuatro estrategias de inversión (conservadora, balanceada, agresiva, protección cambiaria) directamente desde el celular.",
       "years": {
         "value": "3 años",
-        "desc": "De desarrollo al momento de mi ingreso ya existían 3 años de trabajo previo"
+        "desc": "De trabajo previo ya existían al momento de mi ingreso"
       },
       "existingFlows": {
         "value": "6 flujos",
         "desc": "Al entrar ya existían flujos como Login, registro N2 sencillo, perfilador, fondear cuenta, etc."
+      },
+      "highlights": {
+        "signups": { "value": "1,400", "desc": "registros en su primer fin de semana" },
+        "funded": { "value": "40%", "desc": "de las cuentas, fondeadas en su primer trimestre" }
       },
       "flowsToAdd": {
         "value": "8 flujos a sumar",
         "desc": "Flujos nuevos que se integraron al alta N4",
         "items": [
           "Registro N4 (con repercusiones en N2)",
-          "Seguridad con biométricos (afectando toda el app)",
+          "Seguridad con biométricos (afectando toda la app)",
           "Recuperación de contraseña",
           "Perfilación",
           "Dashboard",
@@ -1614,7 +1792,7 @@
       "bullets": [
         {
           "title": "1. Adaptación y mejora de flujos",
-          "description": "Adopción de y entendimiento técnico de los sistemas de seguridad biométrica, registro para aumentar las capacidades de la cuenta contra el flujo N2 existente y perfil de inversión + dashboard como explicación de conceptos de inversión, perfilación, simulador y flujos de verificación de datos para cuentas y tarjetas asociadas."
+          "description": "Adopción y entendimiento técnico de los sistemas de seguridad biométrica, registro para aumentar las capacidades de la cuenta contra el flujo N2 existente y perfil de inversión + dashboard como explicación de conceptos de inversión, perfilación, simulador y flujos de verificación de datos para cuentas y tarjetas asociadas."
         },
         {
           "title": "2. Investigación y feedback",
@@ -1660,7 +1838,7 @@
           "value": "9 pasos",
           "desc": "+ 2 opcionales según la información del perfil"
         },
-        "note": "En este flujo se buscaba hacer 2 cosas, recopilar la información faltante identificada en la cuenta, cumplir con la regulación bancaría y mejorar la calidad de los datos del perfil"
+        "note": "En este flujo se buscaba recopilar la información faltante identificada en la cuenta, cumplir con la regulación bancaria y mejorar la calidad de los datos del perfil"
       },
       "n2Steps": [
         "Permisos",
@@ -1690,7 +1868,9 @@
         "Proveedor de recursos",
         "Registro de beneficiario"
       ],
-      "comparisonIntro": "La comparación de flujos nos dío la capacidad de discernir y ajustar a medida esta información, evitar la saturación de datos, evitar la duplicación y delimitar cuales eran realmente los datos que valdría la pena recopilar aqui sin caer en abandono de flujo:",
+      "comparisonIntro": "La comparación de flujos nos dio la capacidad de discernir y ajustar a medida esta información, evitar la saturación y la duplicación de datos, y delimitar cuáles valía la pena recopilar aquí sin provocar el abandono del flujo:",
+      "sharedLabel": "{{total}} pasos que comparten ambas cuentas",
+      "optionalLabel": "Pasos opcionales",
       "n2FlowLabel": "Cuenta N2",
       "n4FlowLabel": "Cuenta N4"
     },
@@ -1709,15 +1889,15 @@
       },
       "profiles": {
         "value": "4 perfiles",
-        "desc": "Dentre los que opdias obetener perfiles: conservador, balanceado, agresivo y cambiario"
+        "desc": "Según tus respuestas, tu perfil podía ser conservador, balanceado, agresivo o cambiario"
       },
       "resultProfile": {
         "title": "Resultado y perfil",
-        "desc": "Dicho perfil permeaba y cambiaba la comunicación en diferentes puntos de la aplcicación"
+        "desc": "Dicho perfil permeaba y cambiaba la comunicación en diferentes puntos de la aplicación"
       },
       "dashboards": {
         "title": "Dashboards",
-        "desc": "Una vez perfilado, el dashboard de inversión se habilitaba y cambiaba segun tu perfil"
+        "desc": "Una vez perfilado, el dashboard de inversión se habilitaba y cambiaba según tu perfil"
       },
       "strategies": [
         {
@@ -1738,27 +1918,33 @@
       "title": "Biométricos",
       "intro": "Uno de los ejes más técnicamente retadores: adoptar login por huella y reconocimiento facial dentro de Pocket, algo que la app no había usado antes. El trabajo implicó el rediseño visual del flujo de login/sign-in y de activación (desde Mi Cuenta), y entender a fondo cómo operan los sistemas de seguridad biométrica en iOS y Android para diseñar estados de éxito, error y excepción consistentes en ambos.",
       "technologies": {
-        "value": "4 técnologías",
-        "desc": "Se tomaron en cuenta el uso activo de TouchID, FaceID y sus equivalentes en Android huella y rostro"
+        "value": "4 tecnologías",
+        "desc": "Se tomó en cuenta el uso de Touch ID, Face ID y sus equivalentes en Android, huella y rostro"
       },
       "screensKpi": {
         "value": "3 pantallas",
-        "desc": "Modulares, se reciclaban dependiendo el momento desde el cual disparabas el flujo que podría ser desde mi cuenta, login o un flujo de verificación de identidad"
+        "desc": "Modulares, se reciclaban dependiendo del momento desde el cual disparabas el flujo que podría ser desde mi cuenta, login o un flujo de verificación de identidad"
       }
     },
     "resultados": {
       "title": "Resultados y futuros pasos",
       "signups": {
         "value": "1,400 registros",
-        "desc": "Solo en su primer fin de semana, después, el crecimiento se mantuvo en un 7% semanal por tres meses"
+        "desc": "Solo en su primer fin de semana"
       },
       "funded": {
         "value": "40% fondeadas",
-        "desc": "Se registró un tope máximo de un 40% de las cuentas totales siendo fondeadas"
+        "desc": "De las cuentas totales, el punto más alto, en el primer trimestre de la app"
       },
       "biometricsTime": {
         "value": "3 meses",
         "desc": "De implementación para el flujo de biométricos (desarrollo + Banxico)"
+      },
+      "growth": {
+        "title": "7% más cuentas cada semana, durante tres meses",
+        "start": "Primer fin de semana",
+        "end": "A los tres meses, aprox.",
+        "note": "Estimación: parte de los 1,400 registros iniciales y suma 7% semanal sobre el total de cuentas durante 13 semanas."
       },
       "futureIntro": "Al cierre de mi participación, el roadmap del proyecto contemplaba:",
       "future": {

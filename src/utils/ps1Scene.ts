@@ -168,9 +168,9 @@ const fragmentShader = /* glsl */ `
 		#endif
 
 		float threshold = ditherThreshold();
-		float paint = 1.0;
+		vec3 paint = vec3(1.0);
 		#ifdef TEXTURED
-			paint = texture2D(uMap, vMapUv.xy / vMapUv.z).r / ${TEXTURE_NEUTRAL.toFixed(4)};
+			paint = texture2D(uMap, vMapUv.xy / vMapUv.z).rgb / ${TEXTURE_NEUTRAL.toFixed(4)};
 		#endif
 		vec3 color = min(uColor * vShade * paint, 1.0);
 		#ifdef GLOSS
@@ -256,7 +256,7 @@ export const createPs1Scene = async (
 		const uColor = { value: toVector(new Color(palette?.[source.name] ?? source.color)) };
 		const map = textured ? source.map : null;
 		if (map && !uniforms.uMap.value) {
-			// No es un color, sino cuánto se aclara u oscurece el de la pieza.
+			// Casi siempre es gris: cuánto se aclara u oscurece el color de la pieza.
 			map.colorSpace = NoColorSpace;
 			uniforms.uMap.value = map;
 		}

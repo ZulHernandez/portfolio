@@ -1,0 +1,307 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Gráficos de datos de los casos.
+
+// GLUE: antes y después, con barras a escala
+.compare {
+    @include fnFlex(column, flex-start, stretch, 4rem);
+    width: 100%;
+    &__legend {
+        @include fnFlex(row, flex-start, center, 3rem);
+        flex-wrap: wrap;
+        span {
+            @include fnFlex(row, flex-start, center, 1rem);
+            @include fnFont("Raleway-SemiBold", 1.8rem, none, $shade-700);
+            &.is-after {
+                color: $red-800;
+            }
+        }
+        img {
+            width: 2rem;
+            min-width: 16px;
+        }
+    }
+    &__row {
+        display: grid;
+        grid-template-columns: 22rem 1fr 15rem;
+        align-items: center;
+        gap: 3rem;
+        @include mobile {
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem 2rem;
+        }
+    }
+    &__title {
+        h4 {
+            @include fnFont("Raleway-Bold", 2rem, none, $shade-700);
+        }
+        span {
+            @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+        }
+    }
+    &__bars {
+        @include fnFlex(column, center, stretch, 0.8rem);
+        min-width: 0;
+        @include mobile {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+    }
+    &__bar {
+        @include fnFlex(row, flex-start, center, 1.5rem);
+        // Deja lugar para el valor junto a la barra más larga
+        padding-right: max(13rem, 88px);
+        i {
+            display: block;
+            flex-shrink: 0;
+            height: max(3.2rem, 22px);
+            border-radius: 0.8rem;
+            background-color: $shade-300;
+        }
+        strong {
+            @include fnFont("Raleway-Bold", 2.4rem, none, $shade-600);
+            font-variant-numeric: lining-nums;
+            white-space: nowrap;
+        }
+        &.is-after {
+            i {
+                background-color: $red-800;
+            }
+            strong {
+                color: $red-800;
+            }
+        }
+    }
+    &__delta {
+        @include fnFont("Raleway-Bold", 5.6rem, none, $red-800);
+        font-variant-numeric: lining-nums;
+        line-height: 1;
+        text-align: right;
+        white-space: nowrap;
+    }
+}
+
+// MoviLidad: qué pantalla eligieron
+.preference {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 5rem;
+    width: 100%;
+    max-width: 90rem;
+    @include mobile {
+        gap: 2rem;
+    }
+    &__option {
+        @include fnFlex(row, flex-start, center, 3rem);
+        &:not(.is-winner) {
+            justify-content: flex-end;
+            text-align: right;
+            img {
+                opacity: 0.6;
+            }
+        }
+        @include mobile {
+            @include fnFlex(column, flex-start, flex-start, 1.5rem);
+            &:not(.is-winner) {
+                align-items: flex-end;
+                flex-direction: column-reverse;
+            }
+        }
+        img {
+            height: 32rem;
+            width: auto;
+            @include mobile {
+                height: 220px;
+            }
+        }
+        strong {
+            display: block;
+            @include fnFont("Raleway-Bold", 7rem, none, $shade-600);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.8rem, none, $shade-600);
+        }
+        &.is-winner strong {
+            color: $red-800;
+        }
+    }
+    &__bar {
+        grid-column: 1 / -1;
+        height: max(2.4rem, 16px);
+        border-radius: 1.2rem;
+        background-color: $shade-200;
+        overflow: hidden;
+        i {
+            display: block;
+            height: 100%;
+            background-color: $red-800;
+        }
+    }
+    &__words {
+        width: 100%;
+        max-width: 52rem;
+        height: auto;
+        @include mobile {
+            max-width: none;
+        }
+    }
+}
+
+// Activa: resultados al inicio del caso
+.activa-highlights {
+    @include fnFlex(row, flex-start, stretch, 5rem);
+    width: 100%;
+    @include mobile {
+        @include fnFlex(column, flex-start, stretch, 3rem);
+    }
+    > div {
+        @include fnFlex(row, flex-start, center, 2rem);
+        flex: 1 1 0;
+        @include mobile {
+            flex: none;
+        }
+    }
+    strong {
+        @include fnFont("Raleway-Bold", 8.5rem, none, $red-800);
+        font-variant-numeric: lining-nums;
+        line-height: 1;
+    }
+    span {
+        @include fnFont("Raleway-SemiBold", 1.8rem, none, $shade-700);
+        max-width: 18rem;
+        @include mobile {
+            max-width: none;
+        }
+    }
+    &:hover span {
+        text-decoration: underline;
+    }
+    &__dots {
+        display: grid;
+        grid-template-columns: repeat(5, max(1.2rem, 8px));
+        gap: 0.5rem;
+        flex-shrink: 0;
+        i {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: $shade-300;
+            &.is-on {
+                background-color: $red-800;
+            }
+        }
+    }
+}
+
+// Activa: cuentas totales, semana a semana
+.growth {
+    @include fnFlex(column, flex-start, stretch, 2rem);
+    width: 100%;
+    margin: 0;
+    &__bars {
+        @include fnFlex(row, space-between, flex-end, 1rem);
+        height: max(24rem, 160px);
+        i {
+            flex: 1 1 0;
+            border-radius: 0.8rem 0.8rem 0 0;
+            background-color: $red-800;
+            // Solo el primer fin de semana es un dato medido
+            &:not(:first-child) {
+                background-color: $red-400;
+            }
+        }
+    }
+    &__ends {
+        @include fnFlex(row, space-between, flex-start, 3rem);
+        > div:last-child {
+            text-align: right;
+        }
+        strong {
+            display: block;
+            @include fnFont("Raleway-Bold", 4rem, none, $red-800);
+            font-variant-numeric: lining-nums;
+        }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-700);
+        }
+    }
+    figcaption {
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+    }
+}
+
+// Activa: hallazgos con usuarios y qué se corrigió
+.findings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include tablet {
+        grid-template-columns: 1fr 1fr;
+    }
+    li {
+        @include fnFlex(column, flex-start, flex-start, 1.2rem);
+        padding: 2.5rem;
+        border-radius: 2rem;
+        background-color: $shade-0;
+        color: $shade-600;
+        &.is-solved {
+            color: $red-800;
+        }
+    }
+    h4 {
+        @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+    }
+    span {
+        @include fnFlex(row, flex-start, center, 0.8rem);
+        @include fnFont("Raleway-Bold", 1.6rem, none, $red-800);
+        margin-top: auto;
+    }
+}
+
+// GLUE: quién lo usaba
+.adoption {
+    @include fnFlex(row, space-between, center, 6rem);
+    width: 100%;
+    color: $red-800;
+    @include mobile {
+        @include fnFlex(column, flex-start, flex-start, 4rem);
+    }
+    > div {
+        @include fnFlex(row, flex-start, center, 2.5rem);
+        flex: 1 1 0;
+        @include mobile {
+            flex: none;
+        }
+    }
+    &__people {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        flex-shrink: 0;
+    }
+}
+
+.plugin-users {
+    @include fnFlex(column, flex-start, flex-start, 0.8rem);
+    width: 100%;
+    &__people {
+        @include fnFlex(row, flex-start, center, 0);
+        flex-wrap: wrap;
+    }
+    b {
+        font-family: "Raleway-Bold", sans-serif;
+        font-weight: normal;
+    }
+}
+
+// MoviLidad: el flujo de cobro que más gustaba
+.flow-favorite {
+    @include fnFlex(row, center, center, 0.8rem);
+    @include fnFont("Raleway-Bold", 1.6rem, none, $red-800);
+    margin-bottom: 1.5rem;
+}

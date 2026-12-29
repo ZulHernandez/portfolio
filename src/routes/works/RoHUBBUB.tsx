@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import CoNavLeft from "../../components/general/CoNavLeft";
 import CoSumario from "../../components/works/CoSumario";
 import CoContexto from "../../components/works/hubbub/CoContexto";
+import CoVisualizadores from "../../components/works/hubbub/CoVisualizadores";
 import CoInvest from "../../components/works/hubbub/CoInvest";
 import CoDesign from "../../components/works/hubbub/CoDesign";
 import CoProgra from "../../components/works/hubbub/CoProgra";
@@ -46,6 +47,7 @@ const RoHUBBUB = () => {
 	const anclasHubbub = [
 		{ text: t("caseStudy.summary.label"), id: t("caseStudy.summary.id") },
 		{ text: t("hubbub.anchors.context.label"), id: t("hubbub.anchors.context.id") },
+		{ text: t("hubbub.anchors.viz.label"), id: t("hubbub.anchors.viz.id") },
 		{ text: t("hubbub.anchors.invest.label"), id: t("hubbub.anchors.invest.id") },
 		{ text: t("hubbub.anchors.design.label"), id: t("hubbub.anchors.design.id") },
 		{ text: t("hubbub.anchors.progra.label"), id: t("hubbub.anchors.progra.id") },
@@ -68,6 +70,17 @@ const RoHUBBUB = () => {
 					team={sumario.bullets.team}
 				/>
 				<CoContexto />
+				<CoVisualizadores />
+				<center>
+					<hr
+						style={{
+							border: "0.2rem solid #ccc",
+							margin: "1rem 0",
+							width: "80%",
+							borderRadius: "5rem",
+						}}
+					/>
+				</center>
 				<CoInvest />
 				<center>
 					<hr

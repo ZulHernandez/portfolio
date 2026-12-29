@@ -77,7 +77,7 @@ CoPage.displayName = "CoPage";
 // que fuera interactivo — por eso se veía como una imagen estática (ver
 // captura del usuario). Ahora recibe un ref hacia el propio FlipBook para
 // que las flechas ‹ › (mismas que el carrusel de #context, ver
-// .context-data-nav en _movilidad.scss) puedan controlarlo.
+// .carrousel-nav en _glue.scss) puedan controlarlo.
 const CoMyBook = ({ flipBookRef }: { flipBookRef: Ref<PageFlipHandle> }) => {
 	return (
 		<FlipBook
@@ -295,36 +295,15 @@ const CoInvest = () => {
 						<div className="step-columns__item-barra">
 							{barra.data.map((dataPoint, dataIdx) => (
 								<div key={dataIdx} className="barra-data">
-									<img loading="lazy" src={dataPoint.simbolo} alt={dataPoint.name} />
+									<img loading="lazy" src={dataPoint.simbolo} alt="" />
+									<span className="barra-data__name">{dataPoint.name}</span>
 									<div className="barra-data__bar">
 										<div
 											className="barra-data__bar-fill"
 											style={{ width: `${dataPoint.numero}%` }}
 										></div>
 									</div>
-								</div>
-							))}
-						</div>
-						<br />
-						<div
-							className={
-								barra.data.length > 3
-									? "step-columns__item-legend"
-									: "step-columns__item-legendList"
-							}
-						>
-							{barra.data.map((dataPoint, dataIdx) => (
-								<div key={dataIdx} className="legend-item">
-									<img
-										loading="lazy"
-										src={dataPoint.simbolo}
-										alt={dataPoint.name + " legend"}
-									/>
-									<span className="text-normal">
-										{dataPoint.name}
-										{barra.data.length > 3 ? <br /> : " "}
-										{dataPoint.numero}%
-									</span>
+									<strong>{dataPoint.numero}%</strong>
 								</div>
 							))}
 						</div>

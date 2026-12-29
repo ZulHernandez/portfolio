@@ -84,10 +84,280 @@
       "next": "Next"
     }
   },
+  "io": {
+    "summary": {
+      "title": "IO, one system for three brands",
+      "dateRange": "sep 2025 - present",
+      "description": "IO brings Ben & Frank, Bombavista and Galileo into a single system. The components are the same and each brand is a theme. Its rules are written for people and for AI agents, so other teams now create on-brand interfaces from the first draft.",
+      "role": [
+        "Product Design Chapter Lead",
+        "Token architect and system designer"
+      ],
+      "sector": "Design system, DesignOps, e-commerce, internal tools",
+      "team": "Two senior designers, front-end developers, PMs and BI"
+    },
+    "anchors": {
+      "context": {
+        "id": "context",
+        "label": "Context"
+      },
+      "architecture": {
+        "id": "the-architecture",
+        "label": "Architecture"
+      },
+      "claude": {
+        "id": "claude-in-the-system",
+        "label": "Claude"
+      },
+      "delivery": {
+        "id": "delivery",
+        "label": "Delivery"
+      },
+      "result": {
+        "id": "the-result",
+        "label": "The result"
+      },
+      "part": {
+        "id": "my-contribution",
+        "label": "My contribution"
+      }
+    },
+    "context": {
+      "title": "Context",
+      "intro": "Interfaces were inconsistent. When another team proposed a screen, it either missed the defined UI or went into a UX review that took one to two weeks.",
+      "brands": {
+        "value": "3 brands",
+        "desc": "Ben & Frank, Bombavista and Galileo, each with its own interface"
+      },
+      "review": {
+        "value": "1 to 2 weeks",
+        "desc": "For UX to review another team's proposal"
+      },
+      "teams": {
+        "value": "4 teams",
+        "desc": "BI, Customer Journey, Fulfillment and Foundational Services now create interfaces with IO"
+      },
+      "turn": "After the IT department was restructured, Product Design became an enabling team. The goal was no longer to design every screen. It was to help other teams build them well and quickly.",
+      "participationIntro": "My work on IO focused on three areas:",
+      "goToAlt": "Go to {{title}}",
+      "bullets": [
+        {
+          "title": "1. One architecture for three brands.",
+          "description": "I defined the variable structure and the components so that each brand is a theme of the same system."
+        },
+        {
+          "title": "2. Claude as an agent of the system.",
+          "description": "I brought it in to audit, document and create interfaces with each brand's rules and voice."
+        },
+        {
+          "title": "3. Delivery to other teams.",
+          "description": "I connected Figma with development and with the teams that build their own interfaces."
+        }
+      ]
+    },
+    "architecture": {
+      "title": "The architecture",
+      "body": "Variables have two main levels. Primitives hold the values and semantics say where they are used. Components only consume semantics, so a new brand is a theme and not another system.",
+      "levels": [
+        {
+          "value": "382",
+          "label": "primitive variables",
+          "example": "Color/BV/Primary/500"
+        },
+        {
+          "value": "858",
+          "label": "semantic variables",
+          "example": "Cards/Product/Color/icon-color"
+        },
+        {
+          "value": "75",
+          "label": "interface component sets",
+          "example": "product-card"
+        }
+      ],
+      "sharedTitle": "More than half of the system is shared",
+      "sharedAlt": "526 of the 858 semantic variables have the same value in all three brands",
+      "sharedLabel": "have the same value in all three brands",
+      "variesLabel": "change with the brand. Each dot is a semantic variable"
+    },
+    "demo": {
+      "title": "One component, three brands",
+      "hint": "Pick a brand: the product card takes its values and, where needed, its own layout.",
+      "tabsLabel": "Brand",
+      "sharedTag": "Shared",
+      "note": "The Ben & Frank and Bombavista cards follow the ones in their online stores, so their copy stays in Spanish. Galileo's is the system's compact version with its theme. The fonts are close matches for each brand's."
+    },
+    "claude": {
+      "title": "Claude in the system",
+      "body": "I brought Claude in as a working agent for the system. Agents read the same documentation people do, and Claude takes part in four tasks:",
+      "guidesTitle": "Guidelines for people and agents",
+      "guides": "components with their own guideline. This is an excerpt from Button's.",
+      "voiceTitle": "It also writes like the brand",
+      "voice": "The design system in Claude is connected to Topito Writer, our copy assistant. A new screen comes out with the right components and with its brand's voice too:",
+      "voices": [
+        {
+          "topic": "Inviting people to buy",
+          "bf": "¡Yo quiero!",
+          "bv": "¡Quiero estrenar!"
+        },
+        {
+          "topic": "Naming the stores",
+          "bf": "Templos",
+          "bv": "Tiendas"
+        },
+        {
+          "topic": "Saying what we do",
+          "bf": "La vida es muy corta para verla borrosa.",
+          "bv": "Lentes todo incluido."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Audits",
+          "description": "It reviews components, variables and contrast to find inconsistencies."
+        },
+        {
+          "title": "Documentation",
+          "description": "It turns Figma descriptions into guidelines for usage, properties, tokens and accessibility."
+        },
+        {
+          "title": "design.md",
+          "description": "It gathers the system's rules in a format any agent can read."
+        },
+        {
+          "title": "Design system in Claude",
+          "description": "Any team asks for an interface and gets it with their brand's components, tokens and tone."
+        }
+      ]
+    },
+    "delivery": {
+      "title": "Delivery",
+      "body": "The system leaves Figma along two paths: to production, and to the teams that create their own interfaces.",
+      "tabsLabel": "Path",
+      "tabs": {
+        "code": "Development",
+        "teams": "Other teams"
+      },
+      "flows": {
+        "code": [
+          {
+            "label": "Figma",
+            "description": "Variables and components are defined in Figma."
+          },
+          {
+            "label": "Tokens and guidelines",
+            "description": "Those definitions become tokens and guidelines."
+          },
+          {
+            "label": "React",
+            "description": "Front-end developers turn them directly into React components."
+          },
+          {
+            "label": "Storybook",
+            "description": "The components are published in a Storybook library."
+          }
+        ],
+        "teams": [
+          {
+            "label": "Figma",
+            "description": "Variables and components are defined in Figma."
+          },
+          {
+            "label": "MD files",
+            "description": "Rules and guidelines live in MD files and in the design system in Claude."
+          },
+          {
+            "label": "Proposal",
+            "description": "PMs and BI use them to create on-brand interfaces from the start."
+          },
+          {
+            "label": "Approval",
+            "description": "The proposal arrives aligned, so it is approved in less than a day (estimated)."
+          }
+        ]
+      },
+      "ready": "Everything marked ready for development in Figma has already been built."
+    },
+    "result": {
+      "title": "The result",
+      "caption": "Estimated time for another team's proposal to be approved. Each square is a working day.",
+      "teamsTitle": "What other teams already create",
+      "teams": [
+        {
+          "title": "BI",
+          "description": "The team used to mock up its interfaces. Its tools now start on brand.",
+          "items": [
+            "Lens recommendations",
+            "Lens production parameters",
+            "User history"
+          ]
+        },
+        {
+          "title": "Foundational Services",
+          "description": "The team has built complete on-brand internal systems.",
+          "items": [
+            "Employee administration",
+            "HR platform control"
+          ]
+        },
+        {
+          "title": "Customer Journey",
+          "description": "The team makes quick proposals that have already shaped products in use.",
+          "items": [
+            "Website",
+            "Point of sale",
+            "Internal systems"
+          ]
+        }
+      ],
+      "before": {
+        "label": "Before",
+        "value": "1 to 2 weeks"
+      },
+      "after": {
+        "label": "Now",
+        "value": "Less than 1 day"
+      }
+    },
+    "part": {
+      "title": "My contribution",
+      "label": "of the foundational work for Ben & Frank and Bombavista is mine (approx.)",
+      "mine": {
+        "title": "What I did",
+        "items": [
+          {
+            "title": "Variables and tokens",
+            "description": "The level structure and the brand themes"
+          },
+          {
+            "title": "Components",
+            "description": "Their definition, atomic structure and smart properties"
+          },
+          {
+            "title": "Base UI",
+            "description": "The interface of both brands"
+          }
+        ]
+      },
+      "team": {
+        "title": "What my team did",
+        "items": [
+          {
+            "title": "Galileo",
+            "description": "A senior designer built it on that foundation"
+          },
+          {
+            "title": "Updates",
+            "description": "Another senior designer has handled them since September 2026, along with UI improvements"
+          }
+        ]
+      }
+    }
+  },
   "glue": {
     "summary": {
       "title": "GLUE & DesignOps",
-      "dateRange": "feb 2023 - present",
+      "dateRange": "feb 2023 - sep 2025",
       "description": "As part of the ongoing evolution and improvement of the design system at Liverpool, we decided to integrate task automation tools, adopt new technologies such as variables in Figma, and optimize the processes of auditing and managing the system.",
       "role": [
         "Tokens Engineer",
@@ -114,8 +384,8 @@
         "label": "Automation"
       },
       "future": {
-        "id": "future-steps",
-        "label": "Future Steps"
+        "id": "what-came-next",
+        "label": "What came next"
       }
     },
     "context": {
@@ -142,24 +412,28 @@
           "description": "A detailed documentation of the components begins, while an internal UX team takes over the maintenance of the system and the achievements of GLUE are disseminated."
         },
         "stage4": {
-          "step": "Stage 4 (Present)",
+          "step": "Stage 4",
           "title": "Design Ops and engineering",
           "description": "A token system is implemented, improving communication with development and automating design processes to optimize tasks and efficiency."
         }
       },
-      "participationIntro": "My participation in GLUE focuses on four key areas:",
+      "adoption": {
+        "ux": "15 people in UX used it as the source of truth for components",
+        "front": "Front-end built its own components from it"
+      },
+      "participationIntro": "My participation in GLUE focused on three key areas:",
       "bullets": [
         {
           "title": "1. Adoption of technologies.",
-          "description": "I seek to develop and integrate technological tools into the work environment, with the aim of optimizing workflows, providing innovative design resources for UXers, and modernizing management and design processes."
+          "description": "I sought to develop and integrate technological tools into the work environment, with the aim of optimizing workflows, providing innovative design resources for UXers, and modernizing management and design processes."
         },
         {
           "title": "2. Improvement of inputs.",
-          "description": "Through audits and the definition of quality standards in design processes, I work to strengthen the governance of the design system, facilitating its use."
+          "description": "Through audits and the definition of quality standards in design processes, I worked to strengthen the governance of the design system, facilitating its use."
         },
         {
           "title": "3. Automation of processes.",
-          "description": "I analyze and detect processes that can be automated in order to improve overall performance and operational efficiency."
+          "description": "I analyzed and detected processes that could be automated in order to improve overall performance and operational efficiency."
         }
       ],
       "goToAlt": "Go to ({{title}})"
@@ -181,7 +455,7 @@
         }
       },
       "release": {
-        "dateRange": "feb 2025 - present",
+        "dateRange": "feb 2025 - sep 2025",
         "brandsAdded": {
           "title": "Brands added",
           "value": "+13 brands",
@@ -208,7 +482,7 @@
           "desc": "(Based on rem and normalized for high readability)"
         }
       },
-      "improvementsIntro": "Since the implementation, the following improvements have been measured:",
+      "improvementsIntro": "The move to variables brought these measured improvements:",
       "styleLib": {
         "label": "Style-based library",
         "designAtoms": {
@@ -251,82 +525,23 @@
       "intro": "Within the HandOff processes of the projects, different pains were improved that teams such as Development and Business Analyst had, which led to a series of works to address these problems:",
       "fonts": {
         "subtitle": "· Consolidation and care of fonts",
-        "intro": "A repository was created to consolidate all the fonts used throughout the e-commerce, internal tools, and other sites belonging to Liverpool. This repository was generated in Drive and built according to the specific needs of the UX team and Front-End developers. A nomenclature was created to serve both teams and was ultimately documented within the Figma variable library.",
-        "driveLabel": "Drive",
-        "files": [
-          "Fonts",
-          "FontFamily-Brand1,BrandN",
-          "FontFamily-FontWeight.otf"
-        ]
+        "intro": "We gathered the fonts used by the e-commerce, internal tools and other Liverpool sites into a single Drive repository. Its naming worked for both UX and Front-End, and was documented in the Figma variable library."
       },
       "structure": {
         "subtitle": "· Structure of documents in Figma",
-        "intro": "As a result of a series of approaches, discussions, and surveys with teams that consult Figma documents as part of their workflow, including Frontend devs, Business Analysts, Business, and QA, a structure was generated within the Figma documents that worked to correctly accommodate and prioritize those pages that needed it. Thus, a structure was created that includes the following points.",
-        "points": [
-          "Addition of emojis to improve page identification",
-          "Grouping of pages by similar semantics",
-          "Creation of three different types of documents: UX projects, research, and internal tools"
-        ],
-        "projects": {
-          "ux": {
-            "title": "UX Project",
-            "bullets": [
-              "🖼️ Cover",
-              "🖍️ Ui / Ready for BA + DEV",
-              "📲 App",
-              "🖥️ Desktop",
-              "💊 Tablet",
-              "📱 Mobile",
-              "---",
-              "🤖 Prototype",
-              "---",
-              "📕 Version history",
-              "🔎 Business + Research",
-              "🧠 UX",
-              "---",
-              "🏝 Sandbox",
-              "🛠 Local Components + Tools"
-            ]
-          },
-          "internal": {
-            "title": "Internal Project",
-            "bullets": [
-              "🖼️ Cover",
-              "🏬 Business",
-              "🏝 Sandbox",
-              "🧠 Brainstorming",
-              "🗺️ Sitemap",
-              "📕 Version history",
-              "Benchmark",
-              "Interviews",
-              "👁️ Visuals",
-              "🛠 Local Components + Tools"
-            ]
-          },
-          "research": {
-            "title": "Research",
-            "bullets": [
-              "🖼️ Cover",
-              "🤖 Prototype",
-              "---",
-              "📕 Version history",
-              "🧠 UX",
-              "---",
-              "🏝 Sandbox",
-              "🛠 Local Components + Tools"
-            ]
-          }
-        }
+        "intro": "Based on conversations and surveys with Frontend, Business Analysts, Business and QA, we defined a page structure for Figma files, with three document types: UX projects, research and internal tools."
       }
     },
     "automa": {
       "title": "Automation of processes",
       "intro": "To improve the design processes of UX designers, 3 plugins for Figma and 2 additional servers were programmed, which increased the team's productivity:",
       "pluginsLabel": "Plugins (3 tools)",
+      "usersLabel": "Who used it",
       "capabilitiesLabel": "Capabilities",
       "serversLabel": "Servers (2 tools)",
       "plugins": {
         "projectSetter": {
+          "users": { "team": "The whole UX team", "count": "15 people" },
           "title": [
             "PROJECT",
             "SETTER"
@@ -348,6 +563,7 @@
           ]
         },
         "plpFiller": {
+          "users": { "team": "Search and Browse team", "count": "4 people" },
           "title": [
             "PLP",
             "FILLER"
@@ -364,6 +580,7 @@
           ]
         },
         "frameReferencer": {
+          "users": { "team": "Internal tools team", "count": "4 to 5 people" },
           "title": [
             "FRAME",
             "REFERENCER"
@@ -399,96 +616,9 @@
       }
     },
     "future": {
-      "title": "Future steps",
-      "intro": "As GLUE keeps maturing, the next stage looks at closing the gap between design and development: shipping tokens and components in formats front-end teams can consume directly, and cutting down the manual work still needed to hand a project off to them.",
-      "toolsLabel": "· Design tools",
-      "toolsIntro": "At least 4 more plugins are planned to address other needs in the design process. There are also plans to improve the existing ones. The following tools are already in development.",
-      "steps": {
-        "superapp": {
-          "title": [
-            "SUPER",
-            "APP"
-          ],
-          "tag": "new",
-          "description": "App designed for the complete grouping of all sub-plugins involved in the design process"
-        },
-        "bolito": {
-          "title": [
-            "BOLITO",
-            "WRITER"
-          ],
-          "tag": "new",
-          "description": "Implementation of an LLM (Llama) as a copywriting, voice and tone, writing assistant, and more"
-        },
-        "audit": {
-          "title": [
-            "AUDIT",
-            "ASSISTANT"
-          ],
-          "tag": "new",
-          "description": "Automatic audit assistant for components, tokens and instances"
-        },
-        "ecommerce": {
-          "title": [
-            "E-COMMERCE",
-            "FILLER"
-          ],
-          "tag": "improvement",
-          "description": "Improvement of the PDP filler by integrating PDP and other spaces of the e-commerce"
-        }
-      },
-      "handoffLabel": "· Handoff processes",
-      "handoffIntro": "In order to improve handoff and distribution processes of design frameworks, as well as the integration of other design teams such as marketing, branding, and others, research has been conducted on methods for tokenization and distribution of libraries in various ways to the teams.",
-      "handoffFlows": {
-        "tabs": {
-          "distribution": "Distribution",
-          "extension": "Extension"
-        },
-        "distribution": {
-          "steps": [
-            {
-              "label": "Design tokens",
-              "description": "Design tokens and variables are defined and maintained directly in Figma."
-            },
-            {
-              "label": "Extract & generate JSON",
-              "description": "A script pulls the Figma variables and generates JSON documents with the tokens."
-            },
-            {
-              "label": "CLI ingestion",
-              "description": "CLI commands run against those JSON files to activate the token-processing pipeline."
-            },
-            {
-              "label": "Store & version",
-              "description": "The processed tokens are uploaded, versioned, and distributed through a repository."
-            },
-            {
-              "label": "Decode & apply",
-              "description": "Each design system decodes the distributed tokens and applies them as real styles."
-            }
-          ]
-        },
-        "extension": {
-          "steps": [
-            {
-              "label": "Extend the pipeline",
-              "description": "When a new design system needs onboarding, the CLI pipeline's functionality is extended to support it."
-            },
-            {
-              "label": "Translate JSONs",
-              "description": "The token JSONs are translated into the format that new design system expects."
-            },
-            {
-              "label": "Style ingestion",
-              "description": "The translated styles are ingested back into the shared repository."
-            },
-            {
-              "label": "Back into Distribution",
-              "description": "From here, the new design system re-enters the Distribution flow and receives updates like everyone else."
-            }
-          ]
-        }
-      }
+      "title": "What came next",
+      "body": "I left Liverpool in September 2025. Several ideas first outlined in GLUE, such as delivering tokens to developers and bringing AI into the process, carried over into my work on IO.",
+      "cta": "See the IO case study"
     }
   },
   "hubbub": {
@@ -507,6 +637,10 @@
       "context": {
         "id": "context",
         "label": "Context"
+      },
+      "viz": {
+        "id": "visualizers",
+        "label": "Visualizers"
       },
       "invest": {
         "id": "research",
@@ -563,6 +697,10 @@
       },
       "goToAlt": "Go to ({{title}})"
     },
+    "viz": {
+      "title": "What was built",
+      "intro": "The site, which runs locally today, turns noise reports into maps and charts anyone can explore. They rely on JavaScript libraries such as p5, noise and charts, and on APIs such as Sketchfab."
+    },
     "invest": {
       "title": "Research",
       "intro": "Within the research stage, different efforts were made not only related to the interface and experience part, but also theoretical frameworks and a deep understanding of the concepts that would be poured into the project were required. Even a solution definition stage took place within this, being, in a very synthesized way, a stage composed of three parts.",
@@ -590,17 +728,17 @@
           "text": "Noise is a highly studied phenomenon but rarely disseminated within Mexican culture, which has led to a lack of understanding of concepts that would help bring people closer and guide them to understand it."
         },
         "harmlessData": {
-          "title": "Harmless data",
-          "text": "Harmless data is data that does not cause harm or negatively affect people or the environment. In the context of noise, it is essential to identify and use harmless data to ensure responsible and sustainable design."
+          "title": "Inert data",
+          "text": "Inert data is data that stays as just data. To be useful it has to spark something in the reader: once people make it their own, they turn it into information that serves different goals."
         },
         "nonProfessionals": {
           "title": "Reaching non-professionals",
-          "text": "In addition to what was mentioned about harmless data, it is not only necessary to find public access spaces for this information, but it is also important to establish an appropriate level of language so that any interested party can make these concepts and information their own."
+          "text": "In addition to what was mentioned about inert data, it is not only necessary to find public access spaces for this information, but it is also important to establish an appropriate level of language so that any interested party can make these concepts and information their own."
         }
       },
       "researchSection": {
         "heading": "Research section",
-        "intro": "Once the problems, objectives, and scope of the project were identified, a design solution was then delineated, under a User Centered Design approach, so a series of surveys and approaches to stakeholders were conducted. The results obtained can be seen in the following graphs."
+        "intro": "Once the problems, objectives, and scope of the project were identified, a design solution was then delineated, under a User Centered Design approach, so surveys and interviews with interested people were conducted. 68 people responded, and each shape in the first three charts stands for one of them."
       },
       "areaCharts": {
         "ageRange": {
@@ -714,7 +852,7 @@
           "text": "Execution, QA, and system evaluation. Deployment to production within university servers."
         }
       },
-      "implementationNote": "* This last stage has not been carried out as it is still awaiting approval on the business side.",
+      "implementationNote": "* This last stage was not carried out: the site runs locally and never reached production.",
       "planningSection": {
         "heading": "Planning Section",
         "intro": "Based on the information gathered in the User Stories, it was possible to identify without problems which modules to work on and thus distribute effort over two-week sprints with weekly meetings for reviews and official deliveries. Everything was distributed as follows."
@@ -795,12 +933,11 @@
           "branchLabel": "2 branches",
           "branchDesc": "The main one and another dedicated to the implementation of iframes"
         }
-      },
-      "vizIntro": "Many of the graphical viewers rely on JavaScript libraries such as p5, noise, charts, or integrations with APIs like Sketchfab. These are examples of viewers that are already programmed:"
+      }
     },
     "future": {
       "title": "Other media and future steps",
-      "intro": "Beyond the production release of the project, as it represents university scientific research, it has permeated other channels from which it is planned to follow up on or further develop its scope. Some events have already taken place and others are on the way.",
+      "intro": "Although the site never reached production, as it represents university scientific research, it has permeated other channels from which it is planned to follow up on or further develop its scope. Some events have already taken place and others are on the way.",
       "steps": {
         "coloquio": {
           "title": [
@@ -832,7 +969,7 @@
   "movilidad": {
     "summary": {
       "title": "Electrolineras system, MoviLidad",
-      "dateRange": "oct 2024 - may 2025",
+      "dateRange": "oct 2024 - sep 2025",
       "description": "Application for the offering of charging centers for electric cars",
       "role": [
         "UX / UI designer",
@@ -910,6 +1047,17 @@
       },
       "mapIntro": "Once important points such as the map as the main screen, result filtering, and prepaid transactional flows were established, it was decided to mock up an experience that approached this structure and, at the same time, included all the offers and actionables that the app itself offered. This resulted in a map like the following:",
       "flowSchemaHint": "Hover over (or focus) a legend item to highlight that flow in the diagram.",
+      "benchmarkNotes": [
+        "The most interesting part was how it organizes the options within the interface.",
+        "We took cues from how it filters options and handles the map.",
+        "Its navigation map is very well designed: every flow starts from interacting with it."
+      ],
+      "benchmarkLabel": "Compared apps",
+      "preference": {
+        "first": "chose screen 1",
+        "second": "chose screen 2"
+      },
+      "flowSchemaSwipe": "Swipe to see the whole diagram and tap the legend to highlight a flow.",
       "flowSchemaAlt": "Sitemap of the charging network flow, from the app's entry points through the map, secondary actions, the charging transactional flow, and the wallet management screens.",
       "flowSchema": {
         "pocket": "Pocket",
@@ -1091,6 +1239,7 @@
       "testFlowsIntro": "This flow underwent different modifications based on the payment methods and the type of payment gateway that could be implemented within the flow, which led to a series of iterations. A summary of the types of flows proposed is as follows:",
       "testFlows": {
         "autoCharge": {
+          "favorite": "The favorite option, similar to how Uber charges for a ride",
           "title": "Flow with automatic charge",
           "steps": [
             "Charging configuration",
@@ -1124,7 +1273,7 @@
     },
     "future": {
       "title": "Future steps",
-      "intro": "The next steps for the product are primarily focused on three specific improvements with business objectives.",
+      "intro": "The project was put on hold before launch. These are the three improvements that were planned, each with a business goal.",
       "steps": {
         "wallet": {
           "title": [
@@ -1412,6 +1561,10 @@
       "title": "About Me | Saúl Hernández",
       "description": "Get to know Saúl Hernández beyond design: music, sports, games, manga, and food."
     },
+    "io": {
+      "title": "IO, one system for three brands | Case Study",
+      "description": "A multi-brand design system for Ben & Frank, Bombavista and Galileo, with rules used by designers, developers and AI agents."
+    },
     "glue": {
       "title": "GLUE & DesignOps | Case Study",
       "description": "As part of the ongoing evolution of the design system at Liverpool, we integrated task automation tools, adopted Figma variables, and optimized system auditing and management."
@@ -1559,6 +1712,27 @@
           "description": "At the end, users were asked to share the friction points and problems they had while using the app. They were also asked for comments on what they would like to see implemented"
         }
       ],
+      "changes": {
+        "title": "What we found and what changed",
+        "items": [
+          [
+            "Service interruptions",
+            "Fixed"
+          ],
+          [
+            "Poor commercial offering",
+            "Improved"
+          ],
+          [
+            "Communication problems",
+            ""
+          ],
+          [
+            "Account autonomy from Liverpool",
+            ""
+          ]
+        ]
+      },
       "participants": {
         "value": "15 users",
         "desc": "Including profiles such as homemakers, young adults, students, investors and workers"
@@ -1593,6 +1767,10 @@
       "existingFlows": {
         "value": "6 flows",
         "desc": "When I joined, flows like Login, simple N2 registration, profiler, and account funding already existed"
+      },
+      "highlights": {
+        "signups": { "value": "1,400", "desc": "sign-ups in its first weekend" },
+        "funded": { "value": "40%", "desc": "of accounts funded in its first quarter" }
       },
       "flowsToAdd": {
         "value": "8 flows to add",
@@ -1691,6 +1869,8 @@
         "Beneficiary registration"
       ],
       "comparisonIntro": "Comparing the flows let us discern and fine-tune this information, avoid data overload, avoid duplication, and pin down which data was actually worth collecting here without causing flow abandonment:",
+      "sharedLabel": "{{total}} steps both accounts share",
+      "optionalLabel": "Optional steps",
       "n2FlowLabel": "N2 account",
       "n4FlowLabel": "N4 account"
     },
@@ -1750,15 +1930,21 @@
       "title": "Results and next steps",
       "signups": {
         "value": "1,400 sign-ups",
-        "desc": "In its first weekend alone, then growth held steady at 7% per week for three months"
+        "desc": "In its first weekend alone"
       },
       "funded": {
         "value": "40% funded",
-        "desc": "A peak of 40% of total accounts were recorded as funded"
+        "desc": "Of all accounts, the highest point, in the app's first quarter"
       },
       "biometricsTime": {
         "value": "3 months",
         "desc": "To implement the biometrics flow (development + Banxico)"
+      },
+      "growth": {
+        "title": "7% more accounts every week, for three months",
+        "start": "First weekend",
+        "end": "After three months, approx.",
+        "note": "Estimate: it starts from the first 1,400 sign-ups and adds 7% a week on total accounts for 13 weeks."
       },
       "futureIntro": "By the end of my involvement, the project roadmap included:",
       "future": {

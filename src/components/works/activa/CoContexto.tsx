@@ -46,6 +46,21 @@ const CoContexto = () => {
 		<div id={t("activa.anchors.context.id")} className="container-fluid grey">
 			<CoTitle titles={t("activa.context.title")} />
 			<span className="text-normal">{t("activa.context.intro")}</span>
+			<a className="activa-highlights" href={`#${t("activa.anchors.resultados.id")}`}>
+				<div>
+					<strong>{t("activa.context.highlights.signups.value")}</strong>
+					<span>{t("activa.context.highlights.signups.desc")}</span>
+				</div>
+				<div>
+					<strong>{t("activa.context.highlights.funded.value")}</strong>
+					<div className="activa-highlights__dots" aria-hidden="true">
+						{Array.from({ length: 20 }, (_, i) => (
+							<i key={i} className={i < 8 ? "is-on" : ""} />
+						))}
+					</div>
+					<span>{t("activa.context.highlights.funded.desc")}</span>
+				</div>
+			</a>
 			<div className="activa-context-row">
 				<div className="card-kpi" style={{ alignItems: "center" }}>
 					<img loading="lazy" id="brandColab" src={brandColab} alt="" />

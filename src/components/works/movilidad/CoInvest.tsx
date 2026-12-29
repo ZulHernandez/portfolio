@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import CoTitle from "../../../components/general/CoTitle";
 import CoKPI from "../../../components/general/CoKPI";
+import CoIcon from "../io/CoIcon";
 import CoFlowSchema from "./CoFlowSchema";
 
 import movLogo from "../../../assets/imgs/works/movilidad/electromaps/logo.svg";
@@ -61,9 +63,9 @@ import wordMapES from "../../../assets/imgs/works/movilidad/wordMapES.svg";
 import wordMapEN from "../../../assets/imgs/works/movilidad/wordMapEN.svg";
 
 const marcas = [
-	{ logo: movLogo, images: [mov1, mov2, mov3, mov4, mov5, mov6, mov7, mov8, mov9, mov10, mov11, mov12] },
-	{ logo: plugLogo, images: [plug1, plug2, plug3, plug4, plug5, plug6, plug7, plug8, plug9, plug10, plug11, plug12, plug13, plug14, plug15] },
-	{ logo: chargeLogo, images: [charge1, charge2, charge3, charge4, charge5, charge6, charge7, charge8, charge9, charge10] },
+	{ name: "Electromaps", logo: movLogo, images: [mov1, mov2, mov3, mov4, mov5, mov6, mov7, mov8, mov9, mov10, mov11, mov12] },
+	{ name: "PlugShare", logo: plugLogo, images: [plug1, plug2, plug3, plug4, plug5, plug6, plug7, plug8, plug9, plug10, plug11, plug12, plug13, plug14, plug15] },
+	{ name: "Chargemap", logo: chargeLogo, images: [charge1, charge2, charge3, charge4, charge5, charge6, charge7, charge8, charge9, charge10] },
 ];
 
 interface ExerciseText {
@@ -87,6 +89,8 @@ interface InvestLabels {
 
 const CoInvest = () => {
 	const { t, i18n } = useTranslation();
+	const [marcaIndex, setMarcaIndex] = useState(0);
+	const marca = marcas[marcaIndex];
 
 	const exercises = t("movilidad.invest.exercises", { returnObjects: true }) as Exercises;
 	const labels = t("movilidad.invest.labels", { returnObjects: true }) as InvestLabels;
@@ -106,22 +110,29 @@ const CoInvest = () => {
 				{t("movilidad.invest.intro2")}
 			</span>
 			<div className="research">
-				{marcas.map((marca, index) => (
-					<div key={index} className="research__brand">
-						<img loading="lazy" className="brand-logo" src={marca.logo} alt="Brand Logo" />
-						<div className="research__brand-screens">
-							{marca.images.map((image, imgIndex) => (
-								<img
-									loading="lazy"
-									key={imgIndex}
-									src={image}
-									alt={`Image ${imgIndex + 1}`}
-									className="brand-image"
-								/>
-							))}
-						</div>
-					</div>
-				))}
+				<div className="research__tabs" role="group" aria-label={t("movilidad.invest.benchmarkLabel")}>
+					{marcas.map(({ name, logo }, index) => (
+						<button
+							key={name}
+							type="button"
+							aria-pressed={index === marcaIndex}
+							className={index === marcaIndex ? "active" : ""}
+							onClick={() => setMarcaIndex(index)}
+						>
+							<img src={logo} alt={name} />
+						</button>
+					))}
+				</div>
+				<p className="research__note text-normal">
+					<CoIcon name={["view_list", "filter_alt", "map"][marcaIndex]} size="max(2.4rem, 20px)" />
+					{(t("movilidad.invest.benchmarkNotes", { returnObjects: true }) as string[])[marcaIndex]}
+				</p>
+				{/* key: al cambiar de app la tira vuelve al inicio */}
+				<div className="research__screens" key={marca.name} tabIndex={0}>
+					{marca.images.map((image, imgIndex) => (
+						<img key={imgIndex} src={image} alt={`${marca.name} ${imgIndex + 1}`} />
+					))}
+				</div>
 			</div>
 			<span className="text-normal">{t("movilidad.invest.mapIntro")}</span>
 			<CoFlowSchema />
@@ -242,16 +253,31 @@ const CoInvest = () => {
 			</div>
 			<br /><br />
             <div className="exercise">
-				<div className="exercise__imgs">
-					<img loading="lazy" id="screen1" src={screen1} alt="" />
-					<img
-						loading="lazy"
-						id="wordMap"
-						src={i18n.language === "es" ? wordMapES : wordMapEN}
-						alt={t("movilidad.invest.wordMapAlt")}
-					/>
-					<img loading="lazy" id="screen2" src={screen2} alt="" />
+				<div className="preference">
+					<div className="preference__option is-winner">
+						<img loading="lazy" src={screen1} alt="" />
+						<div>
+							<strong>69%</strong>
+							<span>{t("movilidad.invest.preference.first")}</span>
+						</div>
+					</div>
+					<div className="preference__option">
+						<div>
+							<strong>31%</strong>
+							<span>{t("movilidad.invest.preference.second")}</span>
+						</div>
+						<img loading="lazy" src={screen2} alt="" />
+					</div>
+					<div className="preference__bar" aria-hidden="true">
+						<i style={{ width: "69%" }} />
+					</div>
 				</div>
+				<img
+					loading="lazy"
+					className="preference__words"
+					src={i18n.language === "es" ? wordMapES : wordMapEN}
+					alt={t("movilidad.invest.wordMapAlt")}
+				/>
 				<br />
 				<div className="exercise__text">
 					<div className="exercise__text-column">
