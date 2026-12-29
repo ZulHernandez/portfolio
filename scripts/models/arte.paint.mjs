@@ -10,6 +10,9 @@ export const COLORS = {
 	button: "#CFC5AC",
 	light: "#7BE04B",
 	screen: "#FFFFFF",
+	mouse: "#E2D9C3",
+	click: "#D2C8B0",
+	cable: "#8C8576",
 };
 
 /** Pantalla: medio ancho y alturas de abajo y arriba. */
@@ -24,11 +27,14 @@ export const BUTTONS = [
 	{ z: 34.5, half: 2.6, tall: 1.8, color: "button" },
 ];
 
+/** Mouse: centro a lo ancho y dónde terminan sus dos botones. */
+export const MOUSE = { z: 31, split: -68 };
+
 /** De las medidas del modelo a 3D Builder, donde Z es hacia arriba. */
 export const place = ([x, y, z]) => [x, -z, y];
 
 export const density = 48;
-export const detail = { FFFFFF: 2.3 };
+export const detail = { FFFFFF: 2.3, D2C8B0: 1.6 };
 export const grain = 0.03;
 export const sizes = [256];
 
@@ -67,8 +73,8 @@ const PAINTS = [
 	["#ff8a1c", 48, 41],
 	["#ffe03a", 58, 29],
 	["#3ed13e", 73, 26],
-	["#2f8dff", 86, 34],
-	["#a044f0", 85, 47],
+	["#2f8dff", 91, 38],
+	["#a044f0", 83, 50],
 ].map(([color, x, y]) => ({ color: rgb(color), x, y, shape: polygon(7, x, y, 6.6, 5.8, x) }));
 
 const WOOD = rgb("#d98a45");
@@ -76,7 +82,7 @@ const BACKDROP = [0.86, 0.86, 0.86];
 
 // Pincel en diagonal: `along` va del mango a la punta.
 const brush = (x, y) => {
-	const [fx, fy, tx, ty] = [113, 16, 70, 53];
+	const [fx, fy, tx, ty] = [102, 14, 70, 53];
 	const length = Math.hypot(tx - fx, ty - fy);
 	const [ux, uy] = [(tx - fx) / length, (ty - fy) / length];
 	const along = (x - fx) * ux + (y - fy) * uy;
@@ -89,10 +95,10 @@ const brush = (x, y) => {
 	return shade(color, across > width * 0.2 ? 1.25 : 0.8);
 };
 
-const ZOOM = 1.3;
+const ZOOM = 1.15;
 
 const picture = (px, py) => {
-	const [x, y] = [(px - 64) / ZOOM + 71, (py - 48) / ZOOM + 48];
+	const [x, y] = [(px - 64) / ZOOM + 69, (py - 48) / ZOOM + 49.3];
 
 	const stick = brush(x, y);
 	if (stick) return stick;
@@ -127,6 +133,8 @@ export const paint = ({ color, point: [x, side, y] }) => {
 		return picture(u, v);
 	}
 	if (is("light")) return 1.25;
+	// Ranuras que separan los botones del mouse.
+	if (is("click")) return Math.abs(z - MOUSE.z) < 0.7 || x < MOUSE.split + 1.2 ? 0.45 : 1;
 	if (is("back")) {
 		// Rejillas de ventilación arriba y atrás.
 		const top = y > 84 && x < 34 && x > -4 && Math.abs(z) < 30;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Modela el monitor de tubo de Arte y automatización y lo guarda como .3mf, que
+// Modela el monitor de tubo y el mouse de Arte y automatización y lo guarda como .3mf, que
 // también se puede abrir y editar en 3D Builder (este script lo sobrescribe si se
 // vuelve a correr):
 //
@@ -8,7 +8,7 @@
 //
 // Los colores y lo que se ve en la pantalla están en arte.paint.mjs.
 
-import { BUTTONS, COLORS, SCREEN, place } from "./arte.paint.mjs";
+import { BUTTONS, COLORS, MOUSE, SCREEN, place } from "./arte.paint.mjs";
 import { createShapes } from "./shapes.mjs";
 import { write3mf } from "./write3mf.mjs";
 
@@ -76,5 +76,55 @@ loft(
 // La tapa de arriba queda dentro de la carcasa.
 const base = pieces[pieces.length - 1];
 base.triangles = base.triangles.filter(({ corners }) => corners.some((corner) => corner < 48));
+
+// Mouse de dos botones, frente a la pantalla; el tramo de adelante son los botones.
+const slice = (color, x, wide, tall) => ({
+	color,
+	points: [
+		[0, -wide],
+		[tall * 0.55, -wide],
+		[tall, wide * -0.55],
+		[tall, wide * 0.55],
+		[tall * 0.55, wide],
+		[0, wide],
+	].map(([y, z]) => [x, y, MOUSE.z + z]),
+});
+loft(
+	[
+		slice(COLORS.click, -54, 9.5, 5),
+		slice(COLORS.click, -58, 11, 8.5),
+		slice(COLORS.mouse, MOUSE.split, 12, 11.5),
+		slice(COLORS.mouse, -81, 11.5, 9.5),
+		slice(COLORS.mouse, -88, 7.5, 4.5),
+	],
+	[COLORS.click, COLORS.mouse]
+);
+
+// Cable: rodea la base y se mete por detrás.
+const CABLE = [
+	[-55, MOUSE.z],
+	[-44, 35],
+	[-18, 41],
+	[14, 36],
+	[26, 14],
+];
+loft(
+	CABLE.map(([x, z], i) => {
+		// Cada corte sigue la dirección promedio de sus dos tramos.
+		const [from, to] = [CABLE[Math.max(0, i - 1)], CABLE[Math.min(CABLE.length - 1, i + 1)]];
+		const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+		const [dx, dz] = [(to[1] - from[1]) / length, (from[0] - to[0]) / length];
+		return {
+			color: COLORS.cable,
+			points: [
+				[0.3, -1],
+				[2.3, -1],
+				[2.3, 1],
+				[0.3, 1],
+			].map(([y, side]) => [x + dx * side, y, z + dz * side]),
+		};
+	}),
+	[COLORS.cable, COLORS.cable]
+);
 
 write3mf(OUTPUT, Object.values(COLORS), pieces);

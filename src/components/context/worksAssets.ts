@@ -86,11 +86,11 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 		cover: ARTE,
 		model: {
 			src: ARTEmodel,
-			background: "#a9ecd9",
+			background: "#c9c9ce",
 			textured: true,
 			ambient: 0.66,
 			solid: true,
-			view: { spin: 1.15, tilt: 0.3 },
+			view: { spin: 1.85, tilt: 0.3 },
 		},
 		logos: [galileo],
 	},
