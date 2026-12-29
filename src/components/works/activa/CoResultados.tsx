@@ -28,6 +28,10 @@ interface FutureSteps {
 
 const FUTURE_ICONS = [resApprovalDelegation, resVectorDinn];
 
+// Cuentas totales por semana: 1,400 iniciales y 7% semanal durante 13 semanas.
+const WEEKS = Array.from({ length: 14 }, (_, week) => 1400 * 1.07 ** week);
+const nf = new Intl.NumberFormat("es-MX");
+
 const CoResultados = () => {
 	const { t } = useTranslation();
 
@@ -53,6 +57,26 @@ const CoResultados = () => {
 				</div>
 				<CoKPI dato={biometricsTime.value} desc={biometricsTime.desc} imgs={[banxicoLogo]} imgSize="4rem" pos="center" />
 			</div>
+
+			<figure className="growth">
+				<h3 className="subtitle">{t("activa.resultados.growth.title")}</h3>
+				<div className="growth__bars" aria-hidden="true">
+					{WEEKS.map((total, week) => (
+						<i key={week} style={{ height: `${(total / WEEKS[WEEKS.length - 1]) * 100}%` }} />
+					))}
+				</div>
+				<div className="growth__ends">
+					<div>
+						<strong>{nf.format(WEEKS[0])}</strong>
+						<span>{t("activa.resultados.growth.start")}</span>
+					</div>
+					<div>
+						<strong>{nf.format(Math.round(WEEKS[WEEKS.length - 1] / 100) * 100)}</strong>
+						<span>{t("activa.resultados.growth.end")}</span>
+					</div>
+				</div>
+				<figcaption>{t("activa.resultados.growth.note")}</figcaption>
+			</figure>
 
 			<span className="text-normal">{t("activa.resultados.futureIntro")}</span>
 			<div className="activa-future-row">

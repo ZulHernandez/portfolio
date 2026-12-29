@@ -103,6 +103,14 @@
                 }
             }
         }
+        &__note {
+            @include fnFlex(row, center, center, 1.2rem);
+            text-align: center;
+            i {
+                flex-shrink: 0;
+                color: $red-800;
+            }
+        }
         // Tira horizontal: las pantallas de una app a la vez
         &__screens {
             @include fnFlex(row, flex-start, flex-start, 2rem);

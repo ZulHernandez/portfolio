@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import CoIcon from "../io/CoIcon";
 import CoTitle from "../../../components/general/CoTitle";
 
 import etapa1 from "../../../assets/imgs/works/glue/etapaUno.svg";
@@ -121,6 +122,20 @@ const CoContexto = () => {
 						grey={timeData.grey}
 					/>
 				))}
+			</div>
+			<div className="adoption">
+				<div>
+					<div className="adoption__people" aria-hidden="true">
+						{Array.from({ length: 15 }, (_, i) => (
+							<CoIcon key={i} name="person" size="max(3.2rem, 20px)" />
+						))}
+					</div>
+					<span className="text-normal">{t("glue.context.adoption.ux")}</span>
+				</div>
+				<div>
+					<CoIcon name="code" size="max(5rem, 36px)" />
+					<span className="text-normal">{t("glue.context.adoption.front")}</span>
+				</div>
 			</div>
 			<div>
 				<span className="text-normal">{t("glue.context.participationIntro")}</span>

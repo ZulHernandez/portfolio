@@ -4,6 +4,7 @@ import { useRef } from "react";
 import CoTitle from "../../../components/general/CoTitle";
 import CoKPI from "../../general/CoKPI";
 import CoBtn from "../../general/CoBtn";
+import CoIcon from "../io/CoIcon";
 
 import projectSetter from "../../../assets/imgs/works/glue/projectSetter.svg";
 import plpFiller from "../../../assets/imgs/works/glue/plpFiller.svg";
@@ -31,6 +32,11 @@ interface CapacidadItem {
 	text: string;
 }
 
+interface PluginUsers {
+	team: string;
+	count: string;
+}
+
 interface CoCardPluginProps {
 	icon: string;
 	title: string[];
@@ -38,9 +44,11 @@ interface CoCardPluginProps {
 	kpi: KPIData[];
 	color: string;
 	capacidades: CapacidadItem[];
+	users: PluginUsers;
+	people: number;
 }
 
-const CoCardPlugin = ({ icon, title, description, kpi, color, capacidades }: CoCardPluginProps) => {
+const CoCardPlugin = ({ icon, title, description, kpi, color, capacidades, users, people }: CoCardPluginProps) => {
 	const { t } = useTranslation();
 
 	return (
@@ -77,6 +85,17 @@ const CoCardPlugin = ({ icon, title, description, kpi, color, capacidades }: CoC
 						<CoKPI title="" dato={kpi[1].dato} desc={kpi[1].desc} imgs={[null]} color={color} pos="center" />
 					</>
 				) : null}
+			</div>
+			<div className="plugin-users">
+				<span className="subtitle">{t("glue.automa.usersLabel")}</span>
+				<div className="plugin-users__people" style={{ color }} aria-hidden="true">
+					{Array.from({ length: people }, (_, i) => (
+						<CoIcon key={i} name="person" size="max(2.2rem, 16px)" />
+					))}
+				</div>
+				<span className="text-normal">
+					{users.team}: <b>{users.count}</b>
+				</span>
 			</div>
 			<span className="subtitle">{t("glue.automa.capabilitiesLabel")}</span>
 			<div style={{ paddingLeft: "2rem" }}>
@@ -184,6 +203,8 @@ const CoAutoma = () => {
 			],
 			color: "#FF3C8A",
 			capacidades: buildCapacidades("projectSetter"),
+			users: t("glue.automa.plugins.projectSetter.users", { returnObjects: true }) as PluginUsers,
+			people: 15,
 		},
 		{
 			icon: plpFiller,
@@ -198,6 +219,8 @@ const CoAutoma = () => {
 			],
 			color: "#5010F3",
 			capacidades: buildCapacidades("plpFiller"),
+			users: t("glue.automa.plugins.plpFiller.users", { returnObjects: true }) as PluginUsers,
+			people: 4,
 		},
 		{
 			icon: frameReferencer,
@@ -208,6 +231,8 @@ const CoAutoma = () => {
 			],
 			color: "#EC48FC",
 			capacidades: buildCapacidades("frameReferencer"),
+			users: t("glue.automa.plugins.frameReferencer.users", { returnObjects: true }) as PluginUsers,
+			people: 5,
 		},
 	];
 
@@ -242,6 +267,8 @@ const CoAutoma = () => {
 							kpi={plugin.kpi}
 							color={plugin.color}
 							capacidades={plugin.capacidades}
+							users={plugin.users}
+							people={plugin.people}
 						/>
 					))}
 				</div>

@@ -4663,6 +4663,20 @@ footer img {
 #interface .research__tabs button img {
   height: max(2.2rem, 14px);
 }
+#interfaz .research__note,
+#interface .research__note {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+#interfaz .research__note i,
+#interface .research__note i {
+  flex-shrink: 0;
+  color: #ff2079;
+}
 #interfaz .research__screens,
 #interface .research__screens {
   display: flex;
@@ -7743,4 +7757,214 @@ iframe {
 }
 .activa-highlights__dots i.is-on {
   background-color: #ff2079;
+}
+
+.growth {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 2rem;
+  width: 100%;
+  margin: 0;
+}
+.growth__bars {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  height: max(24rem, 160px);
+}
+.growth__bars i {
+  flex: 1 1 0;
+  border-radius: 0.8rem 0.8rem 0 0;
+  background-color: #ff2079;
+}
+.growth__bars i:not(:first-child) {
+  background-color: #ff90bc;
+}
+.growth__ends {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+}
+.growth__ends > div:last-child {
+  text-align: right;
+}
+.growth__ends strong {
+  display: block;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(4rem, 22px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .growth__ends strong {
+    font-size: max(4.8rem, 22px);
+  }
+}
+.growth__ends strong {
+  font-variant-numeric: lining-nums;
+}
+.growth__ends span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .growth__ends span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.growth figcaption {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .growth figcaption {
+    font-size: max(1.68rem, 12px);
+  }
+}
+
+.findings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1200px) {
+  .findings {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.findings li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 2.5rem;
+  border-radius: 2rem;
+  background-color: #fff;
+  color: #666666;
+}
+.findings li.is-solved {
+  color: #ff2079;
+}
+.findings h4 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.8rem, 14px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .findings h4 {
+    font-size: max(2.16rem, 14px);
+  }
+}
+.findings span {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .findings span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.findings span {
+  margin-top: auto;
+}
+
+.adoption {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6rem;
+  width: 100%;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .adoption {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+}
+.adoption > div {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2.5rem;
+  flex: 1 1 0;
+}
+@media (max-width: 860px) {
+  .adoption > div {
+    flex: none;
+  }
+}
+.adoption__people {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  flex-shrink: 0;
+}
+
+.plugin-users {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0.8rem;
+  width: 100%;
+}
+.plugin-users__people {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.plugin-users b {
+  font-family: "Raleway-Bold", sans-serif;
+  font-weight: normal;
+}
+
+.flow-favorite {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .flow-favorite {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.flow-favorite {
+  margin-bottom: 1.5rem;
 }

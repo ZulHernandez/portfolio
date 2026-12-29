@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import CoTitle from "../../../components/general/CoTitle";
 import CoKPI from "../../../components/general/CoKPI";
+import CoIcon from "../io/CoIcon";
 import CoFlowSchema from "./CoFlowSchema";
 
 import movLogo from "../../../assets/imgs/works/movilidad/electromaps/logo.svg";
@@ -122,6 +123,10 @@ const CoInvest = () => {
 						</button>
 					))}
 				</div>
+				<p className="research__note text-normal">
+					<CoIcon name={["view_list", "filter_alt", "map"][marcaIndex]} size="max(2.4rem, 20px)" />
+					{(t("movilidad.invest.benchmarkNotes", { returnObjects: true }) as string[])[marcaIndex]}
+				</p>
 				{/* key: al cambiar de app la tira vuelve al inicio */}
 				<div className="research__screens" key={marca.name} tabIndex={0}>
 					{marca.images.map((image, imgIndex) => (

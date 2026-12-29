@@ -417,6 +417,10 @@
           "description": "Se implementa la tokenización del sistema, mejorando la comunicación con desarrollo y automatizando procesos de diseño para optimizar tareas y eficiencia."
         }
       },
+      "adoption": {
+        "ux": "15 personas de UX lo usaban como fuente de verdad de los componentes",
+        "front": "Front-end partía de él para crear los suyos"
+      },
       "participationIntro": "Mi participación en GLUE se centró en tres áreas clave:",
       "bullets": [
         {
@@ -532,10 +536,12 @@
       "title": "Automatización de procesos",
       "intro": "Como parte de los esfuerzos para mejorar los procesos de diseño de los diseñadores UX se programaron 3 plugins para Figma más 2 servidores extra que permitieron aumentar la productividad del equipo:",
       "pluginsLabel": "PlugIns (3 herramientas)",
+      "usersLabel": "Quién lo usaba",
       "capabilitiesLabel": "Capacidades",
       "serversLabel": "Servidores (2 herramientas)",
       "plugins": {
         "projectSetter": {
+          "users": { "team": "Todo el equipo de UX", "count": "15 personas" },
           "title": [
             "PROJECT",
             "SETTER"
@@ -557,6 +563,7 @@
           ]
         },
         "plpFiller": {
+          "users": { "team": "Equipo de Search and Browse", "count": "4 personas" },
           "title": [
             "PLP",
             "FILLER"
@@ -573,6 +580,7 @@
           ]
         },
         "frameReferencer": {
+          "users": { "team": "Equipo de herramientas internas", "count": "4 a 5 personas" },
           "title": [
             "FRAME",
             "REFERENCER"
@@ -691,7 +699,7 @@
     },
     "viz": {
       "title": "Lo que se construyó",
-      "intro": "El sitio convierte los reportes de ruido en mapas y gráficos que cualquiera puede explorar. Se apoyan en librerías de JavaScript como p5, noise y charts, y en APIs como la de Sketchfab."
+      "intro": "El sitio, que hoy corre en local, convierte los reportes de ruido en mapas y gráficos que cualquiera puede explorar. Se apoyan en librerías de JavaScript como p5, noise y charts, y en APIs como la de Sketchfab."
     },
     "invest": {
       "title": "Investigación",
@@ -721,7 +729,7 @@
         },
         "harmlessData": {
           "title": "Datos inocuos",
-          "text": "Los datos inocuos son aquellos que no causan daño ni afectan negativamente a las personas o al medio ambiente. En el contexto del ruido, es fundamental identificar y utilizar datos inocuos para garantizar un diseño responsable y sostenible."
+          "text": "Un dato inocuo es el que se queda solo en dato. Para que sirva tiene que provocar algo en quien lo lee: cuando una persona se apropia de él, lo convierte en información útil para distintos objetivos."
         },
         "nonProfessionals": {
           "title": "Alcance con no profesionales",
@@ -730,7 +738,7 @@
       },
       "researchSection": {
         "heading": "Apartado de research",
-        "intro": "Identificadas las problemáticas, objetivos y alcance del proyecto, se procedió a delimitar una solución de diseño bajo un enfoque de User Centred Design, por lo que se realizaron una serie de encuestas y acercamientos a interesados. Los resultados obtenidos se pueden ver en las siguientes gráficas."
+        "intro": "Identificadas las problemáticas, objetivos y alcance del proyecto, se procedió a delimitar una solución de diseño bajo un enfoque de User Centred Design, por lo que se realizaron encuestas y acercamientos a interesados. Respondieron 68 personas y cada figura de las primeras tres gráficas representa a una de ellas."
       },
       "areaCharts": {
         "ageRange": {
@@ -844,7 +852,7 @@
           "text": "Ejecución, QA y evaluación del sistema. Salida a productivo dentro de servidores de la universidad."
         }
       },
-      "implementationNote": "* Esta última etapa no se ha llevado a cabo pues continúa en espera del lado de negocio",
+      "implementationNote": "* Esta última etapa no se llevó a cabo: el sitio funciona en local y no llegó a producción",
       "planningSection": {
         "heading": "Apartado de planeación",
         "intro": "Partiendo de lo vaciado dentro de las Historias de Usuario, se pudo identificar sin problemas cuáles eran los módulos a trabajar, y así se pudo distribuir el esfuerzo a lo largo de sprints de dos semanas con juntas semanales para revisiones y entregas oficiales. Se distribuyó todo de la siguiente forma."
@@ -929,7 +937,7 @@
     },
     "future": {
       "title": "Otros medios y futuros pasos",
-      "intro": "Más allá de la salida a productivo del proyecto, al representar una investigación científica universitaria, ha permeado otros canales desde los cuales se plantea dar seguimiento o se pretende desarrollar aún más su alcance. De esto ya se han dado algunos eventos y otros se encuentran en camino.",
+      "intro": "Aunque el sitio no llegó a producción, al representar una investigación científica universitaria, ha permeado otros canales desde los cuales se plantea dar seguimiento o se pretende desarrollar aún más su alcance. De esto ya se han dado algunos eventos y otros se encuentran en camino.",
       "steps": {
         "coloquio": {
           "title": [
@@ -961,7 +969,7 @@
   "movilidad": {
     "summary": {
       "title": "Sistema de electrolineras, MoviLidad",
-      "dateRange": "oct 2024 - actualidad",
+      "dateRange": "oct 2024 - sep 2025",
       "description": "Aplicativo para el ofrecimiento de centro de carga para automóviles eléctricos",
       "role": [
         "Diseñador UX / UI",
@@ -1039,6 +1047,11 @@
       },
       "mapIntro": "Una vez establecidos puntos importantes como el mapa a modo de pantalla principal, filtrado de resultados y flujos transaccionales prepago, se decidió maquetar una experiencia que se acercara a esta estructura y, al mismo tiempo, incluyese todas las ofertas y accionables que ofrecía la misma app. Esto derivó en un mapa como el siguiente:",
       "flowSchemaHint": "Pasa el cursor sobre un elemento de la leyenda para resaltar ese flujo en el diagrama.",
+      "benchmarkNotes": [
+        "Lo más interesante fue cómo organiza las opciones dentro de la interfaz.",
+        "Retomamos el filtrado de opciones y el manejo del mapa.",
+        "El mapa de navegación está muy bien resuelto: todos los flujos parten de la interacción con él."
+      ],
       "benchmarkLabel": "Apps comparadas",
       "preference": {
         "first": "eligió la pantalla 1",
@@ -1226,6 +1239,7 @@
       "testFlowsIntro": "Este flujo tuvo diferentes modificaciones basadas en las formas de pago y el tipo de pasarela de pago que se podía implementar dentro del mismo, lo que provocó una serie de iteraciones. Un resumen del tipo de flujos que se propusieron fue el siguiente:",
       "testFlows": {
         "autoCharge": {
+          "favorite": "La opción que más gustaba, parecida al cobro de un viaje en Uber",
           "title": "Flujo con cobro automático",
           "steps": [
             "Configuración de carga",
@@ -1259,7 +1273,7 @@
     },
     "future": {
       "title": "Futuros pasos",
-      "intro": "Se pretende que los siguientes pasos del producto caigan principalmente en tres mejoras puntuales con objetivos de negocio.",
+      "intro": "El proyecto quedó en pausa antes de salir a producción. Estas son las tres mejoras que estaban planeadas, cada una con un objetivo de negocio.",
       "steps": {
         "wallet": {
           "title": [
@@ -1698,6 +1712,27 @@
           "description": "Al finalizar, se les pidió a los usuarios que nos comentaran cuáles fueron los roces y problemas que tuvieron al usar la aplicación. También se les pidió que nos dejaran comentarios sobre qué cosas les gustaría ver implementadas"
         }
       ],
+      "changes": {
+        "title": "Lo que encontramos y lo que cambió",
+        "items": [
+          [
+            "Interrupciones de servicio",
+            "Corregidas"
+          ],
+          [
+            "Oferta comercial pobre",
+            "Mejorada"
+          ],
+          [
+            "Problemas de comunicación",
+            ""
+          ],
+          [
+            "Autonomía de la cuenta respecto a Liverpool",
+            ""
+          ]
+        ]
+      },
       "participants": {
         "value": "15 usuarios",
         "desc": "Entre los que destacan perfiles como amas de casa, adultos jóvenes, estudiantes, inversionistas y trabajadores"
@@ -1735,7 +1770,7 @@
       },
       "highlights": {
         "signups": { "value": "1,400", "desc": "registros en su primer fin de semana" },
-        "funded": { "value": "40%", "desc": "de las cuentas llegaron a estar fondeadas" }
+        "funded": { "value": "40%", "desc": "de las cuentas, fondeadas en su primer trimestre" }
       },
       "flowsToAdd": {
         "value": "8 flujos a sumar",
@@ -1895,15 +1930,21 @@
       "title": "Resultados y futuros pasos",
       "signups": {
         "value": "1,400 registros",
-        "desc": "Solo en su primer fin de semana; después, el crecimiento se mantuvo en un 7% semanal por tres meses"
+        "desc": "Solo en su primer fin de semana"
       },
       "funded": {
         "value": "40% fondeadas",
-        "desc": "Se registró un tope máximo de un 40% de las cuentas totales siendo fondeadas"
+        "desc": "De las cuentas totales, el punto más alto, en el primer trimestre de la app"
       },
       "biometricsTime": {
         "value": "3 meses",
         "desc": "De implementación para el flujo de biométricos (desarrollo + Banxico)"
+      },
+      "growth": {
+        "title": "7% más cuentas cada semana, durante tres meses",
+        "start": "Primer fin de semana",
+        "end": "A los tres meses, aprox.",
+        "note": "Estimación: parte de los 1,400 registros iniciales y suma 7% semanal sobre el total de cuentas durante 13 semanas."
       },
       "futureIntro": "Al cierre de mi participación, el roadmap del proyecto contemplaba:",
       "future": {

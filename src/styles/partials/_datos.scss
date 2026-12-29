@@ -194,3 +194,114 @@
         }
     }
 }
+
+// Activa: cuentas totales, semana a semana
+.growth {
+    @include fnFlex(column, flex-start, stretch, 2rem);
+    width: 100%;
+    margin: 0;
+    &__bars {
+        @include fnFlex(row, space-between, flex-end, 1rem);
+        height: max(24rem, 160px);
+        i {
+            flex: 1 1 0;
+            border-radius: 0.8rem 0.8rem 0 0;
+            background-color: $red-800;
+            // Solo el primer fin de semana es un dato medido
+            &:not(:first-child) {
+                background-color: $red-400;
+            }
+        }
+    }
+    &__ends {
+        @include fnFlex(row, space-between, flex-start, 3rem);
+        > div:last-child {
+            text-align: right;
+        }
+        strong {
+            display: block;
+            @include fnFont("Raleway-Bold", 4rem, none, $red-800);
+            font-variant-numeric: lining-nums;
+        }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-700);
+        }
+    }
+    figcaption {
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+    }
+}
+
+// Activa: hallazgos con usuarios y qué se corrigió
+.findings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include tablet {
+        grid-template-columns: 1fr 1fr;
+    }
+    li {
+        @include fnFlex(column, flex-start, flex-start, 1.2rem);
+        padding: 2.5rem;
+        border-radius: 2rem;
+        background-color: $shade-0;
+        color: $shade-600;
+        &.is-solved {
+            color: $red-800;
+        }
+    }
+    h4 {
+        @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+    }
+    span {
+        @include fnFlex(row, flex-start, center, 0.8rem);
+        @include fnFont("Raleway-Bold", 1.6rem, none, $red-800);
+        margin-top: auto;
+    }
+}
+
+// GLUE: quién lo usaba
+.adoption {
+    @include fnFlex(row, space-between, center, 6rem);
+    width: 100%;
+    color: $red-800;
+    @include mobile {
+        @include fnFlex(column, flex-start, flex-start, 4rem);
+    }
+    > div {
+        @include fnFlex(row, flex-start, center, 2.5rem);
+        flex: 1 1 0;
+        @include mobile {
+            flex: none;
+        }
+    }
+    &__people {
+        display: grid;
+        grid-template-columns: repeat(5, auto);
+        flex-shrink: 0;
+    }
+}
+
+.plugin-users {
+    @include fnFlex(column, flex-start, flex-start, 0.8rem);
+    width: 100%;
+    &__people {
+        @include fnFlex(row, flex-start, center, 0);
+        flex-wrap: wrap;
+    }
+    b {
+        font-family: "Raleway-Bold", sans-serif;
+        font-weight: normal;
+    }
+}
+
+// MoviLidad: el flujo de cobro que más gustaba
+.flow-favorite {
+    @include fnFlex(row, center, center, 0.8rem);
+    @include fnFont("Raleway-Bold", 1.6rem, none, $red-800);
+    margin-bottom: 1.5rem;
+}

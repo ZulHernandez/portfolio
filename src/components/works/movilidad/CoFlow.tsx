@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useState, useRef, useEffect, Fragment } from "react";
 
+import CoIcon from "../io/CoIcon";
 import CoTitle from "../../../components/general/CoTitle";
 import CoBtn from "../../../components/general/CoBtn";
 
@@ -53,6 +54,7 @@ type ScreensData = Record<StepSlug, ScreenText>;
 
 interface TestFlowText {
 	title: string;
+	favorite?: string;
 	steps: string[];
 	text: string;
 }
@@ -102,6 +104,7 @@ const CoFlow = () => {
 	const testFlowSlugs: TestFlowSlug[] = ["autoCharge", "doubleAuth", "refund"];
 	const flujoPruebas = testFlowSlugs.map((slug) => ({
 		title: testFlowsData[slug].title,
+		favorite: testFlowsData[slug].favorite,
 		steps: testFlowsData[slug].steps.map((title, index) => ({
 			icon: testFlowIcons[slug][index],
 			title,
@@ -226,6 +229,12 @@ const CoFlow = () => {
 				</div>
 			</div>
 			<center style={{ width: "90%" }}>
+				{flujoPruebas[flow].favorite && (
+					<p className="flow-favorite">
+						<CoIcon name="favorite" size="max(2rem, 16px)" />
+						{flujoPruebas[flow].favorite}
+					</p>
+				)}
 				<span className="text-normal">{flujoPruebas[flow].text}</span>
 			</center>
 		</div>
