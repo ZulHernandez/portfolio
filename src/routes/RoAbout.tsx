@@ -127,9 +127,9 @@ interface Song {
 interface YouTubePlaylistItem {
 	snippet: {
 		title: string;
-		videoOwnerChannelTitle: string;
+		videoOwnerChannelTitle?: string;
 		publishedAt: string;
-		thumbnails: { maxres: { url: string } };
+		thumbnails: Partial<Record<"maxres" | "high" | "medium" | "default", { url: string }>>;
 		resourceId: { videoId: string };
 	};
 }
@@ -180,7 +180,9 @@ const CoMusic = () => {
 				}
 
 				// Ordenar por fecha de publicación y tomar los últimos 3
+				// (los videos borrados o privados llegan sin canal: se omiten)
 				const sortedSongs = data.items
+					.filter((item) => item.snippet.videoOwnerChannelTitle)
 					.sort(
 						(a, b) =>
 							new Date(b.snippet.publishedAt).getTime() - new Date(a.snippet.publishedAt).getTime()
@@ -188,8 +190,15 @@ const CoMusic = () => {
 					.slice(0, 5)
 					.map((item) => ({
 						title: item.snippet.title,
-						artist: item.snippet.videoOwnerChannelTitle.split(" - ")[0],
-						coverImage: item.snippet.thumbnails.maxres.url,
+						artist: item.snippet.videoOwnerChannelTitle?.split(" - ")[0] ?? "",
+						// No todos los videos tienen miniatura maxres.
+						coverImage:
+							(
+								item.snippet.thumbnails.maxres ??
+								item.snippet.thumbnails.high ??
+								item.snippet.thumbnails.medium ??
+								item.snippet.thumbnails.default
+							)?.url ?? "",
 						publishedAt: item.snippet.publishedAt,
 						url: `https://www.youtube.com/watch?v=${item.snippet.resourceId.videoId}`,
 					}));

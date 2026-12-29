@@ -928,7 +928,8 @@ iframe {
         @include fnFlex(row, center, center, 2rem);
         flex-wrap: wrap;
         width: 100%;
-        img {
+        img,
+        video {
             width: calc((100% - 3rem) / 2);
         }
     }
@@ -941,7 +942,8 @@ iframe {
         }
     }
     .sketch-row1 {
-        img {
+        img,
+        video {
             width: calc((100% - 4rem) / 3);
             @include mobile {
                 width: 80%;
@@ -949,12 +951,16 @@ iframe {
         }
     }
     .sketch-row2 {
-        img {
+        img,
+        video {
             width: calc((100% - 8rem) / 5);
             @include mobile {
                 width: 80%;
             }
         }
+    }
+    .sketch-full {
+        width: 100%;
     }
 }
 

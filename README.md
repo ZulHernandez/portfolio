@@ -1,8 +1,34 @@
-# React + Vite
+# Portafolio de Saúl Hernández
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio en inglés y español publicado en [zulhernandez.com](https://zulhernandez.com). React, TypeScript, Vite y Sass.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Requiere Node 22.
+
+```bash
+npm ci
+cp .env.example .env   # opcional: lista de canciones de "sobre mí"
+npm run dev
+```
+
+| Comando | Para qué sirve |
+| --- | --- |
+| `npm run lint` | Revisar el código |
+| `npm test -- --run` | Correr las pruebas |
+| `npm run build:css` | Regenerar `style.css` después de editar los `.scss` |
+| `npm run build` | Generar el sitio en `dist/` |
+
+## Contenido
+
+- Trabajos y experiencia: `public/data/works.json` y `public/data/experience.json`.
+- Textos: `src/locales/en/translation.json` y `src/locales/es/translation.json`, con las mismas claves.
+- Rutas nuevas: agrégalas en `src/App.tsx`, `scripts/generate-seo-html.mjs` y `src/components/general/CoSeo.tsx`.
+
+## Publicación
+
+Cada push a `main` publica en Hostinger con GitHub Actions. Si solo cambia `public/data/`, se sube únicamente esa carpeta.
+
+Secrets del repositorio: `HOSTINGER_FTP_SERVER`, `HOSTINGER_FTP_USERNAME`, `HOSTINGER_FTP_PASSWORD`, `VITE_YOUTUBE_API_KEY` y `VITE_YOUTUBE_PLAYLIST_ID`.
+
+La clave de YouTube termina en el JavaScript público del sitio, así que debe estar limitada en Google Cloud al dominio `zulhernandez.com` y a YouTube Data API v3.

@@ -97,7 +97,7 @@
 @font-face {
   font-display: swap;
   font-family: "SF Pro SemiBold";
-  src: url(../assets/fonts/SFPro/SF-Pro-Text-SemiBold.otf);
+  src: url(../assets/fonts/SFPro/SF-Pro-Text-Semibold.otf);
 }
 h1,
 h2,
@@ -5067,7 +5067,8 @@ iframe {
     flex-wrap: wrap;
     width: 100%;
   }
-  .sketches img {
+  .sketches img,
+  .sketches video {
     width: calc((100% - 3rem) / 2);
   }
 }
@@ -5090,21 +5091,28 @@ iframe {
     gap: 2rem;
   }
 }
-.sketches .sketch-row1 img {
+.sketches .sketch-row1 img,
+.sketches .sketch-row1 video {
   width: calc((100% - 4rem) / 3);
 }
 @media (max-width: 860px) {
-  .sketches .sketch-row1 img {
+  .sketches .sketch-row1 img,
+  .sketches .sketch-row1 video {
     width: 80%;
   }
 }
-.sketches .sketch-row2 img {
+.sketches .sketch-row2 img,
+.sketches .sketch-row2 video {
   width: calc((100% - 8rem) / 5);
 }
 @media (max-width: 860px) {
-  .sketches .sketch-row2 img {
+  .sketches .sketch-row2 img,
+  .sketches .sketch-row2 video {
     width: 80%;
   }
+}
+.sketches .sketch-full {
+  width: 100%;
 }
 
 @media (max-width: 860px) {

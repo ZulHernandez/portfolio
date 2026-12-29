@@ -40,6 +40,12 @@ jobs:
 
       - name: Build (incluye la generación de HTML estático por ruta)
         run: npm run build
+        env:
+          # Lista de canciones de "sobre mí" (RoAbout.tsx). Vite las escribe
+          # en el bundle, así que la clave es pública por diseño: debe estar
+          # limitada por dominio y a YouTube Data API v3 en Google Cloud.
+          VITE_YOUTUBE_API_KEY: ${{ secrets.VITE_YOUTUBE_API_KEY }}
+          VITE_YOUTUBE_PLAYLIST_ID: ${{ secrets.VITE_YOUTUBE_PLAYLIST_ID }}
 
       - name: Deploy to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
