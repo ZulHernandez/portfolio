@@ -445,25 +445,41 @@
           "description": "El bot de BI responde con la voz de la marca, e IO incluye sus reglas"
         }
       ],
+      "note": "A la izquierda, la herramienta real. A la derecha, una escena con textos de ejemplo.",
       "tabsLabel": "Herramienta",
       "tabs": {
         "slack": {
           "label": "Slack",
           "title": "Se le habla como a un colega",
           "description": "Entiende el pedido en lenguaje normal, y también corrige o reescribe un mensaje que ya existe. Cada opción se puede calificar o mandar a Figma.",
-          "alt": "Inicio de Topito Writer en Slack, con marca y país por defecto y botones para crear, reescribir, corregir y tropicalizar"
+          "alt": "Inicio de Topito Writer en Slack, con marca y país por defecto y botones para crear, reescribir, corregir y tropicalizar",
+          "features": [
+            "Por mensaje directo o con una mención",
+            "Sobre un mensaje que ya existe",
+            "Cada opción se califica"
+          ]
         },
         "figma": {
           "label": "Figma",
           "title": "Trabaja sobre el diseño",
           "description": "Se eligen pantallas completas y Topito corrige, da estilo o escribe los textos en su lugar. Al cambiar de marca, cambia también el plugin.",
-          "alt": "Plugin de Topito Writer en Figma, en su versión de Ben & Frank y en la de Bombavista"
+          "alt": "Plugin de Topito Writer en Figma, en su versión de Ben & Frank y en la de Bombavista",
+          "features": [
+            "Corrige la ortografía",
+            "Da el estilo de la marca",
+            "Escribe desde cero"
+          ]
         },
         "workspace": {
           "label": "Google Workspace",
           "title": "Escribe por lotes",
           "description": "Vive en una barra lateral de Docs, Sheets y Slides. En Sheets también es una fórmula, para resolver columnas enteras de una vez.",
-          "alt": "Barra lateral de Topito en Google Workspace, con marca, país, formato y el pedido"
+          "alt": "Barra lateral de Topito en Google Workspace, con marca, país, formato y el pedido",
+          "features": [
+            "En Docs, Sheets y Slides",
+            "Columnas enteras de una vez",
+            "De México a Colombia y Chile"
+          ]
         }
       }
     },

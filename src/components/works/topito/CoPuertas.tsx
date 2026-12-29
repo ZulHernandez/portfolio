@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import CoTitle from "../../general/CoTitle";
 import CoIcon from "../io/CoIcon";
+import CoEscena from "./CoEscena";
 
 import slack from "../../../assets/imgs/works/topito/slack.webp";
 import figmaBf from "../../../assets/imgs/works/topito/figma-bf.webp";
@@ -12,9 +13,9 @@ import workspace from "../../../assets/imgs/works/topito/workspace.webp";
 const LEVEL_ICONS = ["edit_note", "tune", "smart_toy"];
 
 const TOOLS = {
-	slack: { icon: "chat", shots: [slack] },
-	figma: { icon: "draw", shots: [figmaBf, figmaBv] },
-	workspace: { icon: "docs", shots: [workspace] },
+	slack: { icon: "chat", shots: [slack], features: ["chat", "autorenew", "thumb_up"] },
+	figma: { icon: "draw", shots: [figmaBf, figmaBv], features: ["spellcheck", "style", "edit_note"] },
+	workspace: { icon: "docs", shots: [workspace], features: ["docs", "view_list", "public"] },
 };
 type ToolSlug = keyof typeof TOOLS;
 const TOOL_SLUGS = Object.keys(TOOLS) as ToolSlug[];
@@ -27,6 +28,7 @@ const CoPuertas = () => {
 		who: string;
 		description: string;
 	}[];
+	const features = t(`topito.doors.tabs.${tool}.features`, { returnObjects: true }) as string[];
 	const text = (key: string) => t(`topito.doors.tabs.${tool}.${key}`);
 
 	return (
@@ -58,15 +60,29 @@ const CoPuertas = () => {
 				))}
 			</div>
 			<div className="topito-tool">
-				<div className="topito-tool__shots">
-					{TOOLS[tool].shots.map((shot, index) => (
-						<img key={shot} src={shot} alt={index === 0 ? text("alt") : ""} />
-					))}
+				<div className={`topito-tool__stage is-${tool}`}>
+					<div className="topito-tool__shots">
+						{TOOLS[tool].shots.map((shot, index) => (
+							<img key={shot} src={shot} alt={index === 0 ? text("alt") : ""} />
+						))}
+					</div>
+					<CoEscena tool={tool} />
 				</div>
 				<div className="topito-tool__text">
-					<h3>{text("title")}</h3>
-					<span className="text-normal">{text("description")}</span>
+					<div>
+						<h3>{text("title")}</h3>
+						<span className="text-normal">{text("description")}</span>
+					</div>
+					<ul>
+						{features.map((feature, index) => (
+							<li key={feature}>
+								<CoIcon name={TOOLS[tool].features[index]} size="3.6rem" />
+								<span>{feature}</span>
+							</li>
+						))}
+					</ul>
 				</div>
+				<span className="topito-note topito-note--scene">{t("topito.doors.note")}</span>
 			</div>
 		</div>
 	);

@@ -445,25 +445,41 @@
           "description": "BI's bot answers in the brand's voice, and IO includes its rules"
         }
       ],
+      "note": "On the left, the real tool. On the right, a scene with sample copy, in Spanish like the tool itself.",
       "tabsLabel": "Tool",
       "tabs": {
         "slack": {
           "label": "Slack",
           "title": "You talk to it like a colleague",
           "description": "It understands requests in plain language, and can also proofread or rewrite an existing message. Every option can be rated or sent to Figma.",
-          "alt": "Topito Writer's home in Slack, with default brand and country and buttons to create, rewrite, proofread and localize"
+          "alt": "Topito Writer's home in Slack, with default brand and country and buttons to create, rewrite, proofread and localize",
+          "features": [
+            "By direct message or mention",
+            "On a message that already exists",
+            "Every option can be rated"
+          ]
         },
         "figma": {
           "label": "Figma",
           "title": "It works on the design itself",
           "description": "You select whole screens and Topito proofreads, styles or writes the copy in place. Switch brands and the plugin changes too.",
-          "alt": "Topito Writer's Figma plugin, in its Ben & Frank and Bombavista versions"
+          "alt": "Topito Writer's Figma plugin, in its Ben & Frank and Bombavista versions",
+          "features": [
+            "Fixes spelling",
+            "Applies the brand style",
+            "Writes from scratch"
+          ]
         },
         "workspace": {
           "label": "Google Workspace",
           "title": "It writes in batches",
           "description": "It lives in a sidebar in Docs, Sheets and Slides. In Sheets it is also a formula, to fill whole columns at once.",
-          "alt": "Topito's sidebar in Google Workspace, with brand, country, format and request"
+          "alt": "Topito's sidebar in Google Workspace, with brand, country, format and request",
+          "features": [
+            "In Docs, Sheets and Slides",
+            "Whole columns at once",
+            "From Mexico to Colombia and Chile"
+          ]
         }
       }
     },
