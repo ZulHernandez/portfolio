@@ -4,17 +4,18 @@ name: Deploy to Hostinger
 # revisar) — ajusta el nombre de la rama abajo si tu rama por defecto es
 # otra (p. ej. "master").
 #
-# paths-ignore excluye los pushes que SOLO tocan public/data/ (dar de alta o
-# editar un trabajo en experience.json): esos ya los cubre, mucho más rápido,
-# update-data.yml — no hace falta rehacer el build completo de la app por un
-# cambio de datos. Si un push toca datos Y código a la vez, este workflow sí
-# corre (porque también cambió algo fuera de public/data/), así que nunca te
-# quedas con el sitio a medio actualizar.
+# paths-ignore excluye los pushes que SOLO tocan experience.json: esos ya los
+# cubre, mucho más rápido, update-data.yml. works.json sí pasa por aquí, porque
+# de él salen las miniaturas para compartir y el HTML de cada caso de estudio.
 on:
   push:
     branches: [main]
     paths-ignore:
-      - "public/data/**"
+      - "public/data/experience.json"
+
+# Dos publicaciones seguidas se forman en vez de subir archivos a la vez.
+concurrency:
+  group: deploy
 
 jobs:
   deploy:
@@ -46,6 +47,9 @@ jobs:
           # limitada por dominio y a YouTube Data API v3 en Google Cloud.
           VITE_YOUTUBE_API_KEY: ${{ secrets.VITE_YOUTUBE_API_KEY }}
           VITE_YOUTUBE_PLAYLIST_ID: ${{ secrets.VITE_YOUTUBE_PLAYLIST_ID }}
+
+      - name: Generate share thumbnails (WhatsApp, LinkedIn, X…)
+        run: npm run og
 
       - name: Deploy to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

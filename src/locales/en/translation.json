@@ -1379,6 +1379,22 @@
       "next": "Next"
     }
   },
+  "og": {
+    "home": {
+      "title": "Hello, *I'm*"
+    },
+    "works": {
+      "title": "My *works* & *portfolio*",
+      "subtitle": "Design Systems · DesignOps · Workflow Automation"
+    },
+    "resume": {
+      "title": "My *resume*"
+    },
+    "about": {
+      "title": "About *me*",
+      "subtitle": "Music · Hobbies · Interests"
+    }
+  },
   "seo": {
     "home": {
       "title": "Saúl Hernández | UI/UX Design Portfolio",

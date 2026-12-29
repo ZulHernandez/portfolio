@@ -30,6 +30,7 @@ El sitio abre en `http://localhost:5173`. Sin las variables `VITE_YOUTUBE_API_KE
 | `npm run build:css` | Regenerar `style.css` después de editar los `.scss` |
 | `npm run model -- src/assets/3d/NOMBRE.3mf` | Convertir un modelo de 3D Builder a `.glb` |
 | `npm run build` | Generar el sitio en `dist/` |
+| `npm run og` | Generar en `dist/og/` las miniaturas para compartir; corre antes `npm run build` y necesita Chrome o Edge |
 | `npm run preview` | Ver en local lo que generó `npm run build` |
 
 ## Estructura
@@ -42,13 +43,27 @@ El sitio abre en `http://localhost:5173`. Sin las variables `VITE_YOUTUBE_API_KE
 | `src/locales/` | Textos en inglés y español |
 | `src/assets/3d/` | Modelos 3D |
 | `public/data/` | Trabajos y experiencia |
-| `scripts/` | Generación de modelos 3D y del HTML de cada ruta |
+| `src/og/` | Plantilla de las miniaturas para compartir; no se publica |
+| `scripts/` | Generación de modelos 3D, miniaturas y el HTML de cada ruta |
 
 ## Contenido
 
 - Trabajos y experiencia: `public/data/works.json` y `public/data/experience.json`.
 - Textos: `src/locales/en/translation.json` y `src/locales/es/translation.json`, con las mismas claves.
-- Rutas nuevas: agrégalas en `src/App.tsx`, `scripts/generate-seo-html.mjs` y `src/components/general/CoSeo.tsx`.
+- Proyecto nuevo: agrégalo en `public/data/works.json` y su portada en `src/components/context/worksAssets.ts`. Si tiene página propia, marca `hasDetail`, crea su ruta en `src/App.tsx` y escribe su título y descripción en `seo`, dentro de las traducciones.
+
+## Miniaturas para compartir
+
+La imagen que muestran WhatsApp, LinkedIn o X al compartir un link se genera en cada publicación, con los textos en inglés y los modelos 3D del sitio. No hay que editarlas a mano:
+
+| Si cambias | Se actualiza |
+| --- | --- |
+| Título, descripción, etiquetas o portada de un proyecto | La miniatura de su página y el mosaico de Works |
+| Un proyecto nuevo en `works.json` | El mosaico y, si tiene página, su propia miniatura |
+| El puesto, en `home.hola.positioningTitle` | Las miniaturas de Inicio y Resume |
+| Los textos en `og`, dentro de las traducciones | Works, Resume, About me e Inicio |
+
+En `works.json`, `highlight` indica qué parte del título en inglés va en cursiva; es opcional.
 
 ## Modelos 3D
 
@@ -64,7 +79,7 @@ El aspecto de PS1 sale de `src/utils/ps1Scene.ts`: dibuja a 240 líneas y 30 cua
 
 ## Publicación
 
-Cada push a `main` publica en Hostinger con GitHub Actions. Si solo cambia `public/data/`, se sube únicamente esa carpeta. En cada push y pull request corren además la revisión del código, las pruebas y el build.
+Cada push a `main` publica en Hostinger con GitHub Actions. Si solo cambia `public/data/experience.json`, se suben únicamente los datos. En cada push y pull request corren además la revisión del código, las pruebas, el build y las miniaturas.
 
 Secrets del repositorio: `HOSTINGER_FTP_SERVER`, `HOSTINGER_FTP_USERNAME`, `HOSTINGER_FTP_PASSWORD`, `VITE_YOUTUBE_API_KEY` y `VITE_YOUTUBE_PLAYLIST_ID`.
 

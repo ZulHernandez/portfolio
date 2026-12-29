@@ -1379,6 +1379,22 @@
       "next": "Siguiente"
     }
   },
+  "og": {
+    "home": {
+      "title": "Hola, *soy*"
+    },
+    "works": {
+      "title": "Mis *trabajos* y *portafolio*",
+      "subtitle": "Sistemas de Diseño · DesignOps · Automatización"
+    },
+    "resume": {
+      "title": "Mi *currículum*"
+    },
+    "about": {
+      "title": "Sobre *mí*",
+      "subtitle": "Música · Pasatiempos · Intereses"
+    }
+  },
   "seo": {
     "home": {
       "title": "Saúl Hernández | Portafolio de diseño UI/UX",
