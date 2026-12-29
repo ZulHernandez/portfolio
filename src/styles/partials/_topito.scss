@@ -64,24 +64,10 @@
         grid-template-columns: auto minmax(0, 1fr);
         align-items: center;
         gap: 4rem;
-        box-sizing: border-box;
         // Las tres herramientas ocupan lo mismo, para que la página no brinque.
-        height: 560px;
-        padding: 4rem;
-        border-radius: 2.4rem;
-        transition: background-color 0.3s ease-in-out;
-        &.is-slack {
-            background-color: #d8caff;
-        }
-        &.is-figma {
-            background-color: #ffd98a;
-        }
-        &.is-workspace {
-            background-color: #c1ffc3;
-        }
+        height: 500px;
         @include breakpoint(1400px) {
             gap: 2.4rem;
-            padding: 2.4rem;
             &.is-slack {
                 grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
             }
@@ -95,8 +81,7 @@
             &.is-figma {
                 grid-template-columns: 1fr;
             }
-            height: 420px;
-            padding: 20px;
+            height: 380px;
         }
     }
     &__shots {

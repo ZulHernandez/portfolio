@@ -3503,25 +3503,11 @@ footer img {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 4rem;
-  box-sizing: border-box;
-  height: 560px;
-  padding: 4rem;
-  border-radius: 2.4rem;
-  transition: background-color 0.3s ease-in-out;
-}
-.topito-tool__stage.is-slack {
-  background-color: #d8caff;
-}
-.topito-tool__stage.is-figma {
-  background-color: #ffd98a;
-}
-.topito-tool__stage.is-workspace {
-  background-color: #c1ffc3;
+  height: 500px;
 }
 @media (max-width: 1400px) {
   .topito-tool__stage {
     gap: 2.4rem;
-    padding: 2.4rem;
   }
   .topito-tool__stage.is-slack {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -3535,8 +3521,7 @@ footer img {
     grid-template-columns: 1fr;
   }
   .topito-tool__stage {
-    height: 420px;
-    padding: 20px;
+    height: 380px;
   }
 }
 .topito-tool__shots {
