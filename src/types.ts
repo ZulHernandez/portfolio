@@ -92,6 +92,28 @@ export interface WorksData {
 	works: WorkEntry[];
 }
 
+/** Modelo 3D de una tarjeta y el color de fondo de su visor. */
+export interface WorkModel {
+	src: string;
+	background: string;
+	/** Colores del sitio por color original en 3D Builder (hex sin #, en mayúsculas). */
+	palette?: Record<string, string>;
+	/** Muestra la textura pintada por `npm run model`. */
+	textured?: boolean;
+	/** Luz mínima de las caras en sombra, de 0 a 1 (0.5 si no se indica). */
+	ambient?: number;
+	/** Acerca (> 1) o aleja (< 1) la cámara; nunca deja que el modelo se corte. */
+	zoom?: number;
+	/** Vista inicial en radianes: giro del modelo y altura de la cámara. */
+	view?: { spin: number; tilt: number };
+	/** Oculta el reverso de las caras. Para piezas cerradas con paredes muy delgadas. */
+	solid?: boolean;
+	/** Lo negro puro de la textura es un hueco, como en las rejas de PS1. */
+	cutout?: boolean;
+	/** Piezas de plástico translúcido: color original en 3D Builder -> opacidad (0 a 1). */
+	translucent?: Record<string, number>;
+}
+
 /**
  * Un caso de portafolio ya resuelto al idioma activo, listo para mostrarse
  * (CoTrabajos/CoWorkList/CoWorkCard) — ver utils/worksData.ts#toTrabajoItem.
@@ -100,6 +122,8 @@ export interface TrabajoItem {
 	slug: string;
 	cover: string;
 	covergif: string;
+	/** Modelo 3D (.glb) que reemplaza a la imagen y al video en la tarjeta. */
+	model?: WorkModel;
 	logo: string[];
 	link?: string;
 	title: string;

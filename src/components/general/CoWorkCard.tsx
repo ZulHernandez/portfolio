@@ -1,66 +1,83 @@
 import CoBtn from "./CoBtn";
+import CoModelViewer from "./CoModelViewer";
 import { useTranslation } from "react-i18next";
-import { MOBILE_BREAKPOINT } from "../../utils/breakpoints";
+import useIsMobile from "../context/useIsMobile";
 import type { TrabajoItem } from "../../types";
 
 interface CoWorkCardProps {
 	trabajo: TrabajoItem;
-	width: number;
 	index: number;
 	activeTag?: string;
-	widthOffsetRem?: number;
 }
+
+// Dos tarjetas por fila: cada una descuenta la mitad del espacio entre ellas
+// (1.5rem) y su propio relleno (5rem), para terminar justo donde la de fila completa.
+const HALF_WIDTH = "calc(50% - 6.5rem)";
 
 // Tarjeta de un trabajo destacado, compartida entre Home (CoTrabajos) y
 // Works (CoTrabajos). Antes vivía duplicada casi al 100% en ambos archivos.
 // El contenido bilingüe ya viene resuelto al idioma activo en `trabajo`
 // (ver public/data/works.json y utils/worksData.ts#toTrabajoItem); aquí solo
 // quedan los textos puramente de interfaz (aria-label del botón).
-const CoWorkCard = ({ trabajo, width, index, activeTag, widthOffsetRem = 6.5 }: CoWorkCardProps) => {
+const CoWorkCard = ({ trabajo, index, activeTag }: CoWorkCardProps) => {
 	const { t } = useTranslation();
 	const { title, tags } = trabajo;
-	const isFullRow = width > MOBILE_BREAKPOINT && index % 3 === 0;
+	const isMobile = useIsMobile();
+	const isFullRow = !isMobile && index % 3 === 0;
+	const mediaWidth = isFullRow ? "40%" : "100%";
 
 	return (
 		<div
 			className="work-card"
 			style={{
-				flexDirection: width <= MOBILE_BREAKPOINT ? "column" : isFullRow ? "row" : "column",
+				flexDirection: isFullRow ? "row" : "column",
 				width:
-					width <= MOBILE_BREAKPOINT
+					isMobile
 						? "calc(100% - 5rem)"
 						: isFullRow
 						? "100%"
-						: `calc(50% - ${widthOffsetRem}rem)`,
+						: HALF_WIDTH,
 			}}
 		>
-			<img
-				loading="lazy"
-				className="img-cover"
-				src={trabajo.cover}
-				alt={title}
-				style={{
-					width: width <= MOBILE_BREAKPOINT ? "100%" : isFullRow ? "40%" : "100%",
-				}}
-			/>
-			<video
-				className="gif-cover"
-				src={trabajo.covergif}
-				autoPlay
-				loop
-				muted
-				playsInline
-				controls={false}
-				disablePictureInPicture
-				disableRemotePlayback
-				controlsList="nodownload"
-				poster={trabajo.cover}
-				style={{
-					width: width <= MOBILE_BREAKPOINT ? "100%" : isFullRow ? "40%" : "100%",
-					borderRadius: "8px",
-					objectFit: "cover",
-				}}
-			/>
+			{trabajo.model ? (
+				<div className="model-cover" style={{ width: mediaWidth }}>
+					<CoModelViewer
+						model={trabajo.model}
+						poster={trabajo.cover}
+						label={title}
+					/>
+				</div>
+			) : (
+				<>
+					<img
+						loading="lazy"
+						className="img-cover"
+						src={trabajo.cover}
+						alt={title}
+						style={{
+							width: mediaWidth,
+						}}
+					/>
+					<video
+						className="gif-cover"
+						src={trabajo.covergif}
+						autoPlay
+						loop
+						muted
+						playsInline
+						controls={false}
+						disablePictureInPicture
+						disableRemotePlayback
+						controlsList="nodownload"
+						poster={trabajo.cover}
+						style={{
+							width: mediaWidth,
+							borderRadius: "8px",
+							objectFit: "cover",
+						}}
+					/>
+				</>
+			)}
 			<div className="work-card__body">
 				<div className="work-card__body-info">
 					<div className="work-card__body-info-tags">

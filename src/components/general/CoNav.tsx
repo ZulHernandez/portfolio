@@ -3,13 +3,12 @@ import signGrey from "/Greysign.svg";
 import menu from "../../assets/imgs/vectores/menu.svg";
 
 import { Link } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { NavigationContext } from "../context/NavigationContext";
-import useScreenSize from "../context/useScreenSize";
+import useIsMobile from "../context/useIsMobile";
 import CoLanguageSwitch from "./CoLanguageSwitch";
 import redes from "../context/varRedes";
-import { MOBILE_BREAKPOINT } from "../../utils/breakpoints";
 
 interface Opcion {
 	id: number;
@@ -29,9 +28,14 @@ const opciones: Opcion[] = [
 const CoNav = () => {
 	const { ruta, amplio, setAmplio } = useContext(NavigationContext);
 	const { t } = useTranslation();
-	const { width } = useScreenSize();
+	const isMobile = useIsMobile();
 
-	if (width >= MOBILE_BREAKPOINT) {
+	// Al pasar a escritorio se cierra, para que no reaparezca abierto al volver.
+	useEffect(() => {
+		if (!isMobile) setAmplio(false);
+	}, [isMobile, setAmplio]);
+
+	if (!isMobile) {
 		return (
 			<div className="nav-header">
 				<div className="nav-header__links">

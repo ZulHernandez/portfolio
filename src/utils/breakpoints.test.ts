@@ -1,9 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import { MOBILE_BREAKPOINT } from "./breakpoints";
 
-describe("breakpoints", () => {
-	it("exposes a numeric mobile breakpoint", () => {
-		expect(typeof MOBILE_BREAKPOINT).toBe("number");
-		expect(MOBILE_BREAKPOINT).toBeGreaterThan(0);
+describe("MOBILE_BREAKPOINT", () => {
+	it("coincide con el mixin mobile de los estilos", () => {
+		const mixins = readFileSync("src/styles/partials/_mixins.scss", "utf-8");
+		const width = mixins.match(/@mixin mobile \{\s*@media \(max-width: (\d+)px\)/)?.[1];
+		expect(Number(width)).toBe(MOBILE_BREAKPOINT);
 	});
 });

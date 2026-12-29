@@ -1,7 +1,10 @@
 import { useTranslation } from "react-i18next";
+import { WORK_ASSETS } from "../context/worksAssets";
+import CoModelViewer from "../general/CoModelViewer";
 
 interface CoSumarioProps {
-	foto: string;
+	/** Trabajo del que se toma la portada y el modelo 3D (ver worksAssets.ts). */
+	slug: string;
 	company?: string;
 	title: string;
 	date: string;
@@ -11,24 +14,19 @@ interface CoSumarioProps {
 	team: string;
 }
 
-const CoSumario = ({ foto, title, date, description, role, sector, team }: CoSumarioProps) => {
+const CoSumario = ({ slug, title, date, description, role, sector, team }: CoSumarioProps) => {
 	const { t } = useTranslation();
+	const { cover, model } = WORK_ASSETS[slug];
 	return (
 		<div id={t("caseStudy.summary.id")} className="container-fluid">
 			<div className="sumario-card">
-				<video
-					className="sumario-card__photo"
-					src={foto}
-					autoPlay
-					loop
-					muted
-					playsInline
-					controls={false}
-					disablePictureInPicture
-					disableRemotePlayback
-					controlsList="nodownload"
-					style={{ borderRadius: "8px", objectFit: "cover" }}
-				/>
+				{model ? (
+					<div className="sumario-card__photo model-cover">
+						<CoModelViewer model={model} poster={cover} label={title} />
+					</div>
+				) : (
+					<img className="sumario-card__photo" src={cover} alt={title} />
+				)}
 				<div className="sumario-card__body">
 					<div className="sumario-card__body-text">
 						<div className="sumario-card__body-text-upper">

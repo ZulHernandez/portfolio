@@ -6,14 +6,12 @@ import CoWorkList from "../general/CoWorkList";
 
 import close from "../../assets/imgs/vectores/close.svg";
 
-import useScreenSize from "../context/useScreenSize";
 import useWorksData from "../context/useWorksData";
 import { toTrabajoItem } from "../../utils/worksData";
 import { resolveLang } from "../../utils/experienceData";
 
 const CoTrabajos = () => {
 	const { t, i18n } = useTranslation();
-	const { width } = useScreenSize();
 	const { data } = useWorksData();
 	const lang = resolveLang(i18n.language);
 
@@ -59,9 +57,7 @@ const CoTrabajos = () => {
 			</div>
 			<CoWorkList
 				trabajos={destacados}
-				width={width}
 				activeTag={filtro}
-				widthOffsetRem={7.5}
 			/>
 		</div>
 	);

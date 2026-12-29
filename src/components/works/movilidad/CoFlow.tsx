@@ -110,8 +110,13 @@ const CoFlow = () => {
 	}));
 
 	useEffect(() => {
-		const active = mainFlowRef.current?.querySelector<HTMLElement>('[data-active="true"]');
-		active?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+		const list = mainFlowRef.current;
+		const active = list?.querySelector<HTMLElement>('[data-active="true"]');
+		if (!list || !active) return;
+		// Solo se mueve la lista: scrollIntoView también bajaba toda la página al abrirla.
+		const [listBox, activeBox] = [list.getBoundingClientRect(), active.getBoundingClientRect()];
+		const offset = activeBox.left + activeBox.width / 2 - (listBox.left + listBox.width / 2);
+		list.scrollTo({ left: list.scrollLeft + offset, behavior: "smooth" });
 	}, [step]);
 
 	return (

@@ -15,7 +15,6 @@ import CoHomologacion from "../../components/works/activa/CoHomologacion";
 import CoResultados from "../../components/works/activa/CoResultados";
 import CoSeo from "../../components/general/CoSeo";
 
-import fotoActiva from "../../assets/imgs/gifs/ACTIVA.mp4";
 import liverpool from "../../assets/imgs/works/companies/liverpool.svg";
 
 const RoActiva = () => {
@@ -32,7 +31,6 @@ const RoActiva = () => {
 	}, [location.pathname, setAmplio]);
 
 	const sumario = {
-		foto: fotoActiva,
 		company: liverpool,
 		title: t("activa.summary.title"),
 		date: t("activa.summary.dateRange"),
@@ -61,7 +59,7 @@ const RoActiva = () => {
 			<CoNavLeft anclas={anclasActiva} />
 			<div>
 				<CoSumario
-					foto={sumario.foto}
+					slug="activa"
 					company={sumario.company}
 					title={sumario.title}
 					date={sumario.date}

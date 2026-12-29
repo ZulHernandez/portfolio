@@ -14,6 +14,7 @@ export const toTrabajoItem = (work: WorkEntry, lang: Lang): TrabajoItem => {
 		slug: work.slug,
 		cover: assets.cover,
 		covergif: assets.covergif,
+		model: assets.model,
 		logo: assets.logos,
 		link: work.hasDetail ? work.slug : undefined,
 		title: work.title[lang],

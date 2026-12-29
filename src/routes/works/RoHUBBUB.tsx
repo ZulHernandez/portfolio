@@ -13,7 +13,6 @@ import CoProgra from "../../components/works/hubbub/CoProgra";
 import CoFuture from "../../components/works/hubbub/CoFuture";
 import CoSeo from "../../components/general/CoSeo";
 
-import fotoHUBBUB from "../../assets/imgs/gifs/HUBBUB.mp4";
 import liverpool from "../../assets/imgs/works/companies/liverpool.svg";
 
 // Antes este componente se llamaba "RoMovilidad" por dentro (residuo de haber
@@ -33,7 +32,6 @@ const RoHUBBUB = () => {
 	}, [location.pathname, setAmplio]);
 
 	const sumario = {
-		foto: fotoHUBBUB,
 		company: liverpool,
 		title: t("hubbub.summary.title"),
 		date: t("hubbub.summary.dateRange"),
@@ -60,7 +58,7 @@ const RoHUBBUB = () => {
 			<CoNavLeft anclas={anclasHubbub} />
 			<div>
 				<CoSumario
-					foto={sumario.foto}
+					slug="hubbub"
 					company={sumario.company}
 					title={sumario.title}
 					date={sumario.date}

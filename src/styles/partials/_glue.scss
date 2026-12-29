@@ -570,7 +570,7 @@
 }
 
 .work-list {
-    @include fnFlex(row, flex-start, center, 3rem);
+    @include fnFlex(row, flex-start, stretch, 3rem);
     flex-wrap: wrap;
     .work-card {
         @include fnFlex(column, flex-start, flex-start, 2rem);

@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from "react";
 
 // Antes el listener de "resize" llamaba setWidth/setHeight en cada evento sin
 // debounce: arrastrar el borde de la ventana dispara decenas de eventos por
-// segundo, y este hook se usa en CoNav, CoWorkCard/CoWorkList, CoTimeline y
-// RoResume — cada uno re-renderizando en cada pixel de resize. Con un
+// segundo, y este hook se usa en CoTimeline y RoResume — cada uno re-renderizando en cada pixel de resize. Con un
 // pequeño debounce se agrupan esos eventos y se corta la mayoría de esos
 // re-renders innecesarios.
 const RESIZE_DEBOUNCE_MS = 150;
