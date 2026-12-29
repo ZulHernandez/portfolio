@@ -2,216 +2,368 @@
 @use "mixins" as *;
 
 //main IO
-.io-lead {
-    @include fnFont("Raleway-SemiBold", 2.2rem, none, $shade-700);
-    text-align: center;
+// Fuentes abiertas (OFL) parecidas a las de cada marca, solo para CoBrandDemo.tsx.
+@each $family, $file in ("Hanken Grotesk": "HankenGrotesk-Medium", "Manrope": "Manrope-SemiBold", "Lato": "Lato-Bold") {
+    @font-face {
+        font-display: swap;
+        font-family: $family;
+        src: url(../assets/fonts/brands/#{$file}.woff2);
+    }
 }
 
-.io-columns {
-    @include fnFlex(row, center, flex-start, 5rem);
+.io-icon {
+    display: block;
+    flex: none;
+    background-color: currentColor;
+    mask: center / contain no-repeat;
+}
+
+.activa-tab-switcher__pill.is-active .io-icon {
+    color: $shade-0;
+}
+
+.io-subtitle {
+    @include fnFont("Raleway-Bold", 2.2rem, none, $shade-600);
     width: 100%;
-    > * {
-        flex: 1 1 0;
-        min-width: 0;
-    }
-    > div {
-        @include fnFlex(column, flex-start, stretch, 2rem);
-    }
-    .subtitle {
-        @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
-    }
+    margin-top: 2rem;
+}
+
+// Conector punteado animado, igual que en los flujos de Activa y MoviLidad.
+.io-connector {
+    flex: 1 1 3rem;
+    max-width: 9rem;
+    height: 0.4rem;
+    margin-top: 2.6rem;
+    border-radius: 1rem;
+    background-image: linear-gradient(90deg, $red-800 50%, transparent 50%);
+    background-size: 1.6rem 0.4rem;
+    animation: io-connector-move 1.2s linear infinite;
     @include mobile {
-        flex-direction: column;
-        gap: 3rem;
-        > * {
-            flex: none;
-            width: 100%;
-        }
+        flex: none;
+        width: 0.4rem;
+        height: 4rem;
+        margin: 0;
+        background-image: linear-gradient(180deg, $red-800 50%, transparent 50%);
+        background-size: 0.4rem 1.6rem;
+        animation-name: io-connector-move-vertical;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
     }
 }
 
-.io-kpis {
-    @include fnFlex(row, center, flex-start, 3rem);
+@keyframes io-connector-move {
+    to {
+        background-position: 1.6rem 0;
+    }
+}
+
+@keyframes io-connector-move-vertical {
+    to {
+        background-position: 0 1.6rem;
+    }
+}
+
+.io-dots {
+    display: block;
     width: 100%;
-    .card-kpi {
-        flex: 1 1 0;
+    &__on {
+        fill: $red-800;
     }
-    @include mobile {
-        flex-wrap: wrap;
-        .card-kpi {
-            flex: 1 1 40%;
-        }
+    &__off {
+        fill: $shade-300;
     }
 }
 
-.io-cards {
-    @include fnFlex(row, center, stretch, 3rem);
+// Contexto
+.io-stats {
+    @include fnFlex(row, center, flex-start, 4rem);
     width: 100%;
-    &__card {
-        @include fnFlex(column, flex-start, flex-start, 1rem);
-        @include fnCard();
+    color: $shade-700;
+    @include mobile {
+        @include fnFlex(column, center, center, 5rem);
+    }
+    &__item {
+        @include fnFlex(column, flex-start, center, 2rem);
         flex: 1 1 0;
-        min-width: 0;
-        h4 {
-            @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+    }
+    &__figure {
+        @include fnFlex(row, center, center, 1.6rem);
+        height: 11rem;
+        &--team {
+            display: grid;
+            grid-template-columns: auto auto;
         }
     }
-    @include tablet {
-        flex-wrap: wrap;
-        &__card {
-            flex: 1 1 35%;
-        }
-    }
-    @include mobile {
-        flex-direction: column;
-    }
-}
-
-.io-guide {
-    margin: 0;
-    padding: 2.5rem;
-    border-radius: 2rem;
-    background-color: $shade-800;
-    white-space: pre-wrap;
-    code {
-        font: 1.4rem/1.6 ui-monospace, Consolas, monospace;
-        color: $shade-50;
-    }
-}
-
-.io-change {
-    @include fnFlex(row, center, center, 5rem);
-    > div {
-        @include fnFlex(column, center, center, 0.5rem);
-        text-align: center;
-    }
-    span {
-        @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
-    }
-    strong {
-        @include fnFont("Raleway-Bold", 4rem, none, $shade-600);
-    }
-    &__now strong {
-        color: $red-800;
-    }
-    img {
-        width: 4rem;
-    }
-    @include mobile {
-        flex-direction: column;
-        gap: 2rem;
+    .io-logos {
+        @include fnFlex(column, center, center, 1.4rem);
         img {
-            transform: rotate(90deg);
+            height: 1.8rem;
+            // Los tres en gris, como las figuras de los otros contextos.
+            filter: brightness(0) opacity(0.7);
+            &:last-child {
+                height: 4rem;
+            }
         }
     }
 }
 
-.io-part {
-    @include fnFlex(row, center, center, 5rem);
+// Arquitectura
+.io-levels {
+    @include fnFlex(row, center, flex-start, 2rem);
     width: 100%;
-    .card-kpi {
-        flex: 0 0 22rem;
-        h5 {
-            font-size: 6rem;
-        }
-    }
-    > div:last-child {
-        @include fnFlex(column, center, flex-start, 2rem);
-    }
     @include mobile {
-        flex-direction: column;
-        .card-kpi {
-            flex: none;
+        @include fnFlex(column, center, center, 2rem);
+    }
+    &__level {
+        @include fnFlex(column, flex-start, center, 0.8rem);
+        flex: 1 1 0;
+        min-width: 0;
+        color: $red-800;
+        text-align: center;
+        strong {
+            @include fnFont("Raleway-Bold", 7.2rem, none, $shade-700);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+        }
+        code {
+            font: 1.2rem/1.4 ui-monospace, Consolas, monospace;
+            color: $shade-600;
+            overflow-wrap: anywhere;
+            @include mobile {
+                font-size: 1.8rem;
+            }
         }
     }
 }
 
-// Demo de marcas (CoBrandDemo.tsx): la forma de la tarjeta es fija y solo los
-// valores que llegan inline cambian con la marca.
+.io-shared {
+    @include fnFlex(column, center, stretch, 3rem);
+    width: 100%;
+    &__legend {
+        @include fnFlex(row, space-between, flex-start, 4rem);
+        > div {
+            @include fnFlex(row, flex-start, center, 1.5rem);
+            max-width: 46rem;
+        }
+        strong {
+            @include fnFont("Raleway-Bold", 5.6rem, none, $shade-500);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+        }
+        .is-shared strong {
+            color: $red-800;
+        }
+        @include mobile {
+            flex-direction: column;
+            gap: 2rem;
+        }
+    }
+}
+
+// Demo de marcas (CoBrandDemo.tsx). Las medidas van en px porque copian las de
+// las tarjetas en producción.
 .brand-demo {
-    @include fnFlex(column, center, center, 2.5rem);
+    @include fnFlex(column, center, stretch, 2.5rem);
     width: 100%;
     &__body {
-        @include fnFlex(row, center, stretch, 3rem);
-        width: 100%;
+        @include fnFlex(row, center, stretch, 4rem);
         @include tablet {
             flex-direction: column;
         }
     }
-    &__stage {
-        @include fnFlex(row, center, center, 0);
-        flex: 1 1 0;
-        padding: 3rem;
-        border: 0.1rem solid $shade-100;
+    &__store {
+        flex: 1.9 1 0;
+        min-width: 0;
+        @include tablet {
+            flex: none;
+        }
+        overflow: hidden;
+        border: 1px solid $shade-100;
         border-radius: 2rem;
         transition: background-color 0.3s ease-in-out;
+        // Las clases de texto del sitio usan Raleway; aquí manda la marca.
+        strong,
+        span {
+            font-family: var(--font), sans-serif;
+        }
+    }
+    &__bar {
+        @include fnFlex(row, center, center, 0);
+        height: 56px;
+        border-bottom: 1px solid $shade-100;
+        background-color: $shade-0;
+        img {
+            height: 16px;
+        }
+    }
+    &__products {
+        @include fnFlex(row, center, stretch, 14px);
+        padding: 24px;
     }
     &__card {
-        @include fnFlex(column, flex-start, stretch, 16px);
-        width: 100%;
-        max-width: 280px;
-        padding: 20px;
-        border-radius: 20px;
-        background-color: $shade-0;
-        box-shadow: 0 0.4rem 2rem rgba($shade-900, 0.1);
-        strong {
-            @include fnFont("Raleway-SemiBold", 1.8rem, none, $shade-800);
-            min-height: 2.4em;
-        }
-        svg {
+        @include fnFlex(column, flex-start, stretch, 0);
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 300px;
+        padding-bottom: 24px;
+        > img {
             width: 100%;
-            path,
-            circle {
-                transition: stroke 0.3s ease-in-out;
+            margin: 58px 0 24px;
+            mix-blend-mode: multiply;
+        }
+        @include breakpoint(560px) {
+            &:nth-child(2) {
+                display: none;
             }
         }
     }
+    &__top {
+        @include fnFlex(row, flex-end, center, 8px);
+        position: absolute;
+        inset: 16px 16px auto;
+        color: var(--accent);
+    }
     &__flag {
-        @include fnFont("Raleway-SemiBold", 1.2rem, none, inherit);
-        align-self: flex-start;
-        border: 1px solid;
-        transition: all 0.3s ease-in-out;
+        margin-right: auto;
+        border: 1px solid var(--accent);
+        font-size: 15px;
+        line-height: 22px;
     }
     &__info {
-        @include fnFlex(row, space-between, center, 1rem);
-        span {
-            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-800);
+        @include fnFlex(column, flex-start, flex-start, 6px);
+        flex: 1;
+        padding: 0 20px;
+        strong {
+            font-size: 18px;
+            font-weight: normal;
+        }
+    }
+    &__price,
+    &__color {
+        font-size: 16px;
+    }
+    &__swatches {
+        @include fnFlex(row, flex-start, center, 14px);
+        height: 32px;
+        i {
+            width: 18px;
+            height: 18px;
+            border: 1px solid #242424;
+            border-radius: 50%;
+            &:first-child {
+                width: 24px;
+                height: 24px;
+                border-width: 2px;
+            }
         }
     }
     &__button {
-        @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-0);
-        padding: 16px 28px;
-        text-align: center;
-        transition: background-color 0.3s ease-in-out;
+        padding: 12px 20px;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        font-size: 16px;
+        line-height: 24px;
+    }
+    .is-bf &__flag {
+        padding: 0 4px;
+    }
+    .is-bv &__flag {
+        padding: 4px 8px;
+        border-radius: 10px;
+    }
+    // Bombavista centra el modelo y pone el precio junto al botón de compra.
+    .is-bv &__info {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 14px 8px;
+        strong,
+        .brand-demo__swatches {
+            grid-column: 1 / -1;
+            justify-self: center;
+        }
+        .brand-demo__price {
+            order: 1;
+            font-size: 24px;
+        }
+        .brand-demo__button {
+            order: 2;
+            background-color: var(--accent);
+            color: $shade-0;
+        }
+    }
+    .is-galileo &__bar img {
+        height: 36px;
+    }
+    .is-galileo &__card {
+        border: 1px solid $shade-100;
+        > img {
+            margin-top: 24px;
+        }
+    }
+    .is-galileo &__info {
+        align-items: center;
+        .brand-demo__price {
+            font-size: 24px;
+        }
+        .brand-demo__button {
+            margin-top: 10px;
+            padding: 8px 20px;
+            color: var(--accent);
+        }
     }
     &__tokens {
-        flex: 1.6 1 0;
+        @include fnFlex(column, space-between, stretch, 0);
+        flex: 1 1 0;
         min-width: 0;
-        border-collapse: collapse;
-        th,
-        td {
-            padding: 1.2rem 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        li {
+            @include fnFlex(column, center, flex-start, 0.6rem);
+            flex: 1;
+            padding: 1.2rem 0;
             border-bottom: 0.1rem solid $shade-200;
-            text-align: left;
-        }
-        th {
-            @include fnFont("Raleway-Bold", 1.4rem, none, $shade-700);
+            &:last-child {
+                border-bottom: none;
+            }
         }
         code {
-            font: 1.3rem/1.4 ui-monospace, Consolas, monospace;
-            color: $shade-800;
+            font: 1.2rem/1.4 ui-monospace, Consolas, monospace;
+            color: $shade-600;
             overflow-wrap: anywhere;
+            @include mobile {
+                font-size: 1.8rem;
+            }
         }
-        td div {
+        div {
             @include fnFlex(row, flex-start, center, 0.8rem);
             flex-wrap: wrap;
+            code {
+                color: $shade-800;
+            }
         }
         i {
             flex: none;
-            width: 1.8rem;
-            height: 1.8rem;
+            width: 2.2rem;
+            height: 2.2rem;
             border: 0.1rem solid $shade-300;
             border-radius: 50%;
+            transition: background-color 0.3s ease-in-out;
+        }
+        b {
+            font-size: 1.8rem;
+            font-weight: normal;
+            font-variant-numeric: lining-nums;
+            color: $shade-800;
         }
         em {
             @include fnFont("Raleway-SemiBold", 1.2rem, none, $shade-700);
@@ -222,130 +374,304 @@
         }
     }
     small {
-        @include fnFont("Raleway-Medium", 1.3rem, none, $shade-600);
-        text-align: center;
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
     }
 }
 
-// Diagrama de entrega (CoEntrega.tsx). Los conectores animan un gradiente punteado
-// que simula tokens en movimiento; se apaga con prefers-reduced-motion.
-.handoff-flow {
-    @include fnFlex(column, flex-start, center, 2.5rem);
+// Claude
+.io-tasks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
     width: 100%;
-    padding: 1rem 0 0 0;
-
-    &__tabs {
-        @include fnFlex(row, center, center, 1rem);
+    @include mobile {
+        grid-template-columns: 1fr;
     }
-
-    // Mismo lenguaje visual que .btn en _base.scss (borde grueso, tipografía
-    // Raleway-Bold, contorno que se rellena al interactuar) en vez del chip
-    // plano anterior — el acento de color por flujo llega vía la variable
-    // CSS --tab-accent que fija cada botón inline (ver CoEntrega.tsx y CoBrandDemo.tsx).
-    &__tab {
-        @include fnFont("Raleway-Bold", 1.4rem, none, var(--tab-accent, $shade-800));
-        background-color: transparent;
-        border: 0.2rem solid var(--tab-accent, $shade-800);
-        cursor: pointer;
-        padding: 0.8rem 2rem;
-        border-radius: 2.5rem;
-        transition: all 0.3s ease-in-out;
-        &:hover {
-            background-color: var(--tab-accent, $shade-800);
-            color: $shade-0;
-        }
-        &.active {
-            background-color: var(--tab-accent, $shade-800);
-            color: $shade-0;
-        }
-    }
-
-    &__steps {
-        @include fnFlex(row, center, flex-start, 0rem);
-        width: 100%;
-        flex-wrap: wrap;
-        @include mobile {
-            @include fnFlex(column, center, center, 0rem);
-        }
-    }
-
-    &__step-wrap {
-        @include fnFlex(row, center, center, 0rem);
-        @include mobile {
-            @include fnFlex(column, center, center, 0rem);
-        }
-    }
-
-    &__connector {
-        width: 4rem;
-        height: 0.3rem;
-        border-radius: 1rem;
-        background-image: linear-gradient(
-            90deg,
-            currentColor 50%,
-            transparent 50%
-        );
-        background-size: 1.6rem 0.3rem;
-        animation: handoff-flow-move 1.2s linear infinite;
-        @include mobile {
-            width: 0.3rem;
-            height: 3rem;
-            background-image: linear-gradient(
-                180deg,
-                currentColor 50%,
-                transparent 50%
-            );
-            background-size: 0.3rem 1.6rem;
-            animation: handoff-flow-move-vertical 1.2s linear infinite;
-        }
-    }
-
-    &__node {
-        @include fnFlex(column, center, center, 0.5rem);
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: $shade-500;
-        padding: 1rem 1.5rem;
-        transition: all 0.3s ease-in-out;
-        &:hover {
-            transform: scale(1.05);
+    .activa-phase-card {
+        box-sizing: border-box;
+        padding: 2.5rem;
+        h5 {
+            font-size: 2.4rem;
         }
         span {
-            @include fnFont("Raleway-SemiBold", 1.2rem, none, currentColor);
-            text-align: center;
-            max-width: 9rem;
+            font-size: 1.6rem;
+            @include mobile {
+                font-size: 2rem;
+            }
         }
     }
+}
 
-    &__description {
-        @include fnCard();
-        width: calc(100% - 5rem);
+.io-guides {
+    @include fnFlex(row, center, center, 6rem);
+    width: 100%;
+    @include mobile {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    &__figure {
+        @include fnFlex(column, center, flex-start, 1rem);
+        flex: 1 1 0;
+        strong {
+            @include fnFont("Raleway-Bold", 12rem, none, $red-800);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+        span {
+            @include fnFont("Raleway-Medium", 1.8rem, none, $shade-700);
+        }
+    }
+}
+
+.io-guide {
+    flex: 1.4 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 2rem;
+    background-color: $shade-800;
+    @include mobile {
+        flex: none;
+        width: 100%;
+    }
+    &__bar {
+        @include fnFlex(row, flex-start, center, 0.8rem);
+        padding: 1.4rem 2.5rem;
+        background-color: $shade-900;
+        color: $shade-200;
+        span {
+            font: 1.3rem/1.4 ui-monospace, Consolas, monospace;
+        }
+    }
+    pre {
+        margin: 0;
+        padding: 2.5rem;
+        white-space: pre-wrap;
+    }
+    code {
+        font: 1.5rem/1.6 ui-monospace, Consolas, monospace;
+        color: $shade-50;
+    }
+}
+
+.io-voices {
+    @include fnFlex(column, flex-start, stretch, 2rem);
+    width: 100%;
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr 2fr 2fr;
+        align-items: center;
+        gap: 3rem;
+        @include mobile {
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            > span {
+                grid-column: 1 / -1;
+            }
+        }
+        > span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+        }
+        img {
+            height: 2rem;
+            max-width: 100%;
+        }
+        // Globos de diálogo, cada uno con el color de su marca.
+        p {
+            @include fnFont("Raleway-Bold", 2.2rem, none, $shade-0);
+            width: fit-content;
+            padding: 1.6rem 2.4rem;
+            border-radius: 2.4rem 2.4rem 2.4rem 0.4rem;
+            &.is-bf {
+                background-color: #202020;
+            }
+            &.is-bv {
+                background-color: #0040f2;
+            }
+        }
+    }
+}
+
+// Entrega
+.io-flow {
+    @include fnFlex(row, space-between, flex-start, 2rem);
+    width: 100%;
+    @include mobile {
+        @include fnFlex(column, center, center, 2rem);
+    }
+    &__step {
+        @include fnFlex(column, flex-start, center, 1rem);
+        flex: 3 1 0;
+        min-width: 0;
+        color: $red-800;
         text-align: center;
-        padding: 1.5rem 2.5rem;
+        h4 {
+            @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+        }
+        span {
+            @include fnFont("Raleway-Medium", 1.5rem, none, $shade-600);
+        }
     }
 }
 
-@keyframes handoff-flow-move {
-    from {
-        background-position: 0 0;
+// Resultado
+.io-change {
+    @include fnFlex(row, center, center, 5rem);
+    width: 100%;
+    > div {
+        @include fnFlex(column, center, center, 1.5rem);
+        flex: 1 1 0;
+        text-align: center;
     }
-    to {
-        background-position: 1.6rem 0;
+    span {
+        @include fnFont("Raleway-SemiBold", 1.8rem, none, $shade-600);
+    }
+    strong {
+        @include fnFont("Raleway-Bold", 5.6rem, none, $shade-600);
+        font-variant-numeric: lining-nums;
+        line-height: 1.1;
+    }
+    &__now strong {
+        color: $red-800;
+    }
+    img {
+        width: 5rem;
+    }
+    @include mobile {
+        flex-direction: column;
+        gap: 3rem;
+        img {
+            transform: rotate(90deg);
+        }
     }
 }
 
-@keyframes handoff-flow-move-vertical {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 0 1.6rem;
+.io-days {
+    display: grid;
+    grid-template-columns: repeat(5, 4.4rem);
+    grid-auto-rows: 4.4rem;
+    gap: 0.8rem;
+    align-content: center;
+    min-height: 9.6rem;
+    i {
+        box-sizing: border-box;
+        border: 0.3rem solid $shade-600;
+        border-radius: 0.8rem;
+        background-color: $shade-600;
+        &.is-maybe {
+            border-style: dashed;
+            background-color: transparent;
+        }
+        &.is-partial {
+            grid-column: 3;
+            border-color: $red-800;
+            background: linear-gradient(0deg, $red-800 60%, transparent 60%);
+        }
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .handoff-flow__connector {
-        animation: none;
+.io-teams {
+    @include fnFlex(row, center, stretch, 3rem);
+    width: 100%;
+    @include tablet {
+        flex-direction: column;
+    }
+    &__card {
+        @include fnFlex(column, flex-start, stretch, 2rem);
+        @include fnCard();
+        flex: 1 1 0;
+        min-width: 0;
+        ul {
+            @include fnFlex(column, flex-start, stretch, 1.4rem);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        li {
+            @include fnFlex(row, flex-start, center, 1.2rem);
+            color: $shade-700;
+            span {
+                @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-700);
+            }
+        }
+    }
+    &__header {
+        @include fnFlex(row, flex-start, center, 1rem);
+        padding-bottom: 2rem;
+        border-bottom: 0.2rem solid $shade-200;
+        h4 {
+            @include fnFont("Raleway-Bold", 2rem, none, currentColor);
+        }
+    }
+}
+
+// Participación
+.io-part {
+    @include fnFlex(row, center, center, 6rem);
+    width: 100%;
+    .io-dots {
+        width: 24rem;
+        flex: none;
+        &__off {
+            fill: $shade-400;
+        }
+    }
+    &__figure {
+        @include fnFlex(column, center, flex-start, 1rem);
+        max-width: 44rem;
+        strong {
+            @include fnFont("Raleway-Bold", 14rem, none, $red-800);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+    }
+    @include mobile {
+        gap: 3rem;
+        .io-dots {
+            width: 18rem;
+        }
+        &__figure strong {
+            font-size: 11rem;
+        }
+    }
+}
+
+// Mismos marcos punteados que las etapas del contexto de GLUE.
+.io-credits {
+    @include fnFlex(row, center, stretch, 4rem);
+    width: 100%;
+    @include mobile {
+        flex-direction: column;
+    }
+    &__group {
+        @include fnFlex(column, flex-start, stretch, 2rem);
+        color: $shade-600;
+        flex: 2 1 0;
+        &.is-mine {
+            color: $red-800;
+            flex-grow: 3;
+        }
+        h4 {
+            @include fnFont("Raleway-Bold", 1.8rem, none, currentColor);
+            text-align: center;
+        }
+        > div {
+            @include fnFlex(row, center, flex-start, 3rem);
+            flex: 1;
+            padding: 4rem 3rem;
+            border: 0.3rem dotted currentColor;
+            border-radius: 1rem;
+        }
+    }
+    &__item {
+        @include fnFlex(column, flex-start, center, 1rem);
+        flex: 1 1 0;
+        min-width: 0;
+        text-align: center;
+        h5 {
+            @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+        }
+        span {
+            @include fnFont("Raleway-Medium", 1.5rem, none, $shade-700);
+        }
     }
 }

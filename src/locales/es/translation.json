@@ -97,9 +97,9 @@
       "team": "Dos personas senior de diseño, desarrollo frontend, PMs y BI"
     },
     "anchors": {
-      "problem": {
-        "id": "el-problema",
-        "label": "El problema"
+      "context": {
+        "id": "contexto",
+        "label": "Contexto"
       },
       "architecture": {
         "id": "la-arquitectura",
@@ -122,52 +122,95 @@
         "label": "Mi participación"
       }
     },
-    "problem": {
-      "title": "El problema",
-      "lead": "Cada interfaz nueva pasaba por nosotros",
-      "body": [
-        "Las interfaces no estaban homologadas. Cuando otro equipo proponía una pantalla, no cumplía con la UI definida o entraba a una revisión de UX que tomaba de una a dos semanas.",
-        "Con la reestructura de la dirección de TI, Product Design se volvió un área habilitadora. La meta dejó de ser diseñar cada pantalla: ahora había que lograr que otros equipos pudieran crearlas bien y rápido."
+    "context": {
+      "title": "El contexto",
+      "intro": "Las interfaces no estaban homologadas. Cuando otro equipo proponía una pantalla, no cumplía con la UI definida o entraba a una revisión de UX de una a dos semanas.",
+      "brands": {
+        "value": "3 marcas",
+        "desc": "Ben & Frank, Bombavista y Galileo, cada una con su propia interfaz"
+      },
+      "review": {
+        "value": "1 a 2 semanas",
+        "desc": "Tomaba revisar en UX la propuesta de otro equipo"
+      },
+      "teams": {
+        "value": "4 equipos",
+        "desc": "BI, Customer Journey, Fulfillment y Foundational Services ya crean interfaces con IO"
+      },
+      "turn": "Con la reestructura de la dirección de TI, Product Design se volvió un área habilitadora. La meta dejó de ser diseñar cada pantalla: ahora había que lograr que otros equipos pudieran crearlas bien y rápido.",
+      "participationIntro": "Mi participación en IO se centró en tres áreas:",
+      "goToAlt": "Ir a {{title}}",
+      "bullets": [
+        {
+          "title": "1. Una arquitectura para tres marcas.",
+          "description": "Definí la estructura de variables y los componentes para que cada marca sea un tema del mismo sistema."
+        },
+        {
+          "title": "2. Claude como agente del sistema.",
+          "description": "Lo integré para auditar, documentar y crear interfaces con las reglas y la voz de cada marca."
+        },
+        {
+          "title": "3. La entrega a otros equipos.",
+          "description": "Conecté Figma con desarrollo y con los equipos que arman sus propias interfaces."
+        }
       ]
     },
     "architecture": {
       "title": "La arquitectura",
-      "lead": "Una marca es un tema, nunca un componente distinto",
-      "body": "Las variables tienen dos niveles principales. Las primitivas guardan los valores y las semánticas dicen dónde se usan. Los componentes solo consumen semánticas.",
-      "kpis": [
+      "body": "Las variables tienen dos niveles principales. Las primitivas guardan los valores y las semánticas dicen dónde se usan. Los componentes solo consumen semánticas, así que una marca nueva es un tema y no otro sistema.",
+      "levels": [
         {
           "value": "382",
-          "label": "variables primitivas"
+          "label": "variables primitivas",
+          "example": "Color/BV/Primary/500"
         },
         {
           "value": "858",
-          "label": "variables semánticas"
+          "label": "variables semánticas",
+          "example": "Cards/Product/Color/icon-color"
         },
         {
           "value": "75",
-          "label": "component sets de interfaz"
-        },
-        {
-          "value": "3",
-          "label": "marcas"
+          "label": "component sets de interfaz",
+          "example": "product-card"
         }
       ],
-      "shared": "Solo 332 de las 858 semánticas cambian entre marcas. Las otras 526 se comparten."
+      "sharedTitle": "Más de la mitad del sistema se comparte",
+      "sharedAlt": "526 de las 858 variables semánticas valen lo mismo en las tres marcas",
+      "sharedLabel": "valen lo mismo en las tres marcas",
+      "variesLabel": "cambian según la marca. Cada punto es una variable semántica"
     },
     "demo": {
-      "hint": "Elige una marca y mira cómo cambia el mismo componente.",
+      "title": "Un componente, tres marcas",
+      "hint": "Elige una marca: la tarjeta de producto toma sus valores y, donde hace falta, su propio acomodo.",
       "tabsLabel": "Marca",
-      "flag": "Nuevo",
-      "model": "Modelo",
-      "token": "Variable semántica",
-      "primitive": "Primitiva",
       "sharedTag": "Compartida",
-      "note": "Ejemplo simplificado con valores reales del sistema. El nombre y el precio son de muestra."
+      "note": "Las tarjetas de Ben & Frank y Bombavista siguen las de sus tiendas en línea. La de Galileo es la versión compacta del sistema con su tema. Las fuentes son parecidas a las de cada marca."
     },
     "claude": {
       "title": "Claude en el sistema",
-      "lead": "Documentación que también leen los agentes",
-      "body": "Integré a Claude como agente de trabajo del sistema. Participa en cuatro tareas:",
+      "body": "Integré a Claude como agente de trabajo del sistema. La misma documentación que leen las personas la leen los agentes, y participa en cuatro tareas:",
+      "guidesTitle": "Guías para personas y agentes",
+      "guides": "componentes con guía propia. Este es un fragmento de la de Button.",
+      "voiceTitle": "También escribe como la marca",
+      "voice": "El design system en Claude está conectado a Topito Writer, nuestro asistente de copy. Una pantalla nueva sale con los componentes correctos y también con la voz de su marca:",
+      "voices": [
+        {
+          "topic": "Invitar a comprar",
+          "bf": "¡Yo quiero!",
+          "bv": "¡Quiero estrenar!"
+        },
+        {
+          "topic": "Nombrar las tiendas",
+          "bf": "Templos",
+          "bv": "Tiendas"
+        },
+        {
+          "topic": "Decir qué hacemos",
+          "bf": "La vida es muy corta para verla borrosa.",
+          "bv": "Lentes todo incluido."
+        }
+      ],
       "tasks": [
         {
           "title": "Auditorías",
@@ -185,14 +228,12 @@
           "title": "Design system en Claude",
           "description": "Cualquier equipo pide una interfaz y la recibe con los componentes, tokens y tono de su marca."
         }
-      ],
-      "guides": "Hoy hay más de 90 componentes con guía propia. Este es un fragmento de la de Button:",
-      "voiceTitle": "También escribe como la marca",
-      "voice": "El design system en Claude está conectado a Topito Writer, nuestro asistente de copy. Por eso una pantalla nueva sale con los componentes correctos y también con la voz de su marca: Ben & Frank dice “Templos” y Bombavista dice “tiendas”."
+      ]
     },
     "delivery": {
       "title": "La entrega",
-      "lead": "De Figma a producción, y a los demás equipos",
+      "body": "El sistema sale de Figma por dos caminos: a producción y a los equipos que crean sus propias interfaces.",
+      "tabsLabel": "Camino",
       "tabs": {
         "code": "Desarrollo",
         "teams": "Otros equipos"
@@ -239,6 +280,36 @@
     },
     "result": {
       "title": "El resultado",
+      "caption": "Tiempo estimado para que una propuesta de otro equipo quede aprobada. Cada cuadro es un día hábil.",
+      "teamsTitle": "Lo que ya crean otros equipos",
+      "teams": [
+        {
+          "title": "BI",
+          "description": "Antes simulaba la interfaz. Ahora sus herramientas nacen con la marca.",
+          "items": [
+            "Recomendación de micas",
+            "Parámetros de producción de lentes",
+            "Historial de usuarios"
+          ]
+        },
+        {
+          "title": "Foundational Services",
+          "description": "Ha creado sistemas internos completos con la marca.",
+          "items": [
+            "Administración de empleados",
+            "Control de plataformas de RRHH"
+          ]
+        },
+        {
+          "title": "Customer Journey",
+          "description": "Hace propuestas rápidas que ya influyeron en productos en uso.",
+          "items": [
+            "Sitio web",
+            "Punto de venta",
+            "Sistemas internos"
+          ]
+        }
+      ],
       "before": {
         "label": "Antes",
         "value": "1 a 2 semanas"
@@ -246,31 +317,41 @@
       "after": {
         "label": "Ahora",
         "value": "Menos de 1 día"
-      },
-      "caption": "Tiempo estimado para que una propuesta de otro equipo quede aprobada.",
-      "teams": [
-        {
-          "title": "BI",
-          "description": "Antes simulaba la interfaz. Ahora sus herramientas nacen con la marca, como las de recomendación de micas, parámetros de producción de lentes e historial de usuarios."
-        },
-        {
-          "title": "Foundational Services",
-          "description": "Ha creado sistemas internos completos con la marca, como la administración de empleados y el control de plataformas de RRHH."
-        },
-        {
-          "title": "Customer Journey",
-          "description": "Hace propuestas rápidas que ya influyeron en el sitio web, el punto de venta y sistemas internos."
-        }
-      ]
+      }
     },
     "part": {
       "title": "Mi participación",
-      "value": "90%",
-      "label": "del trabajo base (aprox.)",
-      "body": [
-        "Lo hice para Ben & Frank y Bombavista: estructura de variables y tokens, definición de componentes, estructura atómica, propiedades inteligentes y UI base.",
-        "Sobre esa base, una persona senior de mi equipo construyó Galileo. Otra lleva desde septiembre de 2026 la actualización de componentes y las mejoras de UI."
-      ]
+      "label": "del trabajo base de Ben & Frank y Bombavista es mío (aprox.)",
+      "mine": {
+        "title": "Lo que hice",
+        "items": [
+          {
+            "title": "Variables y tokens",
+            "description": "La estructura de niveles y los temas de marca"
+          },
+          {
+            "title": "Componentes",
+            "description": "Su definición, estructura atómica y propiedades inteligentes"
+          },
+          {
+            "title": "UI base",
+            "description": "La interfaz de las dos marcas"
+          }
+        ]
+      },
+      "team": {
+        "title": "Lo que hizo mi equipo",
+        "items": [
+          {
+            "title": "Galileo",
+            "description": "Una persona senior lo construyó sobre esa base"
+          },
+          {
+            "title": "Actualizaciones",
+            "description": "Otra persona senior las lleva desde septiembre de 2026, junto con las mejoras de UI"
+          }
+        ]
+      }
     }
   },
   "glue": {

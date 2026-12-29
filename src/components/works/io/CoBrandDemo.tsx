@@ -2,171 +2,145 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
-// Los valores salen de la colección "Semantics" del Figma de IO: cada marca es
-// un modo, y la primitiva es a la que apunta la variable en ese modo.
-type BrandSlug = "bf" | "bv" | "galileo";
+import CoIcon from "./CoIcon";
+import { BRANDS, BRAND_SLUGS } from "./brands";
+import type { BrandSlug } from "./brands";
 
+// Los valores salen de la colección "Semantics" del Figma de IO: cada marca es
+// un modo, y la primitiva es a la que apunta la variable en ese modo. Son las
+// variables que usa el componente product-card.
 interface TokenValue {
 	value: string;
 	primitive: string;
 }
 
-const BRANDS: Record<BrandSlug, { name: string; accent: string; headline: string; cta: string }> = {
-	bf: {
-		name: "Ben & Frank",
-		accent: "#202020",
-		headline: "La vida es muy corta para verla borrosa.",
-		cta: "¡Yo quiero!",
-	},
-	bv: {
-		name: "Bombavista",
-		accent: "#0040f2",
-		headline: "Lentes todo incluido.",
-		cta: "¡Quiero estrenar!",
-	},
-	galileo: {
-		name: "Galileo",
-		accent: "#4881d0",
-		headline: "Selecciona el armazón.",
-		cta: "Guardar",
-	},
-};
-
-const BRAND_SLUGS = Object.keys(BRANDS) as BrandSlug[];
+const same = (value: string, primitive: string): Record<BrandSlug, TokenValue> => ({
+	bf: { value, primitive },
+	bv: { value, primitive },
+	galileo: { value, primitive },
+});
 
 const TOKENS = {
-	"Button/Primary/Color/Normal/bg-color": {
-		bf: { value: "#202020", primitive: "Color/BF/Primary/500" },
-		bv: { value: "#0040f2", primitive: "Color/BV/Primary/500" },
-		galileo: { value: "#4881d0", primitive: "Color/GALILEO/Primary/500" },
-	},
 	"Global/Color/surface": {
 		bf: { value: "#ffffff", primitive: "Color/Neutral/0" },
 		bv: { value: "#f3f3f3", primitive: "Color/BV/Secondary/500" },
 		galileo: { value: "#ffffff", primitive: "Color/Neutral/0" },
 	},
-	"Global/Color/price": {
-		bf: { value: "#bb2415", primitive: "Color/BF/Status/Error/500" },
-		bv: { value: "#ff4969", primitive: "Color/BV/Auxiliary/Red/500" },
-		galileo: { value: "#cc0000", primitive: "Color/GALILEO/Status/Error/500" },
-	},
-	"Flag/Colors/News/text-color": {
-		bf: { value: "#57756f", primitive: "Color/BF/Auxiliary/Green/800" },
+	"Cards/Product/Color/icon-color": {
+		bf: { value: "#202020", primitive: "Color/BF/Primary/500" },
 		bv: { value: "#0040f2", primitive: "Color/BV/Primary/500" },
-		galileo: { value: "#006035", primitive: "Color/GALILEO/Auxiliary/Green/800" },
+		galileo: { value: "#4881d0", primitive: "Color/GALILEO/Primary/500" },
 	},
-	"Flag/Dimensions/border-radius": {
-		bf: { value: "4px", primitive: "Radius/4" },
-		bv: { value: "8px", primitive: "Radius/8" },
-		galileo: { value: "4px", primitive: "Radius/4" },
+	"Text/font-family": {
+		bf: { value: "Aa", primitive: "BF/font-face" },
+		bv: { value: "Aa", primitive: "BV/font-face" },
+		galileo: { value: "Aa", primitive: "GALILEO/font-face" },
 	},
-	"Button/Primary/Dimensions/Medium/border-radius": {
-		bf: { value: "32px", primitive: "Radius/32" },
-		bv: { value: "32px", primitive: "Radius/32" },
-		galileo: { value: "32px", primitive: "Radius/32" },
-	},
+	"Cards/Product/Color/text-color": same("#333333", "Color/Neutral/500"),
+	"Cards/Product/Color/bg-color": same("#ffffff", "Color/Neutral/0"),
+	"Cards/Product/Dimensions/Complete/border-radius": same("20px", "Radius/20"),
 } satisfies Record<string, Record<BrandSlug, TokenValue>>;
 
 type TokenName = keyof typeof TOKENS;
 const TOKEN_NAMES = Object.keys(TOKENS) as TokenName[];
 
-/** Partes de la etiqueta que la tarjeta usa y la tabla no muestra. */
-const FLAG: Record<BrandSlug, { background: string; border: string; padding: string }> = {
-	bf: { background: "#d3ece7", border: "transparent", padding: "4px 8px" },
-	bv: { background: "transparent", border: "#0040f2", padding: "8px 16px" },
-	galileo: { background: "#8adab6", border: "transparent", padding: "4px 8px" },
-};
-
 const isShared = (name: TokenName) =>
 	new Set(BRAND_SLUGS.map((slug) => TOKENS[name][slug].primitive)).size === 1;
+
+const FLAGS: Partial<Record<BrandSlug, string>> = { bf: "¡Nuevos!", bv: "¡Nuevo! ✨" };
+const BUTTONS: Partial<Record<BrandSlug, string>> = { bv: "Comprar", galileo: "Seleccionar" };
 
 const CoBrandDemo = () => {
 	const { t } = useTranslation();
 	const [brand, setBrand] = useState<BrandSlug>("bf");
-	const { headline, cta } = BRANDS[brand];
-	const value = (name: TokenName) => TOKENS[name][brand].value;
-	const accent = value("Button/Primary/Color/Normal/bg-color");
+	const { name, logo, font, products } = BRANDS[brand];
+	const value = (token: TokenName) => TOKENS[token][brand].value;
 
 	return (
 		<div className="brand-demo">
-			<span className="text-normal">{t("io.demo.hint")}</span>
-			<div className="handoff-flow__tabs" role="group" aria-label={t("io.demo.tabsLabel")}>
+			<div className="activa-tab-switcher" role="group" aria-label={t("io.demo.tabsLabel")}>
 				{BRAND_SLUGS.map((slug) => (
 					<button
 						key={slug}
 						type="button"
-						className={`handoff-flow__tab ${brand === slug ? "active" : ""}`}
-						style={{ "--tab-accent": BRANDS[slug].accent } as CSSProperties}
+						className={`activa-tab-switcher__pill${brand === slug ? " is-active" : ""}`}
 						onClick={() => setBrand(slug)}
 						aria-pressed={brand === slug}
 					>
-						{BRANDS[slug].name}
+						<span>{BRANDS[slug].name}</span>
 					</button>
 				))}
 			</div>
 			<div className="brand-demo__body">
-				<div className="brand-demo__stage" style={{ backgroundColor: value("Global/Color/surface") }}>
-					<div className="brand-demo__card" lang="es">
-						<span
-							className="brand-demo__flag"
-							style={{
-								color: value("Flag/Colors/News/text-color"),
-								backgroundColor: FLAG[brand].background,
-								borderColor: FLAG[brand].border,
-								padding: FLAG[brand].padding,
-								borderRadius: value("Flag/Dimensions/border-radius"),
-							}}
-						>
-							{t("io.demo.flag")}
-						</span>
-						<svg viewBox="0 0 200 80" fill="none" stroke={accent} strokeWidth="6" aria-hidden="true">
-							<circle cx="58" cy="42" r="28" />
-							<circle cx="142" cy="42" r="28" />
-							<path d="M86 38c8-8 20-8 28 0M30 36 12 28M170 36l18-8" strokeLinecap="round" />
-						</svg>
-						<strong>{headline}</strong>
-						<div className="brand-demo__info">
-							<span>{t("io.demo.model")}</span>
-							<span style={{ color: value("Global/Color/price") }}>$1234</span>
-						</div>
-						<span
-							className="brand-demo__button"
-							style={{
-								backgroundColor: accent,
-								borderRadius: value("Button/Primary/Dimensions/Medium/border-radius"),
-							}}
-						>
-							{cta}
-						</span>
+				<div
+					className={`brand-demo__store is-${brand}`}
+					style={
+						{
+							backgroundColor: value("Global/Color/surface"),
+							color: value("Cards/Product/Color/text-color"),
+							"--accent": value("Cards/Product/Color/icon-color"),
+							"--font": `"${font}"`,
+						} as CSSProperties
+					}
+					lang="es"
+				>
+					<div className="brand-demo__bar">
+						<img src={logo} alt={name} />
+					</div>
+					<div className="brand-demo__products">
+						{products.map((product) => (
+							<div
+								className="brand-demo__card"
+								key={product.name}
+								style={{
+									backgroundColor: value("Cards/Product/Color/bg-color"),
+									borderRadius: value("Cards/Product/Dimensions/Complete/border-radius"),
+								}}
+							>
+								<div className="brand-demo__top">
+									{product.isNew && <span className="brand-demo__flag">{FLAGS[brand]}</span>}
+									{brand !== "galileo" && <CoIcon name="favorite" size="26px" />}
+								</div>
+								<img loading="lazy" src={product.photo} alt="" />
+								<div className="brand-demo__info">
+									<strong>
+										{product.name}
+										{brand === "bv" && <span> / {product.color}</span>}
+									</strong>
+									<span className="brand-demo__price">{product.price}</span>
+									{brand === "bf" && <span className="brand-demo__color">{product.color}</span>}
+									{product.swatches.length > 0 && (
+										<div className="brand-demo__swatches">
+											{product.swatches.map((swatch) => (
+												<i key={swatch} style={{ backgroundColor: swatch }} />
+											))}
+										</div>
+									)}
+									{BUTTONS[brand] && <span className="brand-demo__button">{BUTTONS[brand]}</span>}
+								</div>
+							</div>
+						))}
 					</div>
 				</div>
-				<table className="brand-demo__tokens">
-					<thead>
-						<tr>
-							<th scope="col">{t("io.demo.token")}</th>
-							<th scope="col">{t("io.demo.primitive")}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{TOKEN_NAMES.map((name) => {
-							const token: TokenValue = TOKENS[name][brand];
-							return (
-								<tr key={name}>
-									<td>
-										<code>{name}</code>
-									</td>
-									<td>
-										<div>
-											{token.value.startsWith("#") && <i style={{ backgroundColor: token.value }} />}
-											<code>{token.primitive}</code>
-											{isShared(name) && <em>{t("io.demo.sharedTag")}</em>}
-										</div>
-									</td>
-								</tr>
-							);
-						})}
-					</tbody>
-				</table>
+				<ul className="brand-demo__tokens">
+					{TOKEN_NAMES.map((token) => {
+						const { value: raw, primitive }: TokenValue = TOKENS[token][brand];
+						return (
+							<li key={token} className={isShared(token) ? "is-shared" : ""}>
+								<code>{token}</code>
+								<div>
+									{raw.startsWith("#") ? (
+										<i style={{ backgroundColor: raw }} />
+									) : (
+										<b style={{ fontFamily: raw === "Aa" ? font : undefined }}>{raw}</b>
+									)}
+									<code>{primitive}</code>
+									{isShared(token) && <em>{t("io.demo.sharedTag")}</em>}
+								</div>
+							</li>
+						);
+					})}
+				</ul>
 			</div>
 			<small>{t("io.demo.note")}</small>
 		</div>

@@ -5,9 +5,9 @@
 //   node scripts/models/io.mjs
 //   npm run model -- src/assets/3d/IO.3mf
 //
-// Los colores del terreno y los volcanes están en io.paint.mjs.
+// La foto que la cubre se acomoda en io.paint.mjs.
 
-import { COLORS, RADIUS, place, terrain } from "./io.paint.mjs";
+import { COLOR, RADIUS, place } from "./io.paint.mjs";
 import { write3mf } from "./write3mf.mjs";
 
 const OUTPUT = "src/assets/3d/IO.3mf";
@@ -44,7 +44,7 @@ for (const face of faces) {
 		scale(unit(add(scale(a, SPLIT - i - j), scale(b, i), scale(c, j))), RADIUS);
 	const push = (...points) =>
 		triangles.push({
-			color: terrain(add(...points)),
+			color: COLOR,
 			corners: points.map((point) => vertex(place(point))),
 		});
 	for (let i = 0; i < SPLIT; i++) {
@@ -54,4 +54,4 @@ for (const face of faces) {
 		}
 	}
 }
-write3mf(OUTPUT, Object.values(COLORS), [{ vertices, triangles }]);
+write3mf(OUTPUT, [COLOR], [{ vertices, triangles }]);

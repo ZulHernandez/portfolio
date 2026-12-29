@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 
 import CoNavLeft from "../../components/general/CoNavLeft";
 import CoSumario from "../../components/works/CoSumario";
-import CoProblema from "../../components/works/io/CoProblema";
+import CoContexto from "../../components/works/io/CoContexto";
 import CoArquitectura from "../../components/works/io/CoArquitectura";
 import CoClaude from "../../components/works/io/CoClaude";
 import CoEntrega from "../../components/works/io/CoEntrega";
@@ -40,7 +40,7 @@ const RoIO = () => {
 
 	const anclasIO = [
 		{ text: t("caseStudy.summary.label"), id: t("caseStudy.summary.id") },
-		{ text: t("io.anchors.problem.label"), id: t("io.anchors.problem.id") },
+		{ text: t("io.anchors.context.label"), id: t("io.anchors.context.id") },
 		{ text: t("io.anchors.architecture.label"), id: t("io.anchors.architecture.id") },
 		{ text: t("io.anchors.claude.label"), id: t("io.anchors.claude.id") },
 		{ text: t("io.anchors.delivery.label"), id: t("io.anchors.delivery.id") },
@@ -62,7 +62,7 @@ const RoIO = () => {
 					sector={sumario.bullets.sector}
 					team={sumario.bullets.team}
 				/>
-				<CoProblema />
+				<CoContexto />
 				<CoArquitectura />
 				<CoClaude />
 				<CoEntrega />

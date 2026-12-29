@@ -97,9 +97,9 @@
       "team": "Two senior designers, front-end developers, PMs and BI"
     },
     "anchors": {
-      "problem": {
-        "id": "the-problem",
-        "label": "The problem"
+      "context": {
+        "id": "context",
+        "label": "Context"
       },
       "architecture": {
         "id": "the-architecture",
@@ -122,52 +122,95 @@
         "label": "My contribution"
       }
     },
-    "problem": {
-      "title": "The problem",
-      "lead": "Every new interface had to go through us",
-      "body": [
-        "Interfaces were inconsistent. When another team proposed a screen, it either missed the defined UI or went into a UX review that took one to two weeks.",
-        "After the IT department was restructured, Product Design became an enabling team. The goal was no longer to design every screen. It was to help other teams build them well and quickly."
+    "context": {
+      "title": "Context",
+      "intro": "Interfaces were inconsistent. When another team proposed a screen, it either missed the defined UI or went into a UX review that took one to two weeks.",
+      "brands": {
+        "value": "3 brands",
+        "desc": "Ben & Frank, Bombavista and Galileo, each with its own interface"
+      },
+      "review": {
+        "value": "1 to 2 weeks",
+        "desc": "For UX to review another team's proposal"
+      },
+      "teams": {
+        "value": "4 teams",
+        "desc": "BI, Customer Journey, Fulfillment and Foundational Services now create interfaces with IO"
+      },
+      "turn": "After the IT department was restructured, Product Design became an enabling team. The goal was no longer to design every screen. It was to help other teams build them well and quickly.",
+      "participationIntro": "My work on IO focused on three areas:",
+      "goToAlt": "Go to {{title}}",
+      "bullets": [
+        {
+          "title": "1. One architecture for three brands.",
+          "description": "I defined the variable structure and the components so that each brand is a theme of the same system."
+        },
+        {
+          "title": "2. Claude as an agent of the system.",
+          "description": "I brought it in to audit, document and create interfaces with each brand's rules and voice."
+        },
+        {
+          "title": "3. Delivery to other teams.",
+          "description": "I connected Figma with development and with the teams that build their own interfaces."
+        }
       ]
     },
     "architecture": {
       "title": "The architecture",
-      "lead": "A brand is a theme, never a different component",
-      "body": "Variables have two main levels. Primitives hold the values and semantics say where they are used. Components only consume semantics.",
-      "kpis": [
+      "body": "Variables have two main levels. Primitives hold the values and semantics say where they are used. Components only consume semantics, so a new brand is a theme and not another system.",
+      "levels": [
         {
           "value": "382",
-          "label": "primitive variables"
+          "label": "primitive variables",
+          "example": "Color/BV/Primary/500"
         },
         {
           "value": "858",
-          "label": "semantic variables"
+          "label": "semantic variables",
+          "example": "Cards/Product/Color/icon-color"
         },
         {
           "value": "75",
-          "label": "interface component sets"
-        },
-        {
-          "value": "3",
-          "label": "brands"
+          "label": "interface component sets",
+          "example": "product-card"
         }
       ],
-      "shared": "Only 332 of the 858 semantic variables change between brands. The other 526 are shared."
+      "sharedTitle": "More than half of the system is shared",
+      "sharedAlt": "526 of the 858 semantic variables have the same value in all three brands",
+      "sharedLabel": "have the same value in all three brands",
+      "variesLabel": "change with the brand. Each dot is a semantic variable"
     },
     "demo": {
-      "hint": "Pick a brand and watch the same component change.",
+      "title": "One component, three brands",
+      "hint": "Pick a brand: the product card takes its values and, where needed, its own layout.",
       "tabsLabel": "Brand",
-      "flag": "Nuevo",
-      "model": "Modelo",
-      "token": "Semantic variable",
-      "primitive": "Primitive",
       "sharedTag": "Shared",
-      "note": "Simplified example with real values from the system. The copy stays in Spanish, as the brands write it; the name and price are samples."
+      "note": "The Ben & Frank and Bombavista cards follow the ones in their online stores, so their copy stays in Spanish. Galileo's is the system's compact version with its theme. The fonts are close matches for each brand's."
     },
     "claude": {
       "title": "Claude in the system",
-      "lead": "Documentation that agents read too",
-      "body": "I brought Claude in as a working agent for the system. It takes part in four tasks:",
+      "body": "I brought Claude in as a working agent for the system. Agents read the same documentation people do, and Claude takes part in four tasks:",
+      "guidesTitle": "Guidelines for people and agents",
+      "guides": "components with their own guideline. This is an excerpt from Button's.",
+      "voiceTitle": "It also writes like the brand",
+      "voice": "The design system in Claude is connected to Topito Writer, our copy assistant. A new screen comes out with the right components and with its brand's voice too:",
+      "voices": [
+        {
+          "topic": "Inviting people to buy",
+          "bf": "¡Yo quiero!",
+          "bv": "¡Quiero estrenar!"
+        },
+        {
+          "topic": "Naming the stores",
+          "bf": "Templos",
+          "bv": "Tiendas"
+        },
+        {
+          "topic": "Saying what we do",
+          "bf": "La vida es muy corta para verla borrosa.",
+          "bv": "Lentes todo incluido."
+        }
+      ],
       "tasks": [
         {
           "title": "Audits",
@@ -185,14 +228,12 @@
           "title": "Design system in Claude",
           "description": "Any team asks for an interface and gets it with their brand's components, tokens and tone."
         }
-      ],
-      "guides": "More than 90 components now have their own guideline. This is an excerpt from Button's:",
-      "voiceTitle": "It also writes like the brand",
-      "voice": "The design system in Claude is connected to Topito Writer, our copy assistant. A new screen comes out with the right components and with its brand's voice too: Ben & Frank calls its stores “Templos” and Bombavista calls them “tiendas”."
+      ]
     },
     "delivery": {
       "title": "Delivery",
-      "lead": "From Figma to production, and to every other team",
+      "body": "The system leaves Figma along two paths: to production, and to the teams that create their own interfaces.",
+      "tabsLabel": "Path",
       "tabs": {
         "code": "Development",
         "teams": "Other teams"
@@ -239,6 +280,36 @@
     },
     "result": {
       "title": "The result",
+      "caption": "Estimated time for another team's proposal to be approved. Each square is a working day.",
+      "teamsTitle": "What other teams already create",
+      "teams": [
+        {
+          "title": "BI",
+          "description": "The team used to mock up its interfaces. Its tools now start on brand.",
+          "items": [
+            "Lens recommendations",
+            "Lens production parameters",
+            "User history"
+          ]
+        },
+        {
+          "title": "Foundational Services",
+          "description": "The team has built complete on-brand internal systems.",
+          "items": [
+            "Employee administration",
+            "HR platform control"
+          ]
+        },
+        {
+          "title": "Customer Journey",
+          "description": "The team makes quick proposals that have already shaped products in use.",
+          "items": [
+            "Website",
+            "Point of sale",
+            "Internal systems"
+          ]
+        }
+      ],
       "before": {
         "label": "Before",
         "value": "1 to 2 weeks"
@@ -246,31 +317,41 @@
       "after": {
         "label": "Now",
         "value": "Less than 1 day"
-      },
-      "caption": "Estimated time for another team's proposal to be approved.",
-      "teams": [
-        {
-          "title": "BI",
-          "description": "The team used to mock up its interfaces. Its tools now start on brand, including lens recommendations, lens production parameters and user history."
-        },
-        {
-          "title": "Foundational Services",
-          "description": "The team has built complete on-brand internal systems, such as employee administration and HR platform control."
-        },
-        {
-          "title": "Customer Journey",
-          "description": "The team makes quick proposals that have already shaped the website, the point of sale and internal systems."
-        }
-      ]
+      }
     },
     "part": {
       "title": "My contribution",
-      "value": "90%",
-      "label": "of the foundational work (approx.)",
-      "body": [
-        "I did it for Ben & Frank and Bombavista: variable and token structure, component definitions, atomic structure, smart properties and base UI.",
-        "A senior designer on my team built Galileo on that foundation. Another has handled component updates and UI improvements since September 2026."
-      ]
+      "label": "of the foundational work for Ben & Frank and Bombavista is mine (approx.)",
+      "mine": {
+        "title": "What I did",
+        "items": [
+          {
+            "title": "Variables and tokens",
+            "description": "The level structure and the brand themes"
+          },
+          {
+            "title": "Components",
+            "description": "Their definition, atomic structure and smart properties"
+          },
+          {
+            "title": "Base UI",
+            "description": "The interface of both brands"
+          }
+        ]
+      },
+      "team": {
+        "title": "What my team did",
+        "items": [
+          {
+            "title": "Galileo",
+            "description": "A senior designer built it on that foundation"
+          },
+          {
+            "title": "Updates",
+            "description": "Another senior designer has handled them since September 2026, along with UI improvements"
+          }
+        ]
+      }
     }
   },
   "glue": {

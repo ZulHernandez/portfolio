@@ -108,7 +108,18 @@ const paintFile = new URL(`./models/${basename(input).slice(0, -4).toLowerCase()
 const custom = existsSync(paintFile) ? await import(paintFile.href) : {};
 // La pintura recibe los puntos en milímetros, como en 3D Builder.
 const toMillimeters = ([x, y, z]) => [x, -z, y].map((n, i) => n / scale + center[i]);
-const texture = bakeTexture(triangles, {
+// Un modelo puede traer su propia imagen a color (`image`) y decir qué punto de
+// ella le toca a cada vértice (`locate`); si no, la textura se hornea.
+const wrapImage = () => {
+	for (const triangle of triangles) {
+		const corners = triangle.corners.map(toMillimeters);
+		const center = [0, 1, 2].map((i) => (corners[0][i] + corners[1][i] + corners[2][i]) / 3);
+		triangle.uvs = corners.map((corner) => custom.locate(corner, center));
+	}
+	const png = readFileSync(new URL(`./models/${custom.image}`, import.meta.url));
+	return { png, size: `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}` };
+};
+const texture = custom.image ? wrapImage() : bakeTexture(triangles, {
 	density: custom.density,
 	smooth: custom.smooth,
 	grain: custom.grain,
@@ -223,7 +234,7 @@ head.writeUInt32LE(body.length + 12, 8);
 const output = input.replace(/\.3mf$/i, ".glb");
 writeFileSync(output, Buffer.concat([head, body]));
 console.log(
-	`${output}: ${triangleCount} triángulos, ${body.length + 12} bytes, colores ${[...parts.keys()].join(", ")}, textura ${texture.size}x${texture.size}`
+	`${output}: ${triangleCount} triángulos, ${body.length + 12} bytes, colores ${[...parts.keys()].join(", ")}, textura ${custom.image ? texture.size : `${texture.size}x${texture.size}`}`
 );
 if (triangleCount > MAX_TRIANGLES) {
 	console.warn(`Aviso: pasa de ${MAX_TRIANGLES} triángulos; simplifica el modelo para mantener el estilo PS1.`);
