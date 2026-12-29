@@ -314,7 +314,8 @@
             "Led the marketing design team **from a 3-week backlog to a month ahead of schedule**.",
             "Standardized marketing request intake with asset-naming and campaign-based MVP protocols, and automated **80% of the ClickUp request pipeline** with auto-generated project and Drive structures via Apps Script.",
             "Enabled **~90% self-service** for teams like Visual Merch through smart Figma templates and pages, cutting their dependency on the design team's queue.",
-            "Built two custom Figma plugins — an AI-assisted copywriter trained on **2,000+ brand copy examples**, and a GIF generator for the art team — and automated email, value-proposition, and discount campaign production through reusable templates.",
+            "Built Topito Writer, an AI copy assistant for **2 brands and 3 countries** that draws on **5,000+ real brand texts** and works from Slack, Figma and Google Workspace.",
+            "Built a Figma plugin that generates GIFs for the art team, and automated email, value-proposition and discount campaign production through reusable templates.",
             "Automated model photo retouching via a custom Weavy workflow, and built tooling to decimate 3D lens models for TikTok filters with automatic 360° renders."
           ],
           "es": [
@@ -323,7 +324,8 @@
             "Dirección del equipo de diseño de marketing, que pasó **de un rezago de 3 semanas a ir un mes adelantado**.",
             "Estandarización de la recepción de solicitudes de marketing con protocolos de nombramiento de materiales y de generación de MVP por tipo de campaña, y automatización del **80% del proceso de pedidos en ClickUp**, con estructuras de proyecto y Drive generadas automáticamente vía Apps Script.",
             "Habilitación de **~90% de autoservicio** para equipos como Visual Merch mediante templates y páginas inteligentes de Figma, reduciendo su dependencia de la cola del equipo de diseño.",
-            "Desarrollo de dos plugins de Figma a la medida —un asistente de copywriting con IA entrenado en **más de 2,000 ejemplos** de copy de la marca, y un generador de GIFs para el equipo de arte— y automatización de campañas de correo, propuesta de valor y descuentos mediante templates reutilizables.",
+            "Creación de Topito Writer, un asistente de copy con IA para **2 marcas y 3 países** que consulta **más de 5,000 textos** reales de la marca y se usa desde Slack, Figma y Google Workspace.",
+            "Desarrollo de un plugin de Figma que genera GIFs para el equipo de arte, y automatización de campañas de correo, propuesta de valor y descuentos mediante templates reutilizables.",
             "Automatización del retoque de fotos de modelos mediante un workflow a la medida en Weavy, y desarrollo de herramientas para decimar modelos 3D de lentes usables en filtros de TikTok, con generación automática de vista 360°."
           ]
         }

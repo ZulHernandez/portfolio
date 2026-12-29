@@ -193,7 +193,7 @@
       "guidesTitle": "Guidelines for people and agents",
       "guides": "components with their own guideline. This is an excerpt from Button's.",
       "voiceTitle": "It also writes like the brand",
-      "voice": "The design system in Claude is connected to Topito Writer, our copy assistant. A new screen comes out with the right components and with its brand's voice too:",
+      "voice": "The design system in Claude includes the voice rules from Topito Writer, our copy assistant. A new screen comes out with the right components and with its brand's voice too:",
       "voices": [
         {
           "topic": "Inviting people to buy",
@@ -352,6 +352,255 @@
           }
         ]
       }
+    }
+  },
+  "topito": {
+    "summary": {
+      "title": "Topito Writer, the brand on everyone's lips",
+      "dateRange": "Jan 2026 - Sep 2026",
+      "description": "Topito Writer is the AI copy assistant for Ben & Frank and Bombavista. It writes, rewrites, proofreads and localizes in each brand's voice, inside the tools every team already uses. Getting good copy no longer means waiting in line.",
+      "role": [
+        "Product Design Chapter Lead",
+        "Designer and developer of the tool"
+      ],
+      "sector": "Generative AI, UX writing, DesignOps, internal tools",
+      "team": "Me, with Claude as my development partner"
+    },
+    "anchors": {
+      "context": {
+        "id": "context",
+        "label": "Context"
+      },
+      "doors": {
+        "id": "many-doors",
+        "label": "Many doors"
+      },
+      "demo": {
+        "id": "four-ways",
+        "label": "Four ways"
+      },
+      "learning": {
+        "id": "learning",
+        "label": "Learning"
+      },
+      "spending": {
+        "id": "spending-wisely",
+        "label": "Spending wisely"
+      },
+      "result": {
+        "id": "the-result",
+        "label": "The result"
+      }
+    },
+    "context": {
+      "title": "Context",
+      "intro": "Everyone in the company needs copy: a screen, an email, a report, a campaign. But almost all of it went through the same door: the content team's copywriter or, for interfaces, UX.",
+      "brands": {
+        "value": "2 brands",
+        "desc": "Ben & Frank and Bombavista, each with its own voice"
+      },
+      "countries": {
+        "value": "3 countries",
+        "desc": "Mexico, Colombia and Chile, each with its own words"
+      },
+      "tasks": {
+        "value": "4 tasks",
+        "desc": "Proofread, write, rewrite and localize"
+      },
+      "turn": "The idea was a Swiss Army knife. Any team could reach content or branding with a solid proposal, and the same tool would proofread large batches and speak the way each country speaks.",
+      "participationIntro": "My work on Topito focused on three areas:",
+      "goToAlt": "Go to {{title}}",
+      "bullets": [
+        {
+          "title": "1. One voice, many doors.",
+          "description": "I brought the same assistant to Slack, Figma and Google Workspace."
+        },
+        {
+          "title": "2. Learning from what works.",
+          "description": "I designed how it finds inspiration in real brand copy."
+        },
+        {
+          "title": "3. Spending wisely.",
+          "description": "I split the work between models to use only the tokens it needs."
+        }
+      ]
+    },
+    "doors": {
+      "title": "One voice, many doors",
+      "body": "Everything runs through a single server, so the voice stays the same wherever the request comes from. What changes is who shows up, and what for.",
+      "levels": [
+        {
+          "title": "Write",
+          "who": "Any team",
+          "description": "From Slack, Figma, Docs, Sheets and Slides"
+        },
+        {
+          "title": "Tune",
+          "who": "Content",
+          "description": "With a glossary, each country's words and approved copy"
+        },
+        {
+          "title": "Consult",
+          "who": "Other systems",
+          "description": "BI's bot answers in the brand's voice, and IO includes its rules"
+        }
+      ],
+      "note": "On the left, the real tool. On the right, a scene with sample copy, in Spanish like the tool itself.",
+      "tabsLabel": "Tool",
+      "tabs": {
+        "slack": {
+          "label": "Slack",
+          "title": "You talk to it like a colleague",
+          "description": "It understands requests in plain language, and can also proofread or rewrite an existing message. Every option can be rated or sent to Figma.",
+          "alt": "Topito Writer's home in Slack, with default brand and country and buttons to create, rewrite, proofread and localize",
+          "features": [
+            "By direct message or mention",
+            "On a message that already exists",
+            "Every option can be rated"
+          ]
+        },
+        "figma": {
+          "label": "Figma",
+          "title": "It works on the design itself",
+          "description": "You select whole screens and Topito proofreads, styles or writes the copy in place. Switch brands and the plugin changes too.",
+          "alt": "Topito Writer's Figma plugin, in its Ben & Frank and Bombavista versions",
+          "features": [
+            "Fixes spelling",
+            "Applies the brand style",
+            "Writes from scratch"
+          ]
+        },
+        "workspace": {
+          "label": "Google Workspace",
+          "title": "It writes in batches",
+          "description": "It lives in a sidebar in Docs, Sheets and Slides. In Sheets it is also a formula, to fill whole columns at once.",
+          "alt": "Topito's sidebar in Google Workspace, with brand, country, format and request",
+          "features": [
+            "In Docs, Sheets and Slides",
+            "Whole columns at once",
+            "From Mexico to Colombia and Chile"
+          ]
+        }
+      }
+    },
+    "demo": {
+      "title": "One idea, four ways to say it",
+      "body": "Pick a brand and a country. The message is the same: your new glasses are waiting at the nearest store. The words are not. The examples stay in Spanish, because that is where the differences are.",
+      "tabsLabel": "Brand and country",
+      "note": "Sample copy written for this demo using Topito's rules.",
+      "why": {
+        "mx": "The starting point: stores are “Templos” (temples) and the community is #cuatroojos (four-eyes).",
+        "co": "In Colombia, glasses are “gafas”, not “lentes”.",
+        "cl": "In Chile the community goes by another name: #piti.",
+        "bv": "Bombavista goes straight to enthusiasm and what's included. Its stores are simply stores."
+      },
+      "tabs": {
+        "mx": "Ben & Frank Mexico",
+        "co": "Ben & Frank Colombia",
+        "cl": "Ben & Frank Chile",
+        "bv": "Bombavista"
+      }
+    },
+    "learning": {
+      "title": "Learning from what works",
+      "body": "Topito doesn't make up the voice: it looks for it. For each request it picks about 12 real texts that are similar and performed well. With those, the glossary and the team's corrections, it writes four options with different angles: price, style, benefit and urgency.",
+      "dotsAlt": "5,494 dots, one for each real brand text; 12 are lit",
+      "total": "real brand texts (December 2026)",
+      "picked": "serve as inspiration for each request",
+      "again": "Request another copy",
+      "steps": [
+        {
+          "label": "A request arrives",
+          "description": "With brand, format and country"
+        },
+        {
+          "label": "It searches",
+          "description": "For similar real texts"
+        },
+        {
+          "label": "It adds the rules",
+          "description": "Glossary, country and what the team rejected"
+        },
+        {
+          "label": "It writes",
+          "description": "Four different options"
+        },
+        {
+          "label": "It checks",
+          "description": "Length and forbidden words"
+        },
+        {
+          "label": "It learns",
+          "description": "From every rating"
+        }
+      ],
+      "daily": "The library updates itself every day with new ads."
+    },
+    "spending": {
+      "title": "Spending wisely",
+      "body": "The hardest part wasn't getting it to write well, but doing it without wasting tokens. The answer was giving each one the job that suits it.",
+      "value": "< 1 US cent",
+      "valueDesc": "per request",
+      "workers": [
+        {
+          "title": "Claude Sonnet",
+          "job": "Writes, rewrites, localizes and reads images",
+          "why": "It's best at keeping the tone, and this is what gets published."
+        },
+        {
+          "title": "Claude Haiku",
+          "job": "Proofreads and understands Slack messages",
+          "why": "It's fast and cheap for mechanical tasks."
+        },
+        {
+          "title": "Gemini",
+          "job": "Finds similar texts",
+          "why": "It compares meanings, not words."
+        },
+        {
+          "title": "The server",
+          "job": "Counts characters and applies limits",
+          "why": "No model needed for that."
+        }
+      ]
+    },
+    "result": {
+      "title": "The result",
+      "body": "Copy went from waiting in line to self-service. Content now steps in only for specific cases or a much faster sign-off.",
+      "value": "3 out of 4",
+      "valueDesc": "proposals reach content or branding already on target (estimate)",
+      "teamsTitle": "Who uses it, and for what",
+      "teams": [
+        {
+          "title": "Customer Journey",
+          "description": "Copy for interface proposals and messages, without waiting on UX or content"
+        },
+        {
+          "title": "CX",
+          "description": "Customer emails, such as those for returns"
+        },
+        {
+          "title": "BI",
+          "description": "Its bot now answers in the brand's voice"
+        },
+        {
+          "title": "Strategy",
+          "description": "Copy and slogans for campaign proposals"
+        },
+        {
+          "title": "UX",
+          "description": "Interface copy from the Figma plugin"
+        },
+        {
+          "title": "Other tech teams",
+          "description": "Indirectly, when they build interfaces with IO"
+        }
+      ]
+    },
+    "origin": {
+      "title": "Where it comes from",
+      "body": "In GLUE, an AI writing assistant was left as an idea. Topito is that idea, now in use. And when someone builds a screen with IO, the copy follows the voice rules that came from here.",
+      "cta": "See the IO case study"
     }
   },
   "glue": {
@@ -1564,6 +1813,10 @@
     "io": {
       "title": "IO, one system for three brands | Case Study",
       "description": "A multi-brand design system for Ben & Frank, Bombavista and Galileo, with rules used by designers, developers and AI agents."
+    },
+    "topito": {
+      "title": "Topito Writer, the brand on everyone's lips | Case Study",
+      "description": "AI copy assistant that writes in the voice of Ben & Frank and Bombavista from Slack, Figma and Google Workspace."
     },
     "glue": {
       "title": "GLUE & DesignOps | Case Study",

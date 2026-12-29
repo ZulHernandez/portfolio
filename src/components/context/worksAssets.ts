@@ -10,6 +10,9 @@
 import IO from "../../assets/imgs/home/IO.webp";
 import IOmodel from "../../assets/3d/IO.glb";
 
+import TOPITO from "../../assets/imgs/home/TOPITO.webp";
+import TOPITOmodel from "../../assets/3d/TOPITO.glb";
+
 import GLUE from "../../assets/imgs/home/GLUE.webp";
 import GLUEgif from "../../assets/imgs/gifs/GLUE.mp4";
 import GLUEmodel from "../../assets/3d/GLUE.glb";
@@ -61,6 +64,18 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			ambient: 0.5,
 			solid: true,
 			view: { spin: 1.45, tilt: 0.3 },
+		},
+		logos: [galileo],
+	},
+	topito: {
+		cover: TOPITO,
+		model: {
+			src: TOPITOmodel,
+			background: "#ffd98a",
+			textured: true,
+			ambient: 0.66,
+			solid: true,
+			view: { spin: 0.95, tilt: 0.45 },
 		},
 		logos: [galileo],
 	},

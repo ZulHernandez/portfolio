@@ -1,0 +1,498 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+//main Topito Writer
+@mixin topito-columns($count) {
+    display: grid;
+    grid-template-columns: repeat($count, 1fr);
+    gap: 4rem 3rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Contexto
+.topito-logos {
+    @include fnFlex(column, center, center, 2.4rem);
+    img {
+        height: 2.2rem;
+        filter: brightness(0) opacity(0.7);
+    }
+}
+
+.topito-codes b {
+    @include fnFont("Raleway-Bold", 2.8rem, none, $shade-700);
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    height: 7rem;
+    border: 0.3rem solid currentColor;
+    border-radius: 50%;
+}
+
+// Una voz, muchas puertas
+.topito-levels {
+    @include topito-columns(3);
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+    li {
+        @include fnFlex(column, flex-start, center, 1rem);
+        color: $red-800;
+        text-align: center;
+    }
+    h3 {
+        @include fnFont("Raleway-Bold", 3.6rem, none, $shade-700);
+        line-height: 1.1;
+    }
+    strong {
+        @include fnFont("Raleway-Bold", 1.8rem, none, $red-800);
+    }
+    span {
+        @include fnFont("Raleway-Medium", 1.6rem, none, $shade-600);
+        max-width: 30rem;
+    }
+}
+
+.topito-tool {
+    @include fnFlex(column, flex-start, stretch, 3rem);
+    width: 100%;
+    // A la izquierda la captura real y a la derecha la herramienta en uso.
+    &__stage {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 4rem;
+        // Las tres herramientas ocupan lo mismo, para que la página no brinque.
+        height: 500px;
+        @include breakpoint(1400px) {
+            gap: 2.4rem;
+            &.is-slack {
+                grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            }
+            &.is-figma {
+                grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            }
+        }
+        @include mobile {
+            &,
+            &.is-slack,
+            &.is-figma {
+                grid-template-columns: 1fr;
+            }
+            height: 380px;
+        }
+    }
+    &__shots {
+        @include fnFlex(row, center, center, 2rem);
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        img {
+            min-width: 0;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+            &:not(:only-child) {
+                max-width: calc(50% - 1rem);
+            }
+        }
+    }
+    &__text {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 6rem;
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        div {
+            @include fnFlex(column, flex-start, flex-start, 1.5rem);
+        }
+        h3 {
+            @include fnFont("Raleway-Bold", 2.8rem, none, $shade-700);
+        }
+        ul {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        li {
+            @include fnFlex(column, flex-start, flex-start, 1rem);
+            color: $red-800;
+        }
+        li span {
+            @include fnFont("Raleway-Bold", 1.6rem, none, $shade-700);
+        }
+    }
+}
+
+// Escenas: cada canal en uso. En celular basta con la captura.
+.topito-scene {
+    height: 100%;
+    min-width: 0;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+    @include mobile {
+        display: none;
+    }
+    p {
+        margin: 0;
+    }
+    em {
+        font-style: normal;
+    }
+}
+
+.topito-chat {
+    @include fnFlex(column, center, stretch, 1.6rem);
+    box-sizing: border-box;
+    height: 100%;
+    padding: 3rem;
+    background-color: #1a1d21;
+    &__ask {
+        @include fnFont("Raleway-Medium", 1.8rem, none, $shade-0);
+        align-self: flex-end;
+        max-width: 80%;
+        padding: 1.4rem 2rem;
+        border-radius: 1.8rem 1.8rem 0.4rem 1.8rem;
+        background-color: #5b3fb8;
+    }
+    strong {
+        @include fnFont("Raleway-Bold", 1.6rem, none, #ffd98a);
+    }
+    ol {
+        @include fnFlex(column, flex-start, stretch, 1rem);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    li {
+        display: grid;
+        grid-template-columns: 8.4rem 1fr auto;
+        align-items: center;
+        gap: 1.4rem;
+        padding: 1.4rem 1.8rem;
+        border-radius: 1.2rem;
+        background-color: #2b2f36;
+        color: #ffd98a;
+    }
+    li em {
+        @include fnFont("Raleway-Bold", 1.4rem, none, #c9b8ff);
+    }
+    li span {
+        @include fnFont("Raleway-Medium", 1.7rem, none, $shade-0);
+    }
+    @include breakpoint(1400px) {
+        gap: 1.2rem;
+        padding: 2rem;
+        li {
+            grid-template-columns: 1fr auto;
+            gap: 0.4rem 1rem;
+            padding: 1rem 1.4rem;
+        }
+        li em {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+.topito-canvas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 23rem));
+    align-content: center;
+    justify-content: center;
+    gap: 3rem;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 2rem;
+    background-color: #e9e9ec;
+    background-image: radial-gradient(#c9c9cf 1px, transparent 1px);
+    background-size: 16px 16px;
+    @include breakpoint(1400px) {
+        gap: 1.4rem;
+        padding: 1.4rem;
+    }
+    &__frame {
+        @include fnFlex(column, flex-start, stretch, 0.8rem);
+        em {
+            @include fnFont("Raleway-Bold", 1.4rem, none, $shade-600);
+        }
+        > div {
+            @include fnFlex(column, space-between, center, 1.6rem);
+            box-sizing: border-box;
+            height: 380px;
+            padding: 3rem 1.4rem 2rem;
+            border-radius: 1rem;
+            background-color: $shade-0;
+            color: $shade-700;
+        }
+        p {
+            @include fnFont("Raleway-Bold", 1.9rem, none, $shade-700);
+            padding: 0.6rem;
+            outline: 2px solid #b0b0b8;
+            text-align: center;
+        }
+        span {
+            @include fnFont("Raleway-Bold", 1.4rem, none, $shade-0);
+            box-sizing: border-box;
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 10rem;
+            background-color: #202020;
+            text-align: center;
+        }
+        &:last-child {
+            em {
+                color: #0b6fd6;
+            }
+            p {
+                outline-color: #0d99ff;
+            }
+        }
+    }
+}
+
+.topito-sheet {
+    @include fnFlex(column, flex-start, stretch, 0);
+    height: 100%;
+    background-color: $shade-0;
+    p {
+        padding: 1.6rem 2rem;
+        color: $shade-700;
+        font-family: monospace;
+        font-size: max(1.8rem, 13px);
+        i {
+            margin-right: 1.6rem;
+            color: $shade-600;
+        }
+    }
+    table {
+        flex: 1;
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+    th,
+    td {
+        border: 1px solid #dcdfe3;
+    }
+    th {
+        @include fnFont("Raleway-Bold", 1.6rem, none, $shade-700);
+        padding: 1.2rem 0.6rem;
+        background-color: #eef3f8;
+        &:first-child {
+            width: 3.6rem;
+        }
+    }
+    td {
+        @include fnFont("Raleway-Medium", 1.7rem, none, $shade-700);
+        padding: 1rem 1.4rem;
+        line-height: 1.4;
+    }
+    mark {
+        padding: 0 0.15em;
+        border-radius: 0.2em;
+        background-color: #ffd98a;
+        color: inherit;
+    }
+}
+
+// Una idea, cuatro formas de decirla
+.topito-copy {
+    @include fnFlex(column, center, flex-start, 2.5rem);
+    width: 100%;
+    p {
+        @include fnFont("Raleway-Bold", 4.4rem, none, $shade-0);
+        box-sizing: border-box;
+        align-content: center;
+        width: 100%;
+        min-height: 4.6em;
+        padding: 4rem 5rem;
+        border-radius: 4rem 4rem 4rem 0.6rem;
+        line-height: 1.35;
+        transition: background-color 0.3s ease-in-out;
+        &.is-bf {
+            background-color: #202020;
+        }
+        &.is-bv {
+            background-color: #0040f2;
+        }
+        @include mobile {
+            padding: 20px 24px;
+        }
+    }
+    mark {
+        padding: 0 0.2em;
+        border-radius: 0.2em;
+        background-color: #ffd98a;
+        color: #202020;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+}
+
+.topito-note {
+    @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+    width: 100%;
+    &--scene {
+        @include mobile {
+            display: none;
+        }
+    }
+}
+
+// Aprender de lo que funciona
+.topito-library {
+    @include fnFlex(column, center, stretch, 3rem);
+    width: 100%;
+    svg {
+        display: block;
+        width: 100%;
+    }
+    &__all {
+        fill: $shade-300;
+    }
+    &__picked {
+        fill: $red-800;
+        stroke: $shade-50;
+        stroke-width: 0.5;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: topito-pick 0.4s ease-out backwards;
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+    &__legend {
+        @include fnFlex(row, space-between, center, 4rem);
+        @include mobile {
+            @include fnFlex(column, flex-start, flex-start, 2rem);
+        }
+        div {
+            @include fnFlex(row, flex-start, center, 1.5rem);
+        }
+        strong {
+            @include fnFont("Raleway-Bold", 5.6rem, none, $shade-600);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+        div span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+            max-width: 24rem;
+        }
+        .is-picked strong {
+            color: $red-800;
+        }
+    }
+}
+
+@keyframes topito-pick {
+    from {
+        transform: scale(0);
+    }
+}
+
+.topito-again {
+    @include fnFlex(row, center, center, 0.8rem);
+    @include fnFont("Raleway-Bold", 1.6rem, none, $shade-0);
+    flex: none;
+    min-height: 44px;
+    padding: 1rem 2.4rem;
+    border: none;
+    border-radius: 999px;
+    background-color: $red-800;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+    &:hover {
+        transform: scale(1.04);
+    }
+    span {
+        color: inherit;
+    }
+}
+
+.topito-steps {
+    @include topito-columns(6);
+    @include tablet {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    @include breakpoint(560px) {
+        grid-template-columns: 1fr 1fr;
+    }
+    li {
+        @include fnFlex(column, flex-start, center, 1rem);
+        color: $red-800;
+        text-align: center;
+    }
+    h4 {
+        @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+    }
+    span {
+        @include fnFont("Raleway-Medium", 1.5rem, none, $shade-600);
+    }
+}
+
+// Gastar con cabeza y resultado
+.topito-big {
+    @include fnFlex(column, center, flex-start, 1rem);
+    width: 100%;
+    strong {
+        @include fnFont("Raleway-Bold", 11rem, none, $red-800);
+        font-variant-numeric: lining-nums;
+        line-height: 1;
+        @include mobile {
+            font-size: clamp(44px, 14vw, 88px);
+        }
+    }
+    span {
+        @include fnFont("Raleway-SemiBold", 2rem, none, $shade-700);
+    }
+}
+
+.topito-hits {
+    @include fnFlex(row, center, center, 6rem);
+    width: 100%;
+    @include mobile {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    &__bubbles {
+        display: grid;
+        grid-template-columns: repeat(2, 13rem);
+        gap: 1.6rem;
+        flex: none;
+        i {
+            height: 9rem;
+            border-radius: 2.4rem 2.4rem 2.4rem 0.4rem;
+            background-color: $shade-300;
+            &.is-hit {
+                background-color: $red-800;
+            }
+        }
+    }
+}
+
+.topito-teams {
+    @include topito-columns(3);
+    gap: 3rem;
+    @include tablet {
+        grid-template-columns: 1fr 1fr;
+    }
+    @include breakpoint(560px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.activa-phase-card b {
+    font-family: "Raleway-Bold", sans-serif;
+    font-weight: normal;
+}
