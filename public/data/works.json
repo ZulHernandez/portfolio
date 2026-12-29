@@ -30,6 +30,35 @@
    "featured": true
   },
   {
+   "slug": "topito",
+   "title": {
+    "en": "Topito Writer, the brand on everyone's lips",
+    "es": "Topito Writer, la marca en boca de todos"
+   },
+   "highlight": "on everyone's lips",
+   "description": {
+    "en": "AI copy assistant that writes in the brand's voice, inside every team's tools",
+    "es": "Asistente de copy con IA que escribe con la voz de la marca, en las herramientas de cada equipo"
+   },
+   "tags": {
+    "en": [
+     "AI",
+     "UX writing",
+     "Development"
+    ],
+    "es": [
+     "IA",
+     "UX writing",
+     "Desarrollo"
+    ]
+   },
+   "company": "Galileo: Ben&Frank - Bombavista",
+   "startDate": "2026-01-01",
+   "endDate": "2026-09-01",
+   "hasDetail": true,
+   "featured": false
+  },
+  {
    "slug": "glue",
    "title": {
     "en": "GLUE & DesignOps",

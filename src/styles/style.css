@@ -3395,6 +3395,496 @@ footer img {
   }
 }
 
+.topito-logos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4rem;
+}
+.topito-logos img {
+  height: 2.2rem;
+  filter: brightness(0) opacity(0.7);
+}
+
+.topito-codes b {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(2.8rem, 18px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .topito-codes b {
+    font-size: max(3.36rem, 18px);
+  }
+}
+.topito-codes b {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border: 0.3rem solid currentColor;
+  border-radius: 50%;
+}
+
+.topito-levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem 3rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 860px) {
+  .topito-levels {
+    grid-template-columns: 1fr;
+  }
+}
+.topito-levels li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  color: #ff2079;
+  text-align: center;
+}
+.topito-levels h3 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(3.6rem, 22px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .topito-levels h3 {
+    font-size: max(4.32rem, 22px);
+  }
+}
+.topito-levels h3 {
+  line-height: 1.1;
+}
+.topito-levels strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.8rem, 14px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .topito-levels strong {
+    font-size: max(2.16rem, 14px);
+  }
+}
+.topito-levels span {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .topito-levels span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.topito-levels span {
+  max-width: 30rem;
+}
+
+.topito-tool {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6rem;
+  width: 100%;
+}
+@media (max-width: 860px) {
+  .topito-tool {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+.topito-tool__shots {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex: 1.3 1 0;
+  min-width: 0;
+  height: 460px;
+}
+@media (max-width: 860px) {
+  .topito-tool__shots {
+    flex: none;
+    width: 100%;
+    height: 380px;
+  }
+}
+.topito-tool__shots img {
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.14);
+}
+.topito-tool__shots img:not(:only-child) {
+  max-width: calc(50% - 1rem);
+}
+.topito-tool__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex: 1 1 0;
+}
+.topito-tool__text h3 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(2.8rem, 18px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .topito-tool__text h3 {
+    font-size: max(3.36rem, 18px);
+  }
+}
+
+.topito-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.5rem;
+  width: 100%;
+}
+.topito-copy p {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(4.4rem, 22px);
+  text-decoration: none;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .topito-copy p {
+    font-size: max(5.28rem, 22px);
+  }
+}
+.topito-copy p {
+  box-sizing: border-box;
+  align-content: center;
+  width: 100%;
+  min-height: 4.6em;
+  padding: 4rem 5rem;
+  border-radius: 4rem 4rem 4rem 0.6rem;
+  line-height: 1.35;
+  transition: background-color 0.3s ease-in-out;
+}
+.topito-copy p.is-bf {
+  background-color: #202020;
+}
+.topito-copy p.is-bv {
+  background-color: #0040f2;
+}
+@media (max-width: 860px) {
+  .topito-copy p {
+    padding: 20px 24px;
+  }
+}
+.topito-copy mark {
+  padding: 0 0.2em;
+  border-radius: 0.2em;
+  background-color: #ffd98a;
+  color: #202020;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.topito-note {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .topito-note {
+    font-size: max(1.68rem, 12px);
+  }
+}
+.topito-note {
+  width: 100%;
+}
+
+.topito-library {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3rem;
+  width: 100%;
+}
+.topito-library svg {
+  display: block;
+  width: 100%;
+}
+.topito-library__all {
+  fill: #b3b3b3;
+}
+.topito-library__picked {
+  fill: #ff2079;
+  stroke: #f2f2f2;
+  stroke-width: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: topito-pick 0.4s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .topito-library__picked {
+    animation: none;
+  }
+}
+.topito-library__legend {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4rem;
+}
+@media (max-width: 860px) {
+  .topito-library__legend {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}
+.topito-library__legend div {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.5rem;
+}
+.topito-library__legend strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(5.6rem, 22px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .topito-library__legend strong {
+    font-size: max(6.72rem, 22px);
+  }
+}
+.topito-library__legend strong {
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.topito-library__legend div span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .topito-library__legend div span {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.topito-library__legend div span {
+  max-width: 24rem;
+}
+.topito-library__legend .is-picked strong {
+  color: #ff2079;
+}
+
+@keyframes topito-pick {
+  from {
+    transform: scale(0);
+  }
+}
+.topito-again {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.6rem, 12px);
+  text-decoration: none;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .topito-again {
+    font-size: max(1.92rem, 12px);
+  }
+}
+.topito-again {
+  flex: none;
+  min-height: 44px;
+  padding: 1rem 2.4rem;
+  border: none;
+  border-radius: 999px;
+  background-color: #ff2079;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+.topito-again:hover {
+  transform: scale(1.04);
+}
+.topito-again span {
+  color: inherit;
+}
+
+.topito-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4rem 3rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1200px) {
+  .topito-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .topito-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.topito-steps li {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  color: #ff2079;
+  text-align: center;
+}
+.topito-steps h4 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.8rem, 14px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .topito-steps h4 {
+    font-size: max(2.16rem, 14px);
+  }
+}
+.topito-steps span {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: max(1.5rem, 12px);
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .topito-steps span {
+    font-size: max(1.8rem, 12px);
+  }
+}
+
+.topito-big {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+.topito-big strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(11rem, 22px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .topito-big strong {
+    font-size: max(13.2rem, 22px);
+  }
+}
+.topito-big strong {
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+@media (max-width: 860px) {
+  .topito-big strong {
+    font-size: clamp(44px, 14vw, 88px);
+  }
+}
+.topito-big span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: max(2rem, 16px);
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .topito-big span {
+    font-size: max(2.4rem, 16px);
+  }
+}
+
+.topito-hits {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6rem;
+  width: 100%;
+}
+@media (max-width: 860px) {
+  .topito-hits {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+.topito-hits__bubbles {
+  display: grid;
+  grid-template-columns: repeat(2, 13rem);
+  gap: 1.6rem;
+  flex: none;
+}
+.topito-hits__bubbles i {
+  height: 9rem;
+  border-radius: 2.4rem 2.4rem 2.4rem 0.4rem;
+  background-color: #b3b3b3;
+}
+.topito-hits__bubbles i.is-hit {
+  background-color: #ff2079;
+}
+
+.topito-teams {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem 3rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 3rem;
+}
+@media (max-width: 1200px) {
+  .topito-teams {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .topito-teams {
+    grid-template-columns: 1fr;
+  }
+}
+
+.activa-phase-card b {
+  font-family: "Raleway-Bold", sans-serif;
+  font-weight: normal;
+}
+
 #sumario,
 #summary {
   padding-top: 15rem;
