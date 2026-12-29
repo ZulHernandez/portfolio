@@ -2317,6 +2317,582 @@ footer img {
   gap: 0rem;
 }
 
+.io-lead {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 2.2rem;
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .io-lead {
+    font-size: 2.64rem;
+  }
+}
+.io-lead {
+  text-align: center;
+}
+
+.io-columns {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5rem;
+  width: 100%;
+}
+.io-columns > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.io-columns > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 2rem;
+}
+.io-columns .subtitle {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .io-columns .subtitle {
+    font-size: 2.16rem;
+  }
+}
+@media (max-width: 860px) {
+  .io-columns {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .io-columns > * {
+    flex: none;
+    width: 100%;
+  }
+}
+
+.io-kpis {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 100%;
+}
+.io-kpis .card-kpi {
+  flex: 1 1 0;
+}
+@media (max-width: 860px) {
+  .io-kpis {
+    flex-wrap: wrap;
+  }
+  .io-kpis .card-kpi {
+    flex: 1 1 40%;
+  }
+}
+
+.io-cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3rem;
+  width: 100%;
+}
+.io-cards__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: #fff;
+  border-radius: 2rem;
+  padding: 2.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.io-cards__card:hover {
+  box-shadow: 2rem 2rem 4rem #d2d2d2, -2rem -2rem 4rem #fff;
+  transform: scale(1.02);
+}
+.io-cards__card {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.io-cards__card h4 {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .io-cards__card h4 {
+    font-size: 2.16rem;
+  }
+}
+@media (max-width: 1200px) {
+  .io-cards {
+    flex-wrap: wrap;
+  }
+  .io-cards__card {
+    flex: 1 1 35%;
+  }
+}
+@media (max-width: 860px) {
+  .io-cards {
+    flex-direction: column;
+  }
+}
+
+.io-guide {
+  margin: 0;
+  padding: 2.5rem;
+  border-radius: 2rem;
+  background-color: #333333;
+  white-space: pre-wrap;
+}
+.io-guide code {
+  font: 1.4rem/1.6 ui-monospace, Consolas, monospace;
+  color: #f2f2f2;
+}
+
+.io-change {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+}
+.io-change > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.io-change span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .io-change span {
+    font-size: 1.92rem;
+  }
+}
+.io-change strong {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: 4rem;
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .io-change strong {
+    font-size: 4.8rem;
+  }
+}
+.io-change__now strong {
+  color: #ff2079;
+}
+.io-change img {
+  width: 4rem;
+}
+@media (max-width: 860px) {
+  .io-change {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .io-change img {
+    transform: rotate(90deg);
+  }
+}
+
+.io-part {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+  width: 100%;
+}
+.io-part .card-kpi {
+  flex: 0 0 22rem;
+}
+.io-part .card-kpi h5 {
+  font-size: 6rem;
+}
+.io-part > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+}
+@media (max-width: 860px) {
+  .io-part {
+    flex-direction: column;
+  }
+  .io-part .card-kpi {
+    flex: none;
+  }
+}
+
+.brand-demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+}
+.brand-demo__body {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3rem;
+  width: 100%;
+}
+@media (max-width: 1200px) {
+  .brand-demo__body {
+    flex-direction: column;
+  }
+}
+.brand-demo__stage {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  flex: 1 1 0;
+  padding: 3rem;
+  border: 0.1rem solid #e6e6e6;
+  border-radius: 2rem;
+  transition: background-color 0.3s ease-in-out;
+}
+.brand-demo__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  max-width: 280px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.1);
+}
+.brand-demo__card strong {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: #333333;
+}
+@media (max-width: 860px) {
+  .brand-demo__card strong {
+    font-size: 2.16rem;
+  }
+}
+.brand-demo__card strong {
+  min-height: 2.4em;
+}
+.brand-demo__card svg {
+  width: 100%;
+}
+.brand-demo__card svg path,
+.brand-demo__card svg circle {
+  transition: stroke 0.3s ease-in-out;
+}
+.brand-demo__flag {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 860px) {
+  .brand-demo__flag {
+    font-size: 1.44rem;
+  }
+}
+.brand-demo__flag {
+  align-self: flex-start;
+  border: 1px solid;
+  transition: all 0.3s ease-in-out;
+}
+.brand-demo__info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.brand-demo__info span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: #333333;
+}
+@media (max-width: 860px) {
+  .brand-demo__info span {
+    font-size: 1.92rem;
+  }
+}
+.brand-demo__button {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  .brand-demo__button {
+    font-size: 1.92rem;
+  }
+}
+.brand-demo__button {
+  padding: 16px 28px;
+  text-align: center;
+  transition: background-color 0.3s ease-in-out;
+}
+.brand-demo__tokens {
+  flex: 1.6 1 0;
+  min-width: 0;
+  border-collapse: collapse;
+}
+.brand-demo__tokens th,
+.brand-demo__tokens td {
+  padding: 1.2rem 1rem;
+  border-bottom: 0.1rem solid #cccccc;
+  text-align: left;
+}
+.brand-demo__tokens th {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .brand-demo__tokens th {
+    font-size: 1.68rem;
+  }
+}
+.brand-demo__tokens code {
+  font: 1.3rem/1.4 ui-monospace, Consolas, monospace;
+  color: #333333;
+  overflow-wrap: anywhere;
+}
+.brand-demo__tokens td div {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.brand-demo__tokens i {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0.1rem solid #b3b3b3;
+  border-radius: 50%;
+}
+.brand-demo__tokens em {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #4d4d4d;
+}
+@media (max-width: 860px) {
+  .brand-demo__tokens em {
+    font-size: 1.44rem;
+  }
+}
+.brand-demo__tokens em {
+  font-style: normal;
+  padding: 0.2rem 0.8rem;
+  border-radius: 1rem;
+  background-color: #e6e6e6;
+}
+.brand-demo small {
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: 1.3rem;
+  text-decoration: none;
+  color: #666666;
+}
+@media (max-width: 860px) {
+  .brand-demo small {
+    font-size: 1.56rem;
+  }
+}
+.brand-demo small {
+  text-align: center;
+}
+
+.handoff-flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  padding: 1rem 0 0 0;
+}
+.handoff-flow__tabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.handoff-flow__tab {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--tab-accent, #333333);
+}
+@media (max-width: 860px) {
+  .handoff-flow__tab {
+    font-size: 1.68rem;
+  }
+}
+.handoff-flow__tab {
+  background-color: transparent;
+  border: 0.2rem solid var(--tab-accent, #333333);
+  cursor: pointer;
+  padding: 0.8rem 2rem;
+  border-radius: 2.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.handoff-flow__tab:hover {
+  background-color: var(--tab-accent, #333333);
+  color: #fff;
+}
+.handoff-flow__tab.active {
+  background-color: var(--tab-accent, #333333);
+  color: #fff;
+}
+.handoff-flow__steps {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+@media (max-width: 860px) {
+  .handoff-flow__steps {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0rem;
+  }
+}
+.handoff-flow__step-wrap {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0rem;
+}
+@media (max-width: 860px) {
+  .handoff-flow__step-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0rem;
+  }
+}
+.handoff-flow__connector {
+  width: 4rem;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background-image: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  background-size: 1.6rem 0.3rem;
+  animation: handoff-flow-move 1.2s linear infinite;
+}
+@media (max-width: 860px) {
+  .handoff-flow__connector {
+    width: 0.3rem;
+    height: 3rem;
+    background-image: linear-gradient(180deg, currentColor 50%, transparent 50%);
+    background-size: 0.3rem 1.6rem;
+    animation: handoff-flow-move-vertical 1.2s linear infinite;
+  }
+}
+.handoff-flow__node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #808080;
+  padding: 1rem 1.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.handoff-flow__node:hover {
+  transform: scale(1.05);
+}
+.handoff-flow__node span {
+  font-family: "Raleway-SemiBold", sans-serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: currentColor;
+}
+@media (max-width: 860px) {
+  .handoff-flow__node span {
+    font-size: 1.44rem;
+  }
+}
+.handoff-flow__node span {
+  text-align: center;
+  max-width: 9rem;
+}
+.handoff-flow__description {
+  background-color: #fff;
+  border-radius: 2rem;
+  padding: 2.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.handoff-flow__description:hover {
+  box-shadow: 2rem 2rem 4rem #d2d2d2, -2rem -2rem 4rem #fff;
+  transform: scale(1.02);
+}
+.handoff-flow__description {
+  width: calc(100% - 5rem);
+  text-align: center;
+  padding: 1.5rem 2.5rem;
+}
+
+@keyframes handoff-flow-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1.6rem 0;
+  }
+}
+@keyframes handoff-flow-move-vertical {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .handoff-flow__connector {
+    animation: none;
+  }
+}
 #sumario,
 #summary {
   padding-top: 15rem;
@@ -3258,189 +3834,7 @@ footer img {
   padding: 0.3rem 0.6rem;
   border-radius: 0.5rem;
 }
-#futuros-pasos .handoff-flow,
-#future-steps .handoff-flow {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 2.5rem;
-  width: 100%;
-  padding: 1rem 0 0 0;
-}
-#futuros-pasos .handoff-flow__tabs,
-#future-steps .handoff-flow__tabs {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-}
-#futuros-pasos .handoff-flow__tab,
-#future-steps .handoff-flow__tab {
-  font-family: "Raleway-Bold", sans-serif;
-  font-size: 1.4rem;
-  text-decoration: none;
-  color: var(--tab-accent, #333333);
-}
-@media (max-width: 860px) {
-  #futuros-pasos .handoff-flow__tab,
-  #future-steps .handoff-flow__tab {
-    font-size: 1.68rem;
-  }
-}
-#futuros-pasos .handoff-flow__tab,
-#future-steps .handoff-flow__tab {
-  background-color: transparent;
-  border: 0.2rem solid var(--tab-accent, #333333);
-  cursor: pointer;
-  padding: 0.8rem 2rem;
-  border-radius: 2.5rem;
-  transition: all 0.3s ease-in-out;
-}
-#futuros-pasos .handoff-flow__tab:hover,
-#future-steps .handoff-flow__tab:hover {
-  background-color: var(--tab-accent, #333333);
-  color: #fff;
-}
-#futuros-pasos .handoff-flow__tab.active,
-#future-steps .handoff-flow__tab.active {
-  background-color: var(--tab-accent, #333333);
-  color: #fff;
-}
-#futuros-pasos .handoff-flow__steps,
-#future-steps .handoff-flow__steps {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0rem;
-  width: 100%;
-  flex-wrap: wrap;
-}
-@media (max-width: 860px) {
-  #futuros-pasos .handoff-flow__steps,
-  #future-steps .handoff-flow__steps {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0rem;
-  }
-}
-#futuros-pasos .handoff-flow__step-wrap,
-#future-steps .handoff-flow__step-wrap {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 0rem;
-}
-@media (max-width: 860px) {
-  #futuros-pasos .handoff-flow__step-wrap,
-  #future-steps .handoff-flow__step-wrap {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 0rem;
-  }
-}
-#futuros-pasos .handoff-flow__connector,
-#future-steps .handoff-flow__connector {
-  width: 4rem;
-  height: 0.3rem;
-  border-radius: 1rem;
-  background-image: linear-gradient(90deg, currentColor 50%, transparent 50%);
-  background-size: 1.6rem 0.3rem;
-  animation: handoff-flow-move 1.2s linear infinite;
-}
-@media (max-width: 860px) {
-  #futuros-pasos .handoff-flow__connector,
-  #future-steps .handoff-flow__connector {
-    width: 0.3rem;
-    height: 3rem;
-    background-image: linear-gradient(180deg, currentColor 50%, transparent 50%);
-    background-size: 0.3rem 1.6rem;
-    animation: handoff-flow-move-vertical 1.2s linear infinite;
-  }
-}
-#futuros-pasos .handoff-flow__node,
-#future-steps .handoff-flow__node {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #808080;
-  padding: 1rem 1.5rem;
-  transition: all 0.3s ease-in-out;
-}
-#futuros-pasos .handoff-flow__node:hover,
-#future-steps .handoff-flow__node:hover {
-  transform: scale(1.05);
-}
-#futuros-pasos .handoff-flow__node span,
-#future-steps .handoff-flow__node span {
-  font-family: "Raleway-SemiBold", sans-serif;
-  font-size: 1.2rem;
-  text-decoration: none;
-  color: currentColor;
-}
-@media (max-width: 860px) {
-  #futuros-pasos .handoff-flow__node span,
-  #future-steps .handoff-flow__node span {
-    font-size: 1.44rem;
-  }
-}
-#futuros-pasos .handoff-flow__node span,
-#future-steps .handoff-flow__node span {
-  text-align: center;
-  max-width: 9rem;
-}
-#futuros-pasos .handoff-flow__description,
-#future-steps .handoff-flow__description {
-  background-color: #fff;
-  border-radius: 2rem;
-  padding: 2.5rem;
-  transition: all 0.3s ease-in-out;
-}
-#futuros-pasos .handoff-flow__description:hover,
-#future-steps .handoff-flow__description:hover {
-  box-shadow: 2rem 2rem 4rem #d2d2d2, -2rem -2rem 4rem #fff;
-  transform: scale(1.02);
-}
-#futuros-pasos .handoff-flow__description,
-#future-steps .handoff-flow__description {
-  width: 100%;
-  text-align: center;
-  padding: 1.5rem 2.5rem;
-}
 
-@keyframes handoff-flow-move {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 1.6rem 0;
-  }
-}
-@keyframes handoff-flow-move-vertical {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 0 1.6rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .handoff-flow__connector {
-    animation: none;
-  }
-}
 .work-card__body-info-tags {
   display: flex;
   flex-direction: row;

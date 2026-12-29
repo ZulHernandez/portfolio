@@ -1,6 +1,35 @@
 {
  "works": [
   {
+   "slug": "io",
+   "title": {
+    "en": "IO, one system for three brands",
+    "es": "IO, un sistema para tres marcas"
+   },
+   "highlight": "three brands",
+   "description": {
+    "en": "A multi-brand design system used by designers, developers and AI agents",
+    "es": "Sistema de diseño multimarca que usan diseñadores, desarrolladores y agentes de IA"
+   },
+   "tags": {
+    "en": [
+     "Design system",
+     "DesignOps",
+     "AI"
+    ],
+    "es": [
+     "Sistema de Diseño",
+     "DesignOps",
+     "IA"
+    ]
+   },
+   "company": "Galileo: Ben&Frank - Bombavista",
+   "startDate": "2025-09-01",
+   "endDate": null,
+   "hasDetail": true,
+   "featured": true
+  },
+  {
    "slug": "glue",
    "title": {
     "en": "GLUE & DesignOps",
@@ -22,9 +51,9 @@
    },
    "company": "El Puerto de Liverpool",
    "startDate": "2023-02-01",
-   "endDate": null,
+   "endDate": "2025-09-01",
    "hasDetail": true,
-   "featured": true
+   "featured": false
   },
   {
    "slug": "movilidad",

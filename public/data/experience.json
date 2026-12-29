@@ -309,16 +309,18 @@
         },
         "resume": {
           "en": [
-            "Built a token-based, multichannel design system (**310 primitive + 794 semantic tokens across 181 component sets**) spanning Ben&Frank, Bombavista, and Galileo's internal tools for HR, retail, lab, and operations.",
-            "Shipped **17 of 23 planned component sets** to production-ready status in the system's first year, cutting design-to-marketing turnaround **from a 3-week backlog to a month ahead of schedule**.",
+            "Built a design system for three brands (**382 primitive variables, 858 semantic variables and 75 component sets**), used across Ben&Frank, Bombavista and Galileo's internal tools.",
+            "Brought Claude into the system for audits, documentation and interface creation, cutting approval of other teams' proposals from **1–2 weeks to less than a day** (estimated).",
+            "Led the marketing design team **from a 3-week backlog to a month ahead of schedule**.",
             "Standardized marketing request intake with asset-naming and campaign-based MVP protocols, and automated **80% of the ClickUp request pipeline** with auto-generated project and Drive structures via Apps Script.",
             "Enabled **~90% self-service** for teams like Visual Merch through smart Figma templates and pages, cutting their dependency on the design team's queue.",
             "Built two custom Figma plugins — an AI-assisted copywriter trained on **2,000+ brand copy examples**, and a GIF generator for the art team — and automated email, value-proposition, and discount campaign production through reusable templates.",
             "Automated model photo retouching via a custom Weavy workflow, and built tooling to decimate 3D lens models for TikTok filters with automatic 360° renders."
           ],
           "es": [
-            "Construcción de un sistema de diseño multicanal basado en tokens (**310 primitivos y 794 semánticos en 181 component sets**), usado en Ben&Frank, Bombavista y las herramientas internas de Galileo para RRHH, retail, laboratorio y operaciones.",
-            "Entrega de **17 de 23 component sets** planeados en estado listo para desarrollo durante el primer año del sistema, reduciendo el tiempo de respuesta de diseño hacia marketing **de un rezago de 3 semanas a un mes completo adelantados**.",
+            "Construcción de un sistema de diseño para tres marcas (**382 variables primitivas, 858 semánticas y 75 component sets**), usado en Ben&Frank, Bombavista y las herramientas internas de Galileo.",
+            "Integración de Claude en el sistema para auditorías, documentación y creación de interfaces, con lo que la aprobación de propuestas de otros equipos pasó de **1 o 2 semanas a menos de un día** (estimado).",
+            "Dirección del equipo de diseño de marketing, que pasó **de un rezago de 3 semanas a ir un mes adelantado**.",
             "Estandarización de la recepción de solicitudes de marketing con protocolos de nombramiento de materiales y de generación de MVP por tipo de campaña, y automatización del **80% del proceso de pedidos en ClickUp**, con estructuras de proyecto y Drive generadas automáticamente vía Apps Script.",
             "Habilitación de **~90% de autoservicio** para equipos como Visual Merch mediante templates y páginas inteligentes de Figma, reduciendo su dependencia de la cola del equipo de diseño.",
             "Desarrollo de dos plugins de Figma a la medida —un asistente de copywriting con IA entrenado en **más de 2,000 ejemplos** de copy de la marca, y un generador de GIFs para el equipo de arte— y automatización de campañas de correo, propuesta de valor y descuentos mediante templates reutilizables.",

@@ -84,10 +84,199 @@
       "next": "Siguiente"
     }
   },
+  "io": {
+    "summary": {
+      "title": "IO, un sistema para tres marcas",
+      "dateRange": "sep 2025 - actualidad",
+      "description": "IO reúne a Ben & Frank, Bombavista y Galileo en un solo sistema. Los componentes son los mismos y cada marca es un tema. Sus reglas están escritas para personas y para agentes de IA, así que otros equipos ya crean interfaces con la marca correcta desde el primer borrador.",
+      "role": [
+        "Product Design Chapter Lead",
+        "Arquitecto de tokens y diseñador del sistema"
+      ],
+      "sector": "Sistema de diseño, DesignOps, e-commerce, herramientas internas",
+      "team": "Dos personas senior de diseño, desarrollo frontend, PMs y BI"
+    },
+    "anchors": {
+      "problem": {
+        "id": "el-problema",
+        "label": "El problema"
+      },
+      "architecture": {
+        "id": "la-arquitectura",
+        "label": "Arquitectura"
+      },
+      "claude": {
+        "id": "claude-en-el-sistema",
+        "label": "Claude"
+      },
+      "delivery": {
+        "id": "la-entrega",
+        "label": "La entrega"
+      },
+      "result": {
+        "id": "el-resultado",
+        "label": "El resultado"
+      },
+      "part": {
+        "id": "mi-participacion",
+        "label": "Mi participación"
+      }
+    },
+    "problem": {
+      "title": "El problema",
+      "lead": "Cada interfaz nueva pasaba por nosotros",
+      "body": [
+        "Las interfaces no estaban homologadas. Cuando otro equipo proponía una pantalla, no cumplía con la UI definida o entraba a una revisión de UX que tomaba de una a dos semanas.",
+        "Con la reestructura de la dirección de TI, Product Design se volvió un área habilitadora. La meta dejó de ser diseñar cada pantalla: ahora había que lograr que otros equipos pudieran crearlas bien y rápido."
+      ]
+    },
+    "architecture": {
+      "title": "La arquitectura",
+      "lead": "Una marca es un tema, nunca un componente distinto",
+      "body": "Las variables tienen dos niveles principales. Las primitivas guardan los valores y las semánticas dicen dónde se usan. Los componentes solo consumen semánticas.",
+      "kpis": [
+        {
+          "value": "382",
+          "label": "variables primitivas"
+        },
+        {
+          "value": "858",
+          "label": "variables semánticas"
+        },
+        {
+          "value": "75",
+          "label": "component sets de interfaz"
+        },
+        {
+          "value": "3",
+          "label": "marcas"
+        }
+      ],
+      "shared": "Solo 332 de las 858 semánticas cambian entre marcas. Las otras 526 se comparten."
+    },
+    "demo": {
+      "hint": "Elige una marca y mira cómo cambia el mismo componente.",
+      "tabsLabel": "Marca",
+      "flag": "Nuevo",
+      "model": "Modelo",
+      "token": "Variable semántica",
+      "primitive": "Primitiva",
+      "sharedTag": "Compartida",
+      "note": "Ejemplo simplificado con valores reales del sistema. El nombre y el precio son de muestra."
+    },
+    "claude": {
+      "title": "Claude en el sistema",
+      "lead": "Documentación que también leen los agentes",
+      "body": "Integré a Claude como agente de trabajo del sistema. Participa en cuatro tareas:",
+      "tasks": [
+        {
+          "title": "Auditorías",
+          "description": "Revisa componentes, variables y contraste para encontrar inconsistencias."
+        },
+        {
+          "title": "Documentación",
+          "description": "Convierte las descripciones de Figma en guías de uso, propiedades, tokens y accesibilidad."
+        },
+        {
+          "title": "design.md",
+          "description": "Reúne las reglas del sistema en un formato que cualquier agente puede leer."
+        },
+        {
+          "title": "Design system en Claude",
+          "description": "Cualquier equipo pide una interfaz y la recibe con los componentes, tokens y tono de su marca."
+        }
+      ],
+      "guides": "Hoy hay más de 90 componentes con guía propia. Este es un fragmento de la de Button:",
+      "voiceTitle": "También escribe como la marca",
+      "voice": "El design system en Claude está conectado a Topito Writer, nuestro asistente de copy. Por eso una pantalla nueva sale con los componentes correctos y también con la voz de su marca: Ben & Frank dice “Templos” y Bombavista dice “tiendas”."
+    },
+    "delivery": {
+      "title": "La entrega",
+      "lead": "De Figma a producción, y a los demás equipos",
+      "tabs": {
+        "code": "Desarrollo",
+        "teams": "Otros equipos"
+      },
+      "flows": {
+        "code": [
+          {
+            "label": "Figma",
+            "description": "Las variables y los componentes se definen en Figma."
+          },
+          {
+            "label": "Tokens y guías",
+            "description": "Las definiciones se convierten en tokens y guías."
+          },
+          {
+            "label": "React",
+            "description": "Frontend las traduce directo a componentes de React."
+          },
+          {
+            "label": "Storybook",
+            "description": "Los componentes se publican en una librería de Storybook."
+          }
+        ],
+        "teams": [
+          {
+            "label": "Figma",
+            "description": "Las variables y los componentes se definen en Figma."
+          },
+          {
+            "label": "Archivos MD",
+            "description": "Las reglas y guías quedan en archivos MD y en el design system en Claude."
+          },
+          {
+            "label": "Propuesta",
+            "description": "PMs y BI los usan para crear interfaces con su marca desde el inicio."
+          },
+          {
+            "label": "Aprobación",
+            "description": "La propuesta llega alineada, así que se aprueba en menos de un día (estimado)."
+          }
+        ]
+      },
+      "ready": "Lo que en Figma está marcado como listo para desarrollo ya está construido."
+    },
+    "result": {
+      "title": "El resultado",
+      "before": {
+        "label": "Antes",
+        "value": "1 a 2 semanas"
+      },
+      "after": {
+        "label": "Ahora",
+        "value": "Menos de 1 día"
+      },
+      "caption": "Tiempo estimado para que una propuesta de otro equipo quede aprobada.",
+      "teams": [
+        {
+          "title": "BI",
+          "description": "Antes simulaba la interfaz. Ahora sus herramientas nacen con la marca, como las de recomendación de micas, parámetros de producción de lentes e historial de usuarios."
+        },
+        {
+          "title": "Foundational Services",
+          "description": "Ha creado sistemas internos completos con la marca, como la administración de empleados y el control de plataformas de RRHH."
+        },
+        {
+          "title": "Customer Journey",
+          "description": "Hace propuestas rápidas que ya influyeron en el sitio web, el punto de venta y sistemas internos."
+        }
+      ]
+    },
+    "part": {
+      "title": "Mi participación",
+      "value": "90%",
+      "label": "del trabajo base (aprox.)",
+      "body": [
+        "Lo hice para Ben & Frank y Bombavista: estructura de variables y tokens, definición de componentes, estructura atómica, propiedades inteligentes y UI base.",
+        "Sobre esa base, una persona senior de mi equipo construyó Galileo. Otra lleva desde septiembre de 2026 la actualización de componentes y las mejoras de UI."
+      ]
+    }
+  },
   "glue": {
     "summary": {
       "title": "GLUE y DesignOps",
-      "dateRange": "feb 2023 - actualidad",
+      "dateRange": "feb 2023 - sep 2025",
       "description": "Como parte de la evolución y mejora constante del sistema de diseño en Liverpool, se decidió integrar herramientas de automatización de tareas, adoptar nuevas tecnologías, como las variables en Figma, y optimizar los procesos de auditoría y administración del sistema.",
       "role": [
         "Ingeniero de tokens",
@@ -114,8 +303,8 @@
         "label": "Automatización"
       },
       "future": {
-        "id": "futuros-pasos",
-        "label": "Futuros pasos"
+        "id": "lo-que-siguio",
+        "label": "Lo que siguió"
       }
     },
     "context": {
@@ -142,24 +331,24 @@
           "description": "Comienza una documentación detallada de los componentes, mientras un equipo interno de UX asume el mantenimiento del sistema y se difunden los logros de GLUE."
         },
         "stage4": {
-          "step": "Etapa 4 (Actualidad)",
+          "step": "Etapa 4",
           "title": "Design Ops e ingeniería",
           "description": "Se implementa la tokenización del sistema, mejorando la comunicación con desarrollo y automatizando procesos de diseño para optimizar tareas y eficiencia."
         }
       },
-      "participationIntro": "Mi participación en GLUE se centra en cuatro áreas clave:",
+      "participationIntro": "Mi participación en GLUE se centró en tres áreas clave:",
       "bullets": [
         {
           "title": "1. Tecnologías adoptadas.",
-          "description": "Busco desarrollar e integrar herramientas tecnológicas en el entorno de trabajo, con el objetivo de optimizar los flujos de trabajo, proporcionar recursos de diseño innovadores para los UXers y modernizar la administración y los procesos de diseño."
+          "description": "Busqué desarrollar e integrar herramientas tecnológicas en el entorno de trabajo, con el objetivo de optimizar los flujos de trabajo, proporcionar recursos de diseño innovadores para los UXers y modernizar la administración y los procesos de diseño."
         },
         {
           "title": "2. Mejora de insumos.",
-          "description": "A través de auditorías y la definición de estándares de calidad en los procesos de diseño, trabajo para fortalecer la gobernabilidad del sistema de diseño, facilitando su uso."
+          "description": "A través de auditorías y la definición de estándares de calidad en los procesos de diseño, trabajé para fortalecer la gobernabilidad del sistema de diseño, facilitando su uso."
         },
         {
           "title": "3. Automatización de procesos.",
-          "description": "Analizo y detecto procesos susceptibles de automatización con el fin de mejorar el rendimiento general y la eficiencia operativa."
+          "description": "Analicé y detecté procesos susceptibles de automatización con el fin de mejorar el rendimiento general y la eficiencia operativa."
         }
       ],
       "goToAlt": "Ir a ({{title}})"
@@ -181,7 +370,7 @@
         }
       },
       "release": {
-        "dateRange": "feb 2025 - actualidad",
+        "dateRange": "feb 2025 - sep 2025",
         "brandsAdded": {
           "title": "Marcas agregadas",
           "value": "+13 marcas",
@@ -208,7 +397,7 @@
           "desc": "(Basados en rem y normalizados para alta legibilidad)"
         }
       },
-      "improvementsIntro": "Desde el momento de implementación hasta el día de hoy se pudieron medir las siguientes mejoras:",
+      "improvementsIntro": "Con el cambio a variables se pudieron medir las siguientes mejoras:",
       "styleLib": {
         "label": "Librería basada en estilos",
         "designAtoms": {
@@ -251,72 +440,11 @@
       "intro": "Dentro de los procesos de HandOff de los proyectos se mejoraron diferentes dolencias que tenían equipos como Desarrollo y Business Analyst, lo que provocó una serie de trabajos para la atención a estos problemas:",
       "fonts": {
         "subtitle": "· Conglomeración y cuidado de tipografías",
-        "intro": "Se decidió crear un repositorio donde se conglomeraran todas las tipografías que son utilizadas a lo largo del e-commerce, herramientas internas y otros sitios pertenecientes a Liverpool. Este repositorio se generó en Drive y se construyó bajo las necesidades particulares del equipo de UX y los desarrolladores Front-End. Se generó una nomenclatura que sirviera para ambos equipos y se terminó por documentar la misma dentro de la librería de variables de Figma.",
-        "driveLabel": "Drive",
-        "files": [
-          "Tipografías",
-          "FontFamily-Marca1,MarcaN",
-          "FontFamily-FontWeight.otf"
-        ]
+        "intro": "Reunimos en un solo repositorio de Drive las tipografías del e-commerce, las herramientas internas y otros sitios de Liverpool. La nomenclatura servía tanto a UX como a Front-End y quedó documentada en la librería de variables de Figma."
       },
       "structure": {
         "subtitle": "· Estructura de documentos en Figma",
-        "intro": "Producto de una serie de acercamientos, pláticas y encuestas con equipos que consultan los documentos de Figma como parte de su flujo de trabajo, entre los que se incluyen Frontend devs, Business Analysts, Negocio y QA, se generó una estructura dentro de los documentos de Figma que funcionaba para acomodar de forma correcta y en orden de prioridad aquellas páginas que lo requirieran. Así se terminó por crear una estructura que comprende los siguientes puntos.",
-        "points": [
-          "Adición de emojis para mejorar la identificación de páginas",
-          "Agrupación de páginas por semántica parecida",
-          "Creación de tres tipos diferentes de documentos: proyectos UX, research y herramientas internas"
-        ],
-        "projects": {
-          "ux": {
-            "title": "Proyecto UX",
-            "bullets": [
-              "🖼️ Cover",
-              "🖍️ Ui / Ready for BA + DEV",
-              "📲 App",
-              "🖥️ Desktop",
-              "💊 Tablet",
-              "📱 Mobile",
-              "---",
-              "🤖 Prototype",
-              "---",
-              "📕 Historial de versiones",
-              "🔎 Business + Research",
-              "🧠 UX",
-              "---",
-              "🏝 Sandbox",
-              "🛠 Local Components + Tools"
-            ]
-          },
-          "internal": {
-            "title": "Proyecto Interno",
-            "bullets": [
-              "🖼️ Cover",
-              "🏬 Business",
-              "🏝 Sandbox",
-              "🧠 Brainstorming",
-              "🗺️ Sitemap",
-              "📕 Historial de versiones",
-              "Benchmark",
-              "Interviews",
-              "👁️ Visuales",
-              "🛠 Local Components + Tools"
-            ]
-          },
-          "research": {
-            "title": "Research",
-            "bullets": [
-              "🖼️ Cover",
-              "🤖 Prototype",
-              "---",
-              "📕 Historial de versiones",
-              "🧠 UX",
-              "---",
-              "🏝 Sandbox",
-              "🛠 Local Components + Tools"
-            ]
-          }
-        }
+        "intro": "A partir de pláticas y encuestas con Frontend, Business Analysts, Negocio y QA, definimos una estructura de páginas para los archivos de Figma, con tres tipos de documento: proyectos UX, research y herramientas internas."
       }
     },
     "automa": {
@@ -399,96 +527,9 @@
       }
     },
     "future": {
-      "title": "Futuros pasos",
-      "intro": "Conforme GLUE sigue madurando, la siguiente etapa se enfoca en cerrar la brecha entre diseño y desarrollo: entregar tokens y componentes en formatos que los equipos de front-end puedan consumir directamente, y reducir el trabajo manual que todavía toma hacer el hand-off de un proyecto hacia ellos.",
-      "toolsLabel": "· Herramientas de diseño",
-      "toolsIntro": "Se tiene en puerta la creación de al menos 4 plugins más que atenderán otras necesidades del proceso de diseño. También se plantea mejorar los que ya se tienen. De estas herramientas ya en desarrollo se tienen las siguientes.",
-      "steps": {
-        "superapp": {
-          "title": [
-            "SUPER",
-            "APP"
-          ],
-          "tag": "nuevo",
-          "description": "App pensada para la agrupación completa de todos los sub-plugins involucrados en el proceso de diseño"
-        },
-        "bolito": {
-          "title": [
-            "BOLITO",
-            "WRITER"
-          ],
-          "tag": "nuevo",
-          "description": "Implementación de un LLM (Llama) como asistente de copy writing, voz y tono, redacción y más"
-        },
-        "audit": {
-          "title": [
-            "AUDIT",
-            "ASSISTANT"
-          ],
-          "tag": "nuevo",
-          "description": "Asistente de auditorías automático para componentes, tokens e instancias"
-        },
-        "ecommerce": {
-          "title": [
-            "E-COMMERCE",
-            "FILLER"
-          ],
-          "tag": "mejora",
-          "description": "Mejora del PDP filler integrando PDP y otros espacios del e-commerce"
-        }
-      },
-      "handoffLabel": "· Procesos de hand-off",
-      "handoffIntro": "De cara a procesos de entrega y distribución de frameworks de diseño, más la integración de otros equipos de diseño como marketing, branding y otros, se ha optado por la investigación de métodos de tokenización y distribución de bibliotecas de diferentes formas a los equipos.",
-      "handoffFlows": {
-        "tabs": {
-          "distribution": "Distribución",
-          "extension": "Extensión"
-        },
-        "distribution": {
-          "steps": [
-            {
-              "label": "Tokens de diseño",
-              "description": "Los tokens y variables de diseño se definen y mantienen directamente en Figma."
-            },
-            {
-              "label": "Extracción y generación de JSON",
-              "description": "Un script obtiene las variables de Figma y genera los documentos JSON con los tokens."
-            },
-            {
-              "label": "Ingesta por CLI",
-              "description": "Se ejecutan comandos de CLI sobre esos JSON para activar el pipeline de procesamiento de tokens."
-            },
-            {
-              "label": "Almacenamiento y versión",
-              "description": "Los tokens procesados se suben, versionan y distribuyen a través de un repositorio."
-            },
-            {
-              "label": "Decodificación y aplicación",
-              "description": "Cada sistema de diseño decodifica los tokens distribuidos y los aplica como estilos reales."
-            }
-          ]
-        },
-        "extension": {
-          "steps": [
-            {
-              "label": "Extender el pipeline",
-              "description": "Cuando hay que dar de alta un nuevo sistema de diseño, se extiende la funcionalidad del pipeline de CLI para soportarlo."
-            },
-            {
-              "label": "Traducción de JSON",
-              "description": "Los JSON de tokens se traducen al formato que espera el nuevo sistema de diseño."
-            },
-            {
-              "label": "Ingesta de estilos",
-              "description": "Los estilos traducidos se integran de vuelta al repositorio compartido."
-            },
-            {
-              "label": "Vuelta a Distribución",
-              "description": "Desde aquí, el nuevo sistema de diseño se integra al flujo de Distribución y recibe actualizaciones como todos los demás."
-            }
-          ]
-        }
-      }
+      "title": "Lo que siguió",
+      "body": "Dejé Liverpool en septiembre de 2025. Varias ideas que quedaron planteadas en GLUE, como distribuir tokens a desarrollo y sumar IA al proceso, las retomé después en IO.",
+      "cta": "Ver el caso de IO"
     }
   },
   "hubbub": {
@@ -1411,6 +1452,10 @@
     "about": {
       "title": "Sobre mí | Saúl Hernández",
       "description": "Conoce a Saúl Hernández más allá del diseño: música, deportes, videojuegos, manga y comida."
+    },
+    "io": {
+      "title": "IO, un sistema para tres marcas | Caso de estudio",
+      "description": "Sistema de diseño multimarca para Ben & Frank, Bombavista y Galileo, con reglas que usan diseñadores, desarrolladores y agentes de IA."
     },
     "glue": {
       "title": "GLUE y DesignOps | Caso de estudio",

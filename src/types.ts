@@ -123,7 +123,7 @@ export interface WorkModel {
 export interface TrabajoItem {
 	slug: string;
 	cover: string;
-	covergif: string;
+	covergif?: string;
 	/** Modelo 3D (.glb) que reemplaza a la imagen y al video en la tarjeta. */
 	model?: WorkModel;
 	logo: string[];

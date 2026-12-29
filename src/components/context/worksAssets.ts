@@ -7,6 +7,9 @@
 //
 // La llave es `slug`, la misma que usa cada entrada de works.json.
 
+import IO from "../../assets/imgs/home/IO.webp";
+import IOmodel from "../../assets/3d/IO.glb";
+
 import GLUE from "../../assets/imgs/home/GLUE.webp";
 import GLUEgif from "../../assets/imgs/gifs/GLUE.mp4";
 import GLUEmodel from "../../assets/3d/GLUE.glb";
@@ -31,6 +34,7 @@ import GOOK from "../../assets/imgs/home/GOOK.webp";
 import GOOKgif from "../../assets/imgs/gifs/GOOK.mp4";
 import GOOKmodel from "../../assets/3d/GOOK.glb";
 
+import galileo from "../../assets/imgs/home/galileo.svg";
 import liver from "../../assets/imgs/home/liverpool.svg";
 import uam from "../../assets/imgs/home/uma.svg";
 import marsoft from "../../assets/imgs/home/marsoft.svg";
@@ -40,13 +44,26 @@ import type { WorkModel } from "../../types";
 
 export interface WorkAssetEntry {
 	cover: string;
-	covergif: string;
+	/** Video de la tarjeta; solo hace falta si no hay modelo 3D. */
+	covergif?: string;
 	model?: WorkModel;
 	logos: string[];
 }
 
 /** Media por `work.slug` (ver public/data/works.json). */
 export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
+	io: {
+		cover: IO,
+		model: {
+			src: IOmodel,
+			background: "#4a4690",
+			textured: true,
+			ambient: 0.5,
+			solid: true,
+			view: { spin: 1.45, tilt: 0.3 },
+		},
+		logos: [galileo],
+	},
 	glue: {
 		cover: GLUE,
 		covergif: GLUEgif,
