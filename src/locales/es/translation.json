@@ -644,6 +644,15 @@
     "context": {
       "title": "El contexto",
       "intro": "Una campaña de lentes no es una pieza: son anuncios, correos, redes, pantallas y material de tienda, para dos marcas y tres países. Cada una empieza con un pedido y termina en una entrega que alguien tiene que revisar.",
+      "campaign": {
+        "caption": "La campaña de Navidad en web, para las dos marcas y en dos formatos.",
+        "alts": [
+          "Banner navideño de Ben & Frank para escritorio: seis armazones sobre una mesa azul y la frase «Para quienes siguen sin regalo y quieren lucirse»",
+          "El mismo banner de Ben & Frank para celular, con los armazones arriba y el texto abajo",
+          "Banner navideño de Bombavista para escritorio: cinco armazones sobre fondo turquesa y la frase «La navidad se ve con bombavista»",
+          "El mismo banner de Bombavista para celular, con el texto arriba y los armazones abajo"
+        ]
+      },
       "brands": {
         "value": "2 marcas",
         "desc": "Ben & Frank y Bombavista"
@@ -761,6 +770,7 @@
       "magnets": {
         "title": "Creador de imanes",
         "body": "Cada par de lentes en tienda lleva un imán con su modelo y su precio, y cambia según el país. El plugin lee la hoja de precios, genera los imanes, los acomoda en hojas A4 y entrega un PDF listo para imprenta. Si encuentra un precio en ceros o un modelo repetido, avisa.",
+        "shotAlt": "Ventana del plugin Creador de imanes: archivo de ópticos cargado, elección de país, previo del imán, medidas de la hoja A4 y dos avisos, uno por un precio en ceros y otro por un modelo repetido",
         "tabsLabel": "País",
         "tabs": {
           "mx": "México",
@@ -782,13 +792,21 @@
       "gif": {
         "title": "FrameToGIF",
         "body": "Convierte frames de Figma en GIF, WebP o video sin salir del archivo. Respeta las transiciones del prototipo, trabaja en lote y ajusta el peso al límite que se le pida.",
+        "framesShotAlt": "Ventana de FrameToGIF con tres frames cargados y las opciones de formato, tiempo por frame y transición",
+        "previewShotAlt": "Ventana de FrameToGIF con la vista previa del GIF, que pesa 972 KB para quedar bajo el límite de 1 MB",
         "frame": "Frame {{number}}",
+        "frameAlts": [
+          "Banner navideño de Ben & Frank",
+          "Banner del test de los Frutilentes de Ben & Frank",
+          "Banner de Bombatoppings de Bombavista"
+        ],
         "alt": "Los tres frames convertidos en una animación",
         "features": [
           "Respeta las transiciones del prototipo",
           "Exporta por lotes",
           "Se ajusta al peso que se le pida"
-        ]
+        ],
+        "note": "Banners públicos de benandfrank.com y bombavista.mx."
       }
     },
     "qa": {

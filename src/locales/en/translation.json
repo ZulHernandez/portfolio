@@ -644,6 +644,15 @@
     "context": {
       "title": "Context",
       "intro": "An eyewear campaign is not one piece: it is ads, emails, social, screens and store material, for two brands and three countries. Each one starts with a request and ends in a delivery someone has to review.",
+      "campaign": {
+        "caption": "The holiday campaign on the web, for both brands and in two formats.",
+        "alts": [
+          "Ben & Frank holiday banner for desktop: six frames on a blue table and a line in Spanish for those still without a gift",
+          "The same Ben & Frank banner for phones, with the frames on top and the text below",
+          "Bombavista holiday banner for desktop: five frames on a turquoise background and the line “La navidad se ve con bombavista”",
+          "The same Bombavista banner for phones, with the text on top and the frames below"
+        ]
+      },
       "brands": {
         "value": "2 brands",
         "desc": "Ben & Frank and Bombavista"
@@ -761,6 +770,7 @@
       "magnets": {
         "title": "Magnet maker",
         "body": "Every pair of glasses in store has a magnet with its model and price, and it changes by country. The plugin reads the price sheet, generates the magnets, lays them out on A4 sheets and delivers a print-ready PDF. If it finds a zero price or a repeated model, it says so.",
+        "shotAlt": "Magnet maker plugin window: optical file loaded, country choice, magnet preview, A4 sheet measurements and two warnings, one for a zero price and one for a repeated model",
         "tabsLabel": "Country",
         "tabs": {
           "mx": "Mexico",
@@ -782,13 +792,21 @@
       "gif": {
         "title": "FrameToGIF",
         "body": "Turns Figma frames into GIF, WebP or video without leaving the file. It keeps the prototype’s transitions, works in batches and adjusts the weight to the limit you set.",
+        "framesShotAlt": "FrameToGIF window with three frames loaded and the options for format, time per frame and transition",
+        "previewShotAlt": "FrameToGIF window with the GIF preview, which weighs 972 KB to stay under the 1 MB limit",
         "frame": "Frame {{number}}",
+        "frameAlts": [
+          "Ben & Frank holiday banner",
+          "Banner for Ben & Frank’s Frutilentes quiz",
+          "Bombavista’s Bombatoppings banner"
+        ],
         "alt": "The three frames turned into an animation",
         "features": [
           "Keeps the prototype’s transitions",
           "Exports in batches",
           "Fits the weight you ask for"
-        ]
+        ],
+        "note": "Public banners from benandfrank.com and bombavista.mx."
       }
     },
     "qa": {

@@ -26,6 +26,40 @@ $qa-green: #3fae5a;
     max-width: 24rem;
 }
 
+// Los cuatro banners tienen la misma altura: cada uno crece según su proporción.
+.arte-campaign {
+    @include fnFlex(column, center, stretch, 1.4rem);
+    width: 100%;
+    margin: 0;
+    > div {
+        @include fnFlex(row, center, stretch, 1.6rem);
+        img {
+            flex: 1 1 0;
+            min-width: 0;
+            height: auto;
+            border-radius: 1rem;
+        }
+        @include mobile {
+            justify-content: flex-start;
+            gap: 10px;
+            overflow-x: auto;
+            img {
+                flex: none;
+                width: auto;
+                height: 240px;
+                border-radius: 8px;
+                // Primero los de celular: caben enteros y dejan ver que la tira sigue.
+                &:nth-child(even) {
+                    order: -1;
+                }
+            }
+        }
+    }
+    figcaption {
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+    }
+}
+
 // Pedir bien
 .arte-request {
     @include fnFlex(row, center, center, 3rem);
@@ -247,7 +281,94 @@ $qa-green: #3fae5a;
 .arte-plugin-title {
     @include fnFont("Raleway-Bold", 3.6rem, none, $red-800);
     width: 100%;
+    margin: 0;
+}
+
+.arte-plugin {
+    @include fnFlex(row, space-between, center, 6rem);
+    width: 100%;
     margin-top: 2rem;
+    &.is-reversed {
+        flex-direction: row-reverse;
+        gap: 4rem;
+    }
+    &__text {
+        @include fnFlex(column, center, flex-start, 3rem);
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    &__windows {
+        @include fnFlex(row, center, flex-start, 2rem);
+        flex: none;
+        // La segunda ventana baja un poco, como si flotaran sobre el lienzo.
+        .arte-window {
+            width: 320px;
+            &:last-child {
+                margin-top: 5rem;
+            }
+        }
+    }
+    @include breakpoint(1023px) {
+        &,
+        &.is-reversed {
+            flex-direction: column;
+            gap: 4rem;
+        }
+        &__text {
+            flex: none;
+            width: 100%;
+        }
+    }
+    // En celular basta la ventana con la vista previa.
+    @include breakpoint(720px) {
+        &__windows {
+            width: 100%;
+            .arte-window {
+                width: 380px;
+                &:first-child {
+                    display: none;
+                }
+                &:last-child {
+                    margin-top: 0;
+                }
+            }
+        }
+    }
+}
+
+.arte-window {
+    flex: none;
+    box-sizing: border-box;
+    width: 380px;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: $shade-0;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 1.6rem 4.8rem rgba(0, 0, 0, 0.22);
+    p {
+        @include fnFlex(row, space-between, center, 12px);
+        margin: 0;
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    b {
+        font: 600 13px/1.4 "Hanken Grotesk", sans-serif;
+        color: #1e1e1e;
+    }
+    svg {
+        width: 12px;
+        fill: none;
+        stroke: #1e1e1e;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
 }
 
 .arte-flow {
@@ -408,6 +529,11 @@ $qa-green: #3fae5a;
         flex: 1 1 0;
         min-width: 0;
         margin: 0;
+        > img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+        }
     }
     figcaption {
         @include fnFlex(row, flex-start, center, 0.8rem);
@@ -441,18 +567,17 @@ $qa-green: #3fae5a;
             border-radius: 1.6rem;
             box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
         }
-        .arte-frame {
+        > div img {
             position: absolute;
             inset: 0;
-            border-radius: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             animation: arte-gif 4.5s infinite;
             @for $i from 1 through 3 {
                 &:nth-child(#{$i}) {
                     animation-delay: #{($i - 1) * 1.5 - 4.5}s;
                 }
-            }
-            strong {
-                font-size: max(3.6rem, 26px);
             }
             @media (prefers-reduced-motion: reduce) {
                 animation: none;
@@ -486,33 +611,12 @@ $qa-green: #3fae5a;
     }
 }
 
-.arte-frame {
-    @include fnFlex(column, center, center, 1rem);
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: 1rem;
-    strong {
-        font: 500 max(2.4rem, 14px) / 1.1 "Hanken Grotesk", sans-serif;
-        color: #202020;
-    }
-    img {
-        width: 92%;
-        mix-blend-mode: multiply;
-    }
-}
-
 .arte-features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
+    @include fnFlex(column, flex-start, stretch, 1.6rem);
     width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
-    @include mobile {
-        grid-template-columns: 1fr;
-        gap: 1.6rem;
-    }
     li {
         @include fnFlex(row, flex-start, center, 1.4rem);
         color: $red-800;
