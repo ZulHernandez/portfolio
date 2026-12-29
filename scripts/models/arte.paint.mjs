@@ -1,5 +1,5 @@
 // Colores del monitor de Arte y automatización y la imagen de su pantalla: una
-// paleta de pintura low-poly con su pincel, como en la portada de un juego de los 90.
+// paleta de pintura low-poly con su pincel, sobre un fondo neutro.
 // `npm run model` busca este archivo por el nombre del modelo.
 //
 // Milímetros: la pantalla ve hacia -X, Y = arriba y Z = a lo ancho (derecha de quien mira).
@@ -40,22 +40,6 @@ const HEIGHT = 96;
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const shade = (color, by) => color.map((n) => Math.min(1, Math.max(0, n * by)));
 
-const LETTERS = {
-	A: ["0110", "1001", "1111", "1001", "1001"],
-	E: ["1111", "1000", "1110", "1000", "1111"],
-	P: ["1110", "1001", "1110", "1000", "1000"],
-	R: ["1110", "1001", "1110", "1010", "1001"],
-	S: ["0111", "1000", "0110", "0001", "1110"],
-	T: ["1111", "0110", "0110", "0110", "0110"],
-};
-// Letra encendida en ese pixel: índice de la letra o -1.
-const letterAt = (text, x, y, size) => {
-	const [column, row] = [Math.floor(x / size), Math.floor(y / size)];
-	const index = Math.floor(column / 5);
-	if (x < 0 || y < 0 || row > 4 || index >= text.length || column % 5 > 3) return -1;
-	return LETTERS[text[index]][row][column % 5] === "1" ? index : -1;
-};
-
 // Contorno de pocos lados, para que la paleta se vea facetada.
 const polygon = (sides, cx, cy, rx, ry, turn = 0) =>
 	Array.from({ length: sides }, (_, i) => {
@@ -88,7 +72,7 @@ const PAINTS = [
 ].map(([color, x, y]) => ({ color: rgb(color), x, y, shape: polygon(7, x, y, 6.6, 5.8, x) }));
 
 const WOOD = rgb("#d98a45");
-const START = ["#ffcf3a", "#3f8bff", "#ff6fb5", "#52d04e", "#ff7a2e"].map(rgb);
+const BACKDROP = [0.86, 0.86, 0.86];
 
 // Pincel en diagonal: `along` va del mango a la punta.
 const brush = (x, y) => {
@@ -105,22 +89,10 @@ const brush = (x, y) => {
 	return shade(color, across > width * 0.2 ? 1.25 : 0.8);
 };
 
-// «PRESS START» abajo a la izquierda, cada letra de un color.
-const pressStart = (x, y) => {
-	const top = letterAt("PRESS", x - 7, y - 68, 2);
-	if (top >= 0) return START[top];
-	const bottom = letterAt("START", x - 7, y - 80, 2);
-	return bottom >= 0 ? START[(bottom + 3) % START.length] : null;
-};
-
-const ZOOM = 1.22;
+const ZOOM = 1.3;
 
 const picture = (px, py) => {
-	const letter = pressStart(px, py);
-	if (letter) return letter;
-	// Sombra que separa las letras del fondo.
-	if (pressStart(px - 1, py - 1) || pressStart(px + 1, py)) return [0.05, 0.03, 0.2];
-	const [x, y] = [(px - 73) / ZOOM + 71, (py - 46) / ZOOM + 46];
+	const [x, y] = [(px - 64) / ZOOM + 71, (py - 48) / ZOOM + 48];
 
 	const stick = brush(x, y);
 	if (stick) return stick;
@@ -140,11 +112,7 @@ const picture = (px, py) => {
 	const solid = (dx, dy) => inside(BOARD, x - dx, y - dy) && !inside(HOLE, x - dx, y - dy);
 	if (solid(1.5, 4) || solid(0.7, 2)) return shade(WOOD, 0.5);
 
-	// Fondo azul en mosaico, con la palabra ARTE repetida.
-	const [tx, ty] = [px % 32, py % 24];
-	const glow = 1 - Math.hypot((tx - 16) / 22, (ty - 12) / 17);
-	if (letterAt("ARTE", tx - 4, ty - 7, 1.25) >= 0) return shade(rgb("#2f7bff"), 0.75 + glow * 0.45);
-	return shade(rgb("#2a1ed0"), 0.35 + Math.max(0, glow) * 0.75);
+	return BACKDROP;
 };
 
 /** Cuánto se aclara (> 1) u oscurece (< 1) el color, o el color de la pantalla. */
