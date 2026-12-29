@@ -136,7 +136,7 @@ const CoFlow = () => {
 							aria-current={step == index}
 							data-active={step == index}
 							style={{
-								filter: step == index ? "opacity(1)" : "opacity(0.25)",
+								filter: step == index ? "opacity(1)" : "opacity(0.5)",
 								background: "none",
 								border: "none",
 							}}
@@ -214,7 +214,7 @@ const CoFlow = () => {
 				<div className="flow-description-content">
 					<div
 						className="flow-schema"
-						style={{ justifyContent: "flex-start", width: "80%" }}
+						style={{ justifyContent: "safe center" }}
 					>
 						{flujoPruebas[flow].steps.map((prueba, index) => (
 							<Fragment key={index}>
@@ -228,7 +228,7 @@ const CoFlow = () => {
 					</div>
 				</div>
 			</div>
-			<center style={{ width: "90%" }}>
+			<center style={{ width: "100%" }}>
 				{flujoPruebas[flow].favorite && (
 					<p className="flow-favorite">
 						<CoIcon name="favorite" size="max(2rem, 16px)" />

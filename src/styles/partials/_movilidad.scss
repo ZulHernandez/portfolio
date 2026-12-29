@@ -11,13 +11,13 @@
 #context {
     .context-data {
         width: 100%;
-        @include fnFlex(row, space-between, center, 5rem);
+        @include fnFlex(row, space-evenly, center, 5rem);
         @include mobile {
             @include fnFlex(column, center, center, 3rem);
         }
         &__uno {
             @include fnFlex(row, flex-start, center, 3rem);
-            flex: 1 1 0;
+            flex: 0 1 auto;
             min-width: 0;
             @include mobile {
                 flex: none;
@@ -50,16 +50,14 @@
                 height: 10rem;
             }
             &-pistolas {
-                @include fnFlex(row, flex-start, center, 1.5rem);
-                padding: 0px;
-                margin: 0px;
-                flex-wrap: wrap;
-                width: 15rem;
+                display: grid;
+                grid-template-columns: repeat(3, 4.5rem);
+                gap: 2rem 2.5rem;
+                justify-content: center;
                 img {
-                    width: 4rem;
-                }
-                span {
-                    width: 15rem;
+                    width: 4.5rem;
+                    height: 4.5rem;
+                    object-fit: contain;
                 }
             }
             #brandColab {

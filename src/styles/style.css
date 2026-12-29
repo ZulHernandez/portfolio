@@ -4499,7 +4499,7 @@ footer img {
   width: 100%;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: space-evenly;
   align-items: center;
   gap: 5rem;
 }
@@ -4520,7 +4520,7 @@ footer img {
   justify-content: flex-start;
   align-items: center;
   gap: 3rem;
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-width: 0;
 }
 @media (max-width: 860px) {
@@ -4583,23 +4583,17 @@ footer img {
 }
 #contexto .context-data__dos-pistolas,
 #context .context-data__dos-pistolas {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0px;
-  margin: 0px;
-  flex-wrap: wrap;
-  width: 15rem;
+  display: grid;
+  grid-template-columns: repeat(3, 4.5rem);
+  gap: 2rem 2.5rem;
+  justify-content: center;
 }
 #contexto .context-data__dos-pistolas img,
 #context .context-data__dos-pistolas img {
-  width: 4rem;
-}
-#contexto .context-data__dos-pistolas span,
-#context .context-data__dos-pistolas span {
-  width: 15rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 #contexto .context-data__dos #brandColab,
 #context .context-data__dos #brandColab {
