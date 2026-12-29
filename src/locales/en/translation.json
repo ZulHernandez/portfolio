@@ -1,4 +1,7 @@
 {
+  "console": {
+    "greeting": "Peeking under the hood? Come on in, all the code is here:"
+  },
   "nav": {
     "home": "Home",
     "works": "Works",

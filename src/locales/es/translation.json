@@ -1,4 +1,7 @@
 {
+  "console": {
+    "greeting": "¿Curioseando por aquí? Pásale, todo el código está en:"
+  },
   "nav": {
     "home": "Home",
     "works": "Trabajos",

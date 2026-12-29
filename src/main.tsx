@@ -5,6 +5,9 @@ import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/context/ScrollToTop";
 
 import App from "./App";
+import { printConsoleSignature } from "./utils/consoleSignature";
+
+printConsoleSignature();
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
