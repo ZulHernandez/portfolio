@@ -218,10 +218,8 @@ a {
     -webkit-backdrop-filter: blur(25px);
     backdrop-filter: blur(25px);
     border-radius: 1rem;
-    transition: all 100ms ease-in-out;
     @include mobile {
         @include fnFlex(column, flex-start, center, 0rem);
-        transition: all 1s ease-in-out;
     }
     &__sup {
         @include fnFlex(row, space-between, center, 2rem);

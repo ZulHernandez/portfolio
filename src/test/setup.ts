@@ -44,3 +44,23 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 	if (originalFetch) return originalFetch(input, init);
 	throw new Error(`fetch() sin mockear en tests para: ${url}`);
 }) as typeof fetch;
+
+// jsdom tampoco implementa IntersectionObserver (CoModelViewer, CoLoopVideo).
+// Este nunca reporta elementos visibles, así que no se carga WebGL en pruebas.
+globalThis.IntersectionObserver ??= class {
+	observe() {}
+	unobserve() {}
+	disconnect() {}
+	takeRecords() {
+		return [];
+	}
+} as unknown as typeof IntersectionObserver;
+
+// Ni matchMedia (useIsMobile, CoModelViewer): en pruebas siempre es escritorio.
+window.matchMedia ??= (query: string) =>
+	({
+		matches: false,
+		media: query,
+		addEventListener() {},
+		removeEventListener() {},
+	}) as unknown as MediaQueryList;

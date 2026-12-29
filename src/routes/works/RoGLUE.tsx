@@ -13,7 +13,6 @@ import CoFuture from "../../components/works/glue/CoFuture";
 import CoSeo from "../../components/general/CoSeo";
 import { useTranslation } from "react-i18next";
 
-import fotoGLUE from "../../assets/imgs/gifs/GLUE.mp4";
 import liverpool from "../../assets/imgs/works/companies/liverpool.svg";
 
 const RoGLUE = () => {
@@ -30,7 +29,6 @@ const RoGLUE = () => {
 	}, [location.pathname, setAmplio]);
 
 	const sumario = {
-		foto: fotoGLUE,
 		company: liverpool,
 		title: t("glue.summary.title"),
 		date: t("glue.summary.dateRange"),
@@ -57,7 +55,7 @@ const RoGLUE = () => {
 			<CoNavLeft anclas={anclasGlue} />
 			<div>
 				<CoSumario
-					foto={sumario.foto}
+					slug="glue"
 					company={sumario.company}
 					title={sumario.title}
 					date={sumario.date}

@@ -1,4 +1,3 @@
-// Antes el "800" que separa el layout mobile del desktop estaba repetido
-// como número mágico en CoNav, CoWorkCard y CoWorkList, sin ninguna garantía
-// de que se mantuvieran sincronizados si alguno cambiaba.
-export const MOBILE_BREAKPOINT = 800;
+// Ancho máximo (inclusive) del diseño de celular. Debe ser igual al del mixin
+// `mobile` en styles/partials/_mixins.scss; breakpoints.test.ts lo comprueba.
+export const MOBILE_BREAKPOINT = 860;

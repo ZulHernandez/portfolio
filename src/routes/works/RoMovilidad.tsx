@@ -13,7 +13,6 @@ import CoFlow from "../../components/works/movilidad/CoFlow";
 import CoFuture from "../../components/works/movilidad/CoFuture";
 import CoSeo from "../../components/general/CoSeo";
 
-import fotoMovilidad from "../../assets/imgs/gifs/MOVILIDAD.mp4";
 import liverpool from "../../assets/imgs/works/companies/liverpool.svg";
 
 const RoMovilidad = () => {
@@ -30,7 +29,6 @@ const RoMovilidad = () => {
 	}, [location.pathname, setAmplio]);
 
 	const sumario = {
-		foto: fotoMovilidad,
 		company: liverpool,
 		title: t("movilidad.summary.title"),
 		date: t("movilidad.summary.dateRange"),
@@ -57,7 +55,7 @@ const RoMovilidad = () => {
 			<CoNavLeft anclas={anclasMovilidad} />
 			<div>
 				<CoSumario
-					foto={sumario.foto}
+					slug="movilidad"
 					company={sumario.company}
 					title={sumario.title}
 					date={sumario.date}
