@@ -78,7 +78,7 @@ const PAINTS = [
 ].map(([color, x, y]) => ({ color: rgb(color), x, y, shape: polygon(7, x, y, 6.6, 5.8, x) }));
 
 const WOOD = rgb("#d98a45");
-const BACKDROP = [0.86, 0.86, 0.86];
+const BACKDROP = [0.27, 0.27, 0.27];
 
 // Pincel en diagonal: `along` va del mango a la punta.
 const brush = (x, y) => {
