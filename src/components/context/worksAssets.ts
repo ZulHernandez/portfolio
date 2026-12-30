@@ -32,19 +32,9 @@ import HUBBUB from "../../assets/imgs/home/HUBBUB.webp";
 import HUBBUBgif from "../../assets/imgs/gifs/HUBBUB.mp4";
 import HUBBUBmodel from "../../assets/3d/HUBBUB.glb";
 
-import GALERIA from "../../assets/imgs/home/GALERIA.webp";
-import GALERIAgif from "../../assets/imgs/gifs/GALERIA.mp4";
-import GALERIAmodel from "../../assets/3d/GALERIA.glb";
-
-import GOOK from "../../assets/imgs/home/GOOK.webp";
-import GOOKgif from "../../assets/imgs/gifs/GOOK.mp4";
-import GOOKmodel from "../../assets/3d/GOOK.glb";
-
 import galileo from "../../assets/imgs/home/galileo.svg";
 import liver from "../../assets/imgs/home/liverpool.svg";
 import uam from "../../assets/imgs/home/uma.svg";
-import marsoft from "../../assets/imgs/home/marsoft.svg";
-import gook from "../../assets/imgs/home/gook.svg";
 
 import type { WorkModel } from "../../types";
 
@@ -150,34 +140,5 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			view: { spin: 0.7, tilt: 0.6 },
 		},
 		logos: [uam],
-	},
-	galeria: {
-		cover: GALERIA,
-		covergif: GALERIAgif,
-		model: {
-			src: GALERIAmodel,
-			background: "#b1b9fe",
-			textured: true,
-			ambient: 0.66,
-			solid: true,
-			cutout: true,
-			zoom: 0.84,
-			view: { spin: 0.75, tilt: 0.6 },
-		},
-		logos: [liver],
-	},
-	gook: {
-		cover: GOOK,
-		covergif: GOOKgif,
-		model: {
-			src: GOOKmodel,
-			background: "#c1ffc3",
-			textured: true,
-			ambient: 0.7,
-			solid: true,
-			translucent: { "97D04F": 0.42, F2FFF2: 0.5 },
-			view: { spin: 0.75, tilt: 0.45 },
-		},
-		logos: [marsoft, gook],
 	},
 };

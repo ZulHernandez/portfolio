@@ -209,66 +209,6 @@
    "endDate": null,
    "hasDetail": true,
    "featured": true
-  },
-  {
-   "slug": "galeria",
-   "title": {
-    "en": "A complete image redesign",
-    "es": "Un rediseño completo de imagen"
-   },
-   "description": {
-    "en": "Complete redesign for the Galerias.com site, a chain of shopping centers belonging to El Puerto de Liverpool",
-    "es": "Rediseño completo para el sitio de Galerias.com, cadena de centros comerciales pertenecientes a El Puerto de Liverpool"
-   },
-   "tags": {
-    "en": [
-     "Experience",
-     "Interface",
-     "Research",
-     "Redesign"
-    ],
-    "es": [
-     "Experiencia",
-     "Interfaz",
-     "Investigación",
-     "Rediseño"
-    ]
-   },
-   "company": "El Puerto de Liverpool",
-   "startDate": "2024-03-01",
-   "endDate": "2024-10-01",
-   "hasDetail": false,
-   "featured": false
-  },
-  {
-   "slug": "gook",
-   "title": {
-    "en": "Let's sell and organize glasses",
-    "es": "Vendamos y organicemos lentes"
-   },
-   "description": {
-    "en": "Development of an e-commerce site plus CRM with inventory management for an optical store",
-    "es": "Desarrollo de E-commerce más CRM con administración de inventarios para una tienda de óptica"
-   },
-   "tags": {
-    "en": [
-     "Experience",
-     "Interface",
-     "Research",
-     "E-commerce"
-    ],
-    "es": [
-     "Experiencia",
-     "Interfaz",
-     "Investigación",
-     "E-commerce"
-    ]
-   },
-   "company": "Marsoft × Gook Óptica",
-   "startDate": "2020-08-01",
-   "endDate": "2021-09-01",
-   "hasDetail": false,
-   "featured": false
   }
  ]
 }
