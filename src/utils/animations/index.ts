@@ -33,6 +33,7 @@ export const MODEL_ANIMATIONS = {
 	building: () => import("./building").then(({ createBuilding }) => createBuilding),
 	charging: () => import("./charging").then(({ createCharging }) => createCharging),
 	paying: () => import("./paying").then(({ createPaying }) => createPaying),
+	playing: () => import("./playing").then(({ createPlaying }) => createPlaying),
 } satisfies Record<string, () => Promise<CreateAnimation>>;
 
 export type AnimationName = keyof typeof MODEL_ANIMATIONS;

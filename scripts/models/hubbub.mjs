@@ -13,7 +13,7 @@ import { write3mf } from "./write3mf.mjs";
 
 const OUTPUT = "src/assets/3d/HUBBUB.3mf";
 const UPRIGHT = Math.PI / 2;
-const { pieces, loft, oval, box } = createShapes(place);
+const { pieces, loft, oval, box, part } = createShapes(place);
 
 // Caja de madera: zócalo, cuerpo y tapa en una sola pieza, con patas y columnas.
 const level = (y, half, color) => ({
@@ -44,15 +44,17 @@ for (const x of [-1, 1]) {
 	}
 }
 
-// Disco sobre el plato de metal.
-loft(
-	[
-		oval(14, { x: 0, y: 43, angle: UPRIGHT, tall: 38 }, COLORS.metal),
-		oval(14, { x: 0, y: 46, angle: UPRIGHT, tall: 38 }, COLORS.metal),
-	],
-	[COLORS.metal, COLORS.record]
-);
-box(COLORS.metal, [-1.2, 1.2], [46, 49.5], 1.2);
+// Disco sobre el plato de metal, que giran juntos.
+part("record", () => {
+	loft(
+		[
+			oval(14, { x: 0, y: 43, angle: UPRIGHT, tall: 38 }, COLORS.metal),
+			oval(14, { x: 0, y: 46, angle: UPRIGHT, tall: 38 }, COLORS.metal),
+		],
+		[COLORS.metal, COLORS.record]
+	);
+	box(COLORS.metal, [-1.2, 1.2], [46, 49.5], 1.2);
+});
 
 // Bocina de doble pared: por fuera hasta los pétalos y de regreso por dentro.
 const PETALS = 8;
@@ -66,17 +68,19 @@ const ring = (along, radius, color, wave = 0) => {
 	const dips = oval(PETALS * 2, { ...at(-wave * 0.12), tall: radius - wave }, color).points;
 	return { color, points: tips.map((point, i) => (i % 2 ? dips[i] : point)) };
 };
-loft(
-	[
-		ring(0, 6.5, COLORS.horn),
-		ring(40, 9.5, COLORS.horn),
-		ring(74, 18, COLORS.horn),
-		ring(96, 33, COLORS.horn, 1.4),
-		ring(HORN.length, 58.5, COLORS.bell, 5),
-		ring(95, 31, COLORS.bell, 1.4),
-		ring(72, 15.5, COLORS.bell),
-	],
-	[COLORS.horn, COLORS.throat]
+part("horn", () =>
+	loft(
+		[
+			ring(0, 6.5, COLORS.horn),
+			ring(40, 9.5, COLORS.horn),
+			ring(74, 18, COLORS.horn),
+			ring(96, 33, COLORS.horn, 1.4),
+			ring(HORN.length, 58.5, COLORS.bell, 5),
+			ring(95, 31, COLORS.bell, 1.4),
+			ring(72, 15.5, COLORS.bell),
+		],
+		[COLORS.horn, COLORS.throat]
+	)
 );
 
 // Codo y soporte que sostienen la bocina por detrás. Las piezas se tocan sin
@@ -108,8 +112,10 @@ loft(
 );
 
 // Manivela a un costado.
-box(COLORS.metal, [-1.5, 1.5], [25, 28], 8.85, 47.85);
-box(COLORS.metal, [-1.5, 1.5], [12, 28], 1.3, 58);
-box(COLORS.wood, [-2.2, 2.2], [11, 15.4], 5, 63);
+part("crank", () => {
+	box(COLORS.metal, [-1.5, 1.5], [25, 28], 8.85, 47.85);
+	box(COLORS.metal, [-1.5, 1.5], [12, 28], 1.3, 58);
+	box(COLORS.wood, [-2.2, 2.2], [11, 15.4], 5, 63);
+});
 
 write3mf(OUTPUT, Object.values(COLORS), pieces);

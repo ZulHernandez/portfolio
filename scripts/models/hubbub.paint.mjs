@@ -19,6 +19,9 @@ export const COLORS = {
 /** Bocina: dónde nace, cuánto sube y qué tan larga es. */
 export const HORN = { x: 42, y: 73, rise: (22 * Math.PI) / 180, length: 112 };
 
+/** Ejes del disco y de la manivela, y dónde nace la bocina. */
+export const pivots = { record: [0, 43, 0], crank: [0, 26.5, 58], horn: [HORN.x, HORN.y, 0] };
+
 /** De las medidas del modelo a 3D Builder, donde Z es hacia arriba. */
 export const place = ([x, y, z]) => [x, -z, y];
 
