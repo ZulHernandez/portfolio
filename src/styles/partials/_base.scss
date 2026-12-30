@@ -307,9 +307,9 @@ a {
 }
 
 .nav-left {
-    @include fnFlex(column, space-between, flex-start, 0rem);
-    height: calc(100dvh - 12rem);
-    top: 9rem;
+    @include fnFlex(column, space-between, flex-start, 0.8rem);
+    height: calc(100dvh - 10rem);
+    top: 8rem;
     width: 5rem;
     position: fixed;
     left: 2rem;
@@ -318,13 +318,15 @@ a {
     }
     // Cada punto cede altura si no caben todos; el nombre pasa a otra línea.
     a {
-        flex: 0 1 10rem;
+        display: flex;
+        flex: 0 1 auto;
         min-height: 0;
+        max-height: 10rem;
     }
     span {
         text-decoration: none;
         width: max-content;
-        height: 100%;
+        max-height: 100%;
         text-align: center;
         display: block !important;
         writing-mode: vertical-rl;
@@ -334,6 +336,9 @@ a {
         }
         &.text-normal {
             font-size: max(1.4rem, 12px);
+            @media (max-height: 760px) {
+                font-size: 12px;
+            }
         }
     }
     [aria-current] span {
