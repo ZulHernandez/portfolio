@@ -2521,102 +2521,208 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   gap: 0rem;
 }
 
-.project-card {
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-weight: 400;
+  src: url(../assets/fonts/Outfit/Outfit-Regular.ttf);
+}
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-weight: 600;
+  src: url(../assets/fonts/Outfit/Outfit-SemiBold.ttf);
+}
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-weight: 700;
+  src: url(../assets/fonts/Outfit/Outfit-Bold.ttf);
+}
+@font-face {
+  font-display: swap;
+  font-family: "Outfit";
+  font-weight: 900;
+  src: url(../assets/fonts/Outfit/Outfit-Black.ttf);
+}
+.salud-card {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
-  align-items: stretch;
-  gap: 5rem;
-  background-color: #fff;
-  border-radius: 2rem;
-  padding: 2.5rem;
-  transition: all 0.3s ease-in-out;
-}
-.project-card:hover {
-  box-shadow: 2rem 2rem 4rem #d2d2d2, -2rem -2rem 4rem #fff;
-  transform: scale(1.02);
-}
-@media (max-width: 860px) {
-  .project-card {
-    box-sizing: border-box;
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-}
-.project-card {
+  align-items: center;
+  gap: 6rem;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   box-sizing: border-box;
   width: 100%;
+  padding: 5rem 6rem;
+  border-radius: 2rem;
+  background-color: #fafafa;
+  box-shadow: 0 0 0 1px rgba(51, 51, 51, 0.08), 0 1rem 3rem rgba(51, 51, 51, 0.06);
+  transition: box-shadow 0.3s ease-in-out;
 }
 @media (max-width: 860px) {
-  .project-card {
+  .salud-card {
     flex-direction: column;
-    gap: 3rem;
+    gap: 28px;
+    padding: 32px 20px 28px;
   }
 }
-.project-card:has(a:focus-visible) {
+.salud-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -50%;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px), radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+@media (max-width: 860px) {
+  .salud-card::before {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px), radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px);
+    background-size: 6px 6px;
+    background-position: 0 0, 3px 3px;
+  }
+}
+.salud-card:hover {
+  box-shadow: 0 0 0 1px rgba(51, 51, 51, 0.16), 0 1rem 4rem rgba(51, 51, 51, 0.14);
+}
+.salud-card:has(a:focus-visible) {
   outline: 0.3rem solid #ff2079;
   outline-offset: 0.4rem;
 }
-.project-card__stage {
+.salud-card__drink {
   display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  align-items: flex-end;
-  gap: 0rem;
-  flex: 0 0 58%;
-  align-self: center;
-  min-width: 0;
-  box-sizing: border-box;
-  aspect-ratio: 16/10;
-  padding: 0 4%;
-  border-radius: 1rem;
-  background-image: linear-gradient(transparent 82%, rgba(0, 0, 0, 0.12) 82%);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  mix-blend-mode: multiply;
+  flex: 0 0 30%;
 }
-.project-card__stage img {
+.salud-card__drink svg {
+  width: 100%;
+  max-width: 26rem;
   height: auto;
-  margin-bottom: 7%;
-  transition: transform 0.4s ease-in-out;
+  transition: transform 0.3s ease-in-out;
+}
+.salud-card__drink svg g {
+  mix-blend-mode: multiply;
 }
 @media (max-width: 860px) {
-  .project-card__stage {
+  .salud-card__drink {
     flex: none;
-    width: 100%;
+    gap: 20px;
+  }
+  .salud-card__drink svg {
+    width: 170px;
+    max-width: none;
   }
 }
-.project-card:hover .project-card__stage img:nth-child(2) {
-  transform: translateY(-2%);
+.salud-card:hover .salud-card__drink svg {
+  transform: scale(1.03);
 }
-.project-card__body {
+.salud-card__swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 28px);
+  gap: 14px;
+}
+.salud-card__swatches span {
+  box-sizing: border-box;
+  height: 28px;
+  border: 3px dashed #333333;
+  border-radius: 50%;
+}
+.salud-card__body {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 2rem;
+  gap: 0rem;
   flex: 1;
   min-width: 0;
 }
-.project-card__body h3 {
-  font-family: "Raleway-Bold", sans-serif;
-  font-size: max(3.2rem, 22px);
-  text-decoration: none;
-  color: #4d4d4d;
-}
 @media (max-width: 860px) {
-  .project-card__body h3 {
-    font-size: max(3.84rem, 22px);
+  .salud-card__body {
+    width: 100%;
   }
 }
-.project-card__body a {
-  outline: none;
-  margin-top: 1rem;
+.salud-card__body h3,
+.salud-card__body .salud-card__name,
+.salud-card__body .salud-card__stats {
+  font-family: "Outfit", sans-serif;
+  text-transform: lowercase;
+  color: #333333;
 }
-.project-card__body a::after {
+.salud-card__body h3 {
+  width: 100%;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid #ff3f3f;
+  font-size: 4.6rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  color: #ff3f3f;
+}
+@media (max-width: 860px) {
+  .salud-card__body h3 {
+    font-size: 34px;
+    border-bottom-width: 2px;
+  }
+}
+.salud-card__body .text-normal {
+  margin: 2.4rem 0 2.6rem;
+  color: #333333;
+}
+@media (max-width: 860px) {
+  .salud-card__body .text-normal {
+    margin: 18px 0 20px;
+  }
+}
+.salud-card__body a {
+  outline: none;
+}
+.salud-card__name {
+  margin-top: 0.6rem;
+  font-size: 10.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+@media (max-width: 860px) {
+  .salud-card__name {
+    font-size: 76px;
+  }
+}
+.salud-card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  -moz-column-gap: 3rem;
+       column-gap: 3rem;
+  margin-top: 1rem;
+  font-size: 2.8rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.salud-card__stats b {
+  font-size: 1.85em;
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  .salud-card__stats {
+    -moz-column-gap: 16px;
+         column-gap: 16px;
+    margin-top: 8px;
+    font-size: min(4.3vw, 24px);
+  }
+}
+.salud-card a::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 2rem;
 }
 
 @font-face {
@@ -10483,10 +10589,10 @@ iframe {
 }
 
 @media (max-width: 860px), (pointer: coarse) {
-  .co-btn:not(:where(.work-card *, .project-card *)) {
+  .co-btn:not(:where(.work-card *, .salud-card *)) {
     position: relative;
   }
-  .co-btn:not(:where(.work-card *, .project-card *))::after {
+  .co-btn:not(:where(.work-card *, .salud-card *))::after {
     content: "";
     position: absolute;
     top: max(-1 * 22px, min(0px, (100% - 44px) / 2));

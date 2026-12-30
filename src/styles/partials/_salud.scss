@@ -1,0 +1,183 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Tarjeta de ¡Salud! en Sobre mí, con el estilo de las miniaturas de ese proyecto:
+// papel con puntos, Outfit en minúsculas, rojo y círculos punteados.
+$salud-red: #ff3f3f;
+$salud-ink: #333333;
+
+@each $weight, $file in (400: "Regular", 600: "SemiBold", 700: "Bold", 900: "Black") {
+    @font-face {
+        font-display: swap;
+        font-family: "Outfit";
+        font-weight: $weight;
+        src: url(../assets/fonts/Outfit/Outfit-#{$file}.ttf);
+    }
+}
+
+.salud-card {
+    @include fnFlex(row, flex-start, center, 6rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 5rem 6rem;
+    border-radius: 2rem;
+    background-color: #fafafa;
+    box-shadow:
+        0 0 0 1px rgba($salud-ink, 0.08),
+        0 1rem 3rem rgba($salud-ink, 0.06);
+    transition: box-shadow 0.3s ease-in-out;
+    @include mobile {
+        flex-direction: column;
+        gap: 28px;
+        padding: 32px 20px 28px;
+    }
+    // Dos rejillas de puntos de 8px, desfasadas y giradas 15 grados.
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -50%;
+        background-image:
+            radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px),
+            radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px);
+        background-size: 8px 8px;
+        background-position:
+            0 0,
+            4px 4px;
+        transform: rotate(15deg);
+        pointer-events: none;
+        // Más finos en celular, igual que en ¡Salud!
+        @include mobile {
+            background-image:
+                radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px),
+                radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px);
+            background-size: 6px 6px;
+            background-position:
+                0 0,
+                3px 3px;
+        }
+    }
+    &:hover {
+        box-shadow:
+            0 0 0 1px rgba($salud-ink, 0.16),
+            0 1rem 4rem rgba($salud-ink, 0.14);
+    }
+    &:has(a:focus-visible) {
+        outline: 0.3rem solid $red-800;
+        outline-offset: 0.4rem;
+    }
+    &__drink {
+        @include fnFlex(column, center, center, 3rem);
+        // Los puntos del papel se ven a través del vaso y del líquido.
+        mix-blend-mode: multiply;
+        flex: 0 0 30%;
+        svg {
+            width: 100%;
+            max-width: 26rem;
+            height: auto;
+            transition: transform 0.3s ease-in-out;
+            g {
+                mix-blend-mode: multiply;
+            }
+        }
+        @include mobile {
+            flex: none;
+            gap: 20px;
+            svg {
+                width: 170px;
+                max-width: none;
+            }
+        }
+    }
+    &:hover &__drink svg {
+        transform: scale(1.03);
+    }
+    // De cinco en cinco, como en ¡Salud!
+    &__swatches {
+        display: grid;
+        grid-template-columns: repeat(5, 28px);
+        gap: 14px;
+        span {
+            box-sizing: border-box;
+            height: 28px;
+            border: 3px dashed $salud-ink;
+            border-radius: 50%;
+        }
+    }
+    &__body {
+        @include fnFlex(column, center, flex-start, 0rem);
+        flex: 1;
+        min-width: 0;
+        @include mobile {
+            width: 100%;
+        }
+        h3,
+        .salud-card__name,
+        .salud-card__stats {
+            font-family: "Outfit", sans-serif;
+            text-transform: lowercase;
+            color: $salud-ink;
+        }
+        h3 {
+            width: 100%;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid $salud-red;
+            font-size: 4.6rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 0.08em;
+            color: $salud-red;
+            @include mobile {
+                font-size: 34px;
+                border-bottom-width: 2px;
+            }
+        }
+        .text-normal {
+            margin: 2.4rem 0 2.6rem;
+            color: $salud-ink;
+            @include mobile {
+                margin: 18px 0 20px;
+            }
+        }
+        a {
+            outline: none;
+        }
+    }
+    &__name {
+        margin-top: 0.6rem;
+        font-size: 10.4rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        @include mobile {
+            font-size: 76px;
+        }
+    }
+    &__stats {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 3rem;
+        margin-top: 1rem;
+        font-size: 2.8rem;
+        line-height: 1.15;
+        white-space: nowrap;
+        b {
+            font-size: 1.85em;
+            font-weight: 600;
+        }
+        @include mobile {
+            column-gap: 16px;
+            margin-top: 8px;
+            font-size: min(4.3vw, 24px);
+        }
+    }
+    // Todo es enlace.
+    a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+}

@@ -6,7 +6,7 @@
 // dos, para que cada toque caiga en el correcto.
 
 // Botones y enlaces con forma de botón. Los de las tarjetas ya abren con toda la tarjeta.
-.co-btn:not(:where(.work-card *, .project-card *)) {
+.co-btn:not(:where(.work-card *, .salud-card *)) {
     @include fnTap();
 }
 
