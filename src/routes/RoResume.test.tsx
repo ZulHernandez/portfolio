@@ -3,11 +3,12 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import "../i18n";
+import i18n from "../i18n";
 import RoResume from "./RoResume";
 
 describe("RoResume", () => {
 	it("renders the résumé content and offers a download button both above and below the sheet", async () => {
+		await i18n.changeLanguage("en");
 		const user = userEvent.setup();
 		const printSpy = vi.spyOn(window, "print").mockImplementation(() => {});
 

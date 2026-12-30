@@ -4,7 +4,7 @@ import { initReactI18next } from "react-i18next";
 import en from "./locales/en/translation.json";
 import es from "./locales/es/translation.json";
 
-import { DEFAULT_LANGUAGE } from "./utils/languages";
+import { DEFAULT_LANGUAGE, detectLanguage, readSavedLanguage } from "./utils/languages";
 
 // Antes el idioma era un string "ES"/"EN" en un Context propio, y cada
 // componente decidía a mano qué texto mostrar (arreglos [es, en] indexados
@@ -21,7 +21,7 @@ i18n.use(initReactI18next).init({
 		en: { translation: en },
 		es: { translation: es },
 	},
-	lng: DEFAULT_LANGUAGE,
+	lng: detectLanguage(navigator.languages, readSavedLanguage()),
 	fallbackLng: DEFAULT_LANGUAGE,
 	interpolation: {
 		escapeValue: false, // React ya escapa por defecto

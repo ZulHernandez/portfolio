@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import "../../i18n";
+import i18n from "../../i18n";
 import CoTimeline from "./CoTimeline";
 
 // CoTimeline pide su data por fetch (ver useExperienceData.ts) en vez de
@@ -12,6 +12,7 @@ const visibleNames = async () =>
 
 describe("CoTimeline", () => {
 	it("rotates the visible 3-card window forward and back to the original state", async () => {
+		await i18n.changeLanguage("en");
 		const user = userEvent.setup();
 		render(<CoTimeline />);
 
