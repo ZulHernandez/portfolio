@@ -116,6 +116,7 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			ambient: 0.6,
 			zoom: 0.96,
 			view: { spin: 0.6, tilt: 0.32 },
+			animation: "charging",
 		},
 		logos: [liver],
 	},

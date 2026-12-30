@@ -21,6 +21,13 @@ const SLOPE = (42 * Math.PI) / 180;
 export const HANDLE = { x: 110, y: -46.9, angle: SLOPE };
 export const GRIP = { collar: 6, length: 21 };
 
+/** Eje de la palanca, a media altura del cuerpo y sobre el piso del modelo. */
+export const pivots = {
+	get lever() {
+		return [30, 22 - floor, 0];
+	},
+};
+
 /** De la vista de lado a 3D Builder, donde Z es hacia arriba. */
 export const place = ([x, y, z]) => [x, -z, y];
 
