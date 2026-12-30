@@ -22,42 +22,68 @@ const CoTrabajos = () => {
 		[data, lang]
 	);
 
-	const tagsUnicos = useMemo(
-		() => [...new Set(trabajos.flatMap((trabajo) => trabajo.tags))].sort(),
-		[trabajos]
-	);
+	// Cada categoría se identifica por su nombre en inglés, para que el filtro
+	// siga activo al cambiar de idioma. El orden sale de `categories` en
+	// works.json; un tag que no esté ahí va al final.
+	const categorias = useMemo(() => {
+		const orden = (data?.categories ?? []).map((category) => category.en);
+		const posicion = (id: string) => (orden.includes(id) ? orden.indexOf(id) : orden.length);
+		const porId = new Map<string, { id: string; label: string; total: number }>();
+
+		(data?.works ?? []).forEach(({ tags }) =>
+			tags.en.forEach((id, index) => {
+				const total = (porId.get(id)?.total ?? 0) + 1;
+				porId.set(id, { id, label: tags[lang][index], total });
+			})
+		);
+		return [...porId.values()].sort((a, b) => posicion(a.id) - posicion(b.id));
+	}, [data, lang]);
 
 	const [filtro, setFiltro] = useState("");
+	const activeTag = categorias.find(({ id }) => id === filtro)?.label ?? "";
 
 	const destacados = useMemo(() => {
-		if (filtro === "") return trabajos;
-		return trabajos.filter((trabajo) => trabajo.tags.includes(filtro));
-	}, [filtro, trabajos]);
+		if (activeTag === "") return trabajos;
+		return trabajos.filter((trabajo) => trabajo.tags.includes(activeTag));
+	}, [activeTag, trabajos]);
 
 	return (
 		<div id={t("works.id")} className="container-fluid">
 			<CoTitle titles={t("works.heading")} />
 			<span className="text-normal">{t("works.chooseTag")}</span>
 			<div className="tags-list">
-				{tagsUnicos.map((tag, index) => (
+				{trabajos.length > 0 && (
 					<button
 						type="button"
-						aria-pressed={tag == filtro}
-						onClick={() => setFiltro(filtro === tag ? "" : tag)}
-						className={
-							tag == filtro ? "tags-list__tag active" : "tags-list__tag"
-						}
-						key={index}
-						style={{ background: tag == filtro ? undefined : "none" }}
+						aria-pressed={filtro === ""}
+						onClick={() => setFiltro("")}
+						className={filtro === "" ? "tags-list__tag active" : "tags-list__tag"}
+						style={{ background: filtro === "" ? undefined : "none" }}
 					>
-						<span>{tag}</span>
+						<span>{t("works.allTags")}</span>{" "}
+						<span className="tags-list__count">{trabajos.length}</span>
+					</button>
+				)}
+				{categorias.map(({ id, label, total }) => (
+					<button
+						type="button"
+						aria-pressed={id === filtro}
+						onClick={() => setFiltro(filtro === id ? "" : id)}
+						className={
+							id === filtro ? "tags-list__tag active" : "tags-list__tag"
+						}
+						key={id}
+						style={{ background: id === filtro ? undefined : "none" }}
+					>
+						<span>{label}</span>{" "}
+						<span className="tags-list__count">{total}</span>
 						<img loading="lazy" src={close} alt={t("works.closeAlt")} />
 					</button>
 				))}
 			</div>
 			<CoWorkList
 				trabajos={destacados}
-				activeTag={filtro}
+				activeTag={activeTag}
 			/>
 		</div>
 	);

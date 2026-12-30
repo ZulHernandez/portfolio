@@ -62,6 +62,7 @@
     "heading": "Mis trabajos",
     "timelineAnchorLabel": "Cronología",
     "chooseTag": "Elige aquello que te llame más la atención:",
+    "allTags": "Todos",
     "closeAlt": "Cerrar",
     "viewCaseStudyAlt": "Ver caso de estudio de {{title}}"
   },

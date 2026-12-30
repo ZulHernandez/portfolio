@@ -91,6 +91,8 @@ export interface WorkEntry {
 
 /** Forma completa de public/data/works.json. */
 export interface WorksData {
+	/** Orden de los filtros en /works; un tag que no esté aquí va al final. */
+	categories: Bilingual[];
 	works: WorkEntry[];
 }
 

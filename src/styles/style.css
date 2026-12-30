@@ -607,6 +607,10 @@ a {
     width: 2rem;
   }
 }
+.tags-list__tag span.tags-list__count {
+  font-family: "Raleway-Regular", sans-serif;
+  font-size: max(1.2rem, 12px);
+}
 
 .card-kpi {
   display: flex;

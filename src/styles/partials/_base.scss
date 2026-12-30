@@ -363,6 +363,11 @@ a {
                 }
             }
         }
+        // Más discreto que el nombre; conserva el color de cada estado.
+        span.tags-list__count {
+            font-family: "Raleway-Regular", sans-serif;
+            font-size: max(1.2rem, #{fnMinSize(1.2rem)});
+        }
     }
 }
 

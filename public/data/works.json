@@ -1,4 +1,11 @@
 {
+ "categories": [
+  { "en": "Design systems", "es": "Sistemas de diseño" },
+  { "en": "DesignOps", "es": "DesignOps" },
+  { "en": "AI", "es": "IA" },
+  { "en": "Digital product", "es": "Producto digital" },
+  { "en": "Development", "es": "Desarrollo" }
+ ],
  "works": [
   {
    "slug": "io",
@@ -13,12 +20,12 @@
    },
    "tags": {
     "en": [
-     "Design system",
+     "Design systems",
      "DesignOps",
      "AI"
     ],
     "es": [
-     "Sistema de Diseño",
+     "Sistemas de diseño",
      "DesignOps",
      "IA"
     ]
@@ -43,12 +50,10 @@
    "tags": {
     "en": [
      "AI",
-     "UX writing",
      "Development"
     ],
     "es": [
      "IA",
-     "UX writing",
      "Desarrollo"
     ]
    },
@@ -70,16 +75,16 @@
       "es": "Automatizaciones, biblioteca, plugins de Figma y revisión con IA para el proceso de arte de marketing"
     },
     "tags": {
-      "en": [
-        "DesignOps",
-        "Automation",
-        "AI"
-      ],
-      "es": [
-        "DesignOps",
-        "Automatización",
-        "IA"
-      ]
+     "en": [
+      "DesignOps",
+      "AI",
+      "Development"
+     ],
+     "es": [
+      "DesignOps",
+      "IA",
+      "Desarrollo"
+     ]
     },
     "company": "Galileo: Ben&Frank - Bombavista",
     "startDate": "2025-11-01",
@@ -99,12 +104,14 @@
    },
    "tags": {
     "en": [
-     "Development",
-     "Design system"
+     "Design systems",
+     "DesignOps",
+     "Development"
     ],
     "es": [
-     "Desarrollo",
-     "Sistema de Diseño"
+     "Sistemas de diseño",
+     "DesignOps",
+     "Desarrollo"
     ]
    },
    "company": "El Puerto de Liverpool",
@@ -121,21 +128,15 @@
    },
    "highlight": "MoviLidad",
    "description": {
-    "en": "Application for the offering of charging centers for electric cars",
-    "es": "Aplicativo para el ofrecimiento de centro de carga para automóviles eléctricos"
+    "en": "Research and design of an application that offers charging centers for electric cars",
+    "es": "Investigación y diseño de un aplicativo para ofrecer centros de carga para automóviles eléctricos"
    },
    "tags": {
     "en": [
-     "Experience",
-     "Interface",
-     "Research",
-     "Services"
+     "Digital product"
     ],
     "es": [
-     "Experiencia",
-     "Interfaz",
-     "Investigación",
-     "Servicios"
+     "Producto digital"
     ]
    },
    "company": "El Puerto de Liverpool",
@@ -152,23 +153,15 @@
    },
    "highlight": "savings and investment",
    "description": {
-    "en": "Fintech project in collaboration with Actinver on savings and investment for Liverpool users",
-    "es": "Proyecto de fintech en colaboración con Actinver sobre ahorro e inversión para usuarios Liverpool"
+    "en": "Research and design of a savings and investment fintech product for Liverpool users, in collaboration with Actinver",
+    "es": "Investigación y diseño de un producto fintech de ahorro e inversión para usuarios Liverpool, en colaboración con Actinver"
    },
    "tags": {
     "en": [
-     "Experience",
-     "Interface",
-     "Research",
-     "Fintech",
-     "Continuous improvement"
+     "Digital product"
     ],
     "es": [
-     "Experiencia",
-     "Interfaz",
-     "Investigación",
-     "Fintech",
-     "Mejora continua"
+     "Producto digital"
     ]
    },
    "company": "El Puerto de Liverpool",
@@ -190,18 +183,12 @@
    },
    "tags": {
     "en": [
-     "Development",
-     "Experience",
-     "Interface",
-     "Research",
-     "Data visualization"
+     "Digital product",
+     "Development"
     ],
     "es": [
-     "Desarrollo",
-     "Experiencia",
-     "Interfaz",
-     "Investigación",
-     "Visualización de datos"
+     "Producto digital",
+     "Desarrollo"
     ]
    },
    "company": "Acoustic Design Laboratory - UAM Azcapotzalco",
