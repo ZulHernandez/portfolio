@@ -1,0 +1,68 @@
+import { BufferGeometry, Group, Mesh, PerspectiveCamera, Vector3 } from "three";
+import { describe, expect, it } from "vitest";
+import { createEruptions, ERUPTION_MS, HOVER_COOLDOWN_MS, MAX_HEIGHT, SHARDS } from "./eruptions";
+
+const FRAME_MS = 33;
+
+const setup = () => {
+	const meshes: Mesh[] = [];
+	const camera = new PerspectiveCamera();
+	camera.position.set(0, 1, 4);
+	const animation = createEruptions({
+		root: new Group(),
+		camera,
+		addPart: (geometry: BufferGeometry) => {
+			const mesh = new Mesh(geometry);
+			meshes.push(mesh);
+			return { mesh, tint: new Vector3() };
+		},
+	});
+	const flying = () => meshes.filter((mesh) => mesh.visible);
+	const run = (ms: number, onFrame?: () => void) => {
+		for (let time = 0; time < ms; time += FRAME_MS) {
+			animation.update(FRAME_MS);
+			onFrame?.();
+		}
+	};
+	return { animation, meshes, flying, run };
+};
+
+describe("createEruptions", () => {
+	it("keeps IO under the 600 triangle limit", () => {
+		const { meshes } = setup();
+		const triangles = meshes.reduce((sum, { geometry }) => sum + geometry.getAttribute("position").count / 3, 0);
+		expect(meshes).toHaveLength(SHARDS);
+		expect(500 + triangles).toBeLessThanOrEqual(600);
+	});
+
+	it("erupts on its own, stays low and rests between eruptions", () => {
+		const { flying, run } = setup();
+		let frames = 0;
+		let quiet = 0;
+		let highest = 0;
+		run(20000, () => {
+			if (flying().length) frames++;
+			else quiet++;
+			for (const { position } of flying()) highest = Math.max(highest, position.length());
+		});
+		expect(frames).toBeGreaterThan(0);
+		expect(quiet).toBeGreaterThan(frames);
+		expect(highest).toBeLessThanOrEqual(1 + MAX_HEIGHT + 0.05);
+	});
+
+	it("erupts when the mouse enters, but not again until it cools down", () => {
+		const { animation, flying, run } = setup();
+		animation.onEnter?.();
+		run(600);
+		expect(flying().length).toBeGreaterThan(0);
+
+		animation.onEnter?.();
+		run(ERUPTION_MS - 600 + FRAME_MS);
+		expect(flying()).toHaveLength(0);
+
+		run(HOVER_COOLDOWN_MS - ERUPTION_MS);
+		animation.onEnter?.();
+		run(600);
+		expect(flying().length).toBeGreaterThan(0);
+	});
+});

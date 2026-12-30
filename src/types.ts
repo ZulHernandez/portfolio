@@ -3,6 +3,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import type { AccentColorKey } from "./utils/accentColors";
+import type { AnimationName } from "./utils/animations";
 
 /** Contexto de navegación (ruta activa + estado del menú móvil). */
 export interface NavigationContextValue {
@@ -124,6 +125,8 @@ export interface WorkModel {
 	cutout?: boolean;
 	/** Piezas de plástico translúcido: color original en 3D Builder -> opacidad (0 a 1). */
 	translucent?: Record<string, number>;
+	/** Gesto propio del modelo (ver utils/animations). Se omite con "reducir movimiento". */
+	animation?: AnimationName;
 }
 
 /**

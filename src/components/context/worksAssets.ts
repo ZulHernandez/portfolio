@@ -57,6 +57,7 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			ambient: 0.5,
 			solid: true,
 			view: { spin: 1.45, tilt: 0.3 },
+			animation: "eruptions",
 		},
 		logos: [galileo],
 	},

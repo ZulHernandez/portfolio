@@ -22,6 +22,7 @@ import {
 	type MeshStandardMaterial,
 } from "three";
 import type { WorkModel } from "../types";
+import { MODEL_ANIMATIONS } from "./animations";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 // Receta de la estética PS1:
@@ -219,9 +220,13 @@ const findSpinAxis = (points: Vector3[]) => {
 
 export const createPs1Scene = async (
 	canvas: HTMLCanvasElement,
-	{ src, background, palette, textured, ambient = 0.5, zoom = 1, view = START_VIEW, solid = false, cutout = false, translucent = {}, autoRotate }: Ps1SceneOptions
+	{ src, background, palette, textured, ambient = 0.5, zoom = 1, view = START_VIEW, solid = false, cutout = false, translucent = {}, animation: animationName, autoRotate }: Ps1SceneOptions
 ): Promise<Ps1Scene> => {
-	const gltf = await new GLTFLoader().loadAsync(src);
+	const [gltf, createAnimation] = await Promise.all([
+		new GLTFLoader().loadAsync(src),
+		// Con "reducir movimiento" y en las miniaturas no hay animación que cargar.
+		autoRotate && animationName ? MODEL_ANIMATIONS[animationName]() : null,
+	]);
 
 	const renderer = new WebGLRenderer({ canvas, antialias: false, stencil: true, powerPreference: "low-power" });
 	renderer.setClearColor(new Color(background));
@@ -422,6 +427,25 @@ export const createPs1Scene = async (
 		return { away, shift };
 	};
 
+	// Las piezas de la animación llegan después de medir el modelo: no cambian el
+	// encuadre. Tampoco dan sombra ni reflejo.
+	const animation = createAnimation?.({
+		root: gltf.scene,
+		camera,
+		addPart: (geometry) => {
+			const tint = new Vector3(1, 1, 1);
+			const material = new ShaderMaterial({
+				vertexShader,
+				fragmentShader,
+				uniforms: { ...uniforms, uAmbient: { value: 1 }, uColor: { value: tint } },
+			});
+			const mesh = new Mesh(geometry, material);
+			materials.push(material);
+			gltf.scene.add(mesh);
+			return { mesh, tint };
+		},
+	});
+
 	let spin = view.spin;
 	let tilt = view.tilt;
 	let speed = 1;
@@ -460,6 +484,7 @@ export const createPs1Scene = async (
 			speed = Math.min(1, speed + elapsed / SPIN_UP_MS);
 			spin += (Math.min(elapsed, 100) / 1000) * SPIN_PER_SECOND * speed;
 		}
+		animation?.update(Math.min(elapsed, 100));
 		// El grano se mueve aunque el modelo esté quieto.
 		if (autoRotate || dragging) draw();
 	};
@@ -475,6 +500,9 @@ export const createPs1Scene = async (
 		draw();
 	};
 
+	const onEnter = (event: PointerEvent) => {
+		if (event.pointerType === "mouse") animation?.onEnter?.();
+	};
 	const onDown = (event: PointerEvent) => {
 		dragging = true;
 		homing = null;
@@ -515,6 +543,7 @@ export const createPs1Scene = async (
 		homing = { at: performance.now() + wait, spin, tilt, toSpin };
 	};
 
+	canvas.addEventListener("pointerenter", onEnter);
 	canvas.addEventListener("pointerdown", onDown);
 	canvas.addEventListener("pointermove", onMove);
 	canvas.addEventListener("pointerup", onUp);
@@ -539,6 +568,7 @@ export const createPs1Scene = async (
 		dispose: () => {
 			setActive(false);
 			resizeObserver.disconnect();
+			canvas.removeEventListener("pointerenter", onEnter);
 			canvas.removeEventListener("pointerdown", onDown);
 			canvas.removeEventListener("pointermove", onMove);
 			canvas.removeEventListener("pointerup", onUp);
