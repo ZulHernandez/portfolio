@@ -10242,3 +10242,202 @@ iframe {
 .flow-favorite {
   margin-bottom: 1.5rem;
 }
+
+@media (max-width: 860px), (pointer: coarse) {
+  .co-btn:not(:where(.work-card *)) {
+    position: relative;
+  }
+  .co-btn:not(:where(.work-card *))::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  #hola-cta .co-btn {
+    position: relative;
+  }
+  #hola-cta .co-btn::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .colab-nav .co-btn,
+  .carrousel-nav .co-btn,
+  .music-nav .co-btn,
+  .book-nav .co-btn {
+    position: relative;
+  }
+  .colab-nav .co-btn::after,
+  .carrousel-nav .co-btn::after,
+  .music-nav .co-btn::after,
+  .book-nav .co-btn::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 32px, min(0px, (100% - 88px) / 2));
+    bottom: max(-1 * 32px, min(0px, (100% - 88px) / 2));
+    left: max(-1 * 10px, min(0px, (100% - 130px) / 2));
+    right: max(-1 * 50px, min(0px, (100% - 130px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .nav-header__sup > button {
+    position: relative;
+  }
+  .nav-header__sup > button::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .nav-index__toggle {
+    position: relative;
+  }
+  .nav-index__toggle::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .nav-header__options button {
+    position: relative;
+  }
+  .nav-header__options button::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 18px, min(0px, (100% - 88px) / 2));
+    right: max(-1 * 4px, min(0px, (100% - 88px) / 2));
+  }
+}
+@media (max-width: 860px), (pointer: coarse) {
+  .nav-header__options button:last-child {
+    position: relative;
+  }
+  .nav-header__options button:last-child::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 4px, min(0px, (100% - 88px) / 2));
+    right: max(-1 * 18px, min(0px, (100% - 88px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .contact-card__text .contact-card__link,
+  .footer__links-card a {
+    position: relative;
+  }
+  .contact-card__text .contact-card__link::after,
+  .footer__links-card a::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .contact-card__redes .contact-card__link {
+    position: relative;
+  }
+  .contact-card__redes .contact-card__link::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 1rem, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .tags-list__tag,
+  .activa-tab-switcher__pill,
+  .research__tabs button,
+  .noti-tabs__tab,
+  .testflow-tabs__tab {
+    position: relative;
+  }
+  .tags-list__tag::after,
+  .activa-tab-switcher__pill::after,
+  .research__tabs button::after,
+  .noti-tabs__tab::after,
+  .testflow-tabs__tab::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 0.5rem, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 0.5rem, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 0.5rem, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 0.5rem, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .time-line-squema__container-item {
+    position: relative;
+  }
+  .time-line-squema__container-item::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 0.75rem, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 0.75rem, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .tab-buttons > span,
+  .flow-schema-item {
+    position: relative;
+  }
+  .tab-buttons > span::after,
+  .flow-schema-item::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+  }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .bullet-point a > div {
+    position: relative;
+  }
+  .bullet-point a > div::after {
+    content: "";
+    position: absolute;
+    top: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    bottom: max(-1 * 22px, min(0px, (100% - 44px) / 2));
+    left: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+    right: max(-1 * 0px, min(0px, (100% - 44px) / 2));
+  }
+}

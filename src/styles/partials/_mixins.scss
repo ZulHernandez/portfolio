@@ -57,6 +57,22 @@
     }
 }
 
+// Área de toque invisible (ver _tap.scss). $size es el tamaño que busca alcanzar y
+// $x, $y lo más que puede crecer hacia cada lado; $x-start, si la izquierda es distinta.
+@mixin fnTap($x: 22px, $y: 22px, $x-start: $x, $size: 44px, $size-x: $size) {
+    @media (max-width: 860px), (pointer: coarse) {
+        position: relative;
+        &::after {
+            content: "";
+            position: absolute;
+            top: max(-1 * #{$y}, min(0px, (100% - #{$size}) / 2));
+            bottom: max(-1 * #{$y}, min(0px, (100% - #{$size}) / 2));
+            left: max(-1 * #{$x-start}, min(0px, (100% - #{$size-x}) / 2));
+            right: max(-1 * #{$x}, min(0px, (100% - #{$size-x}) / 2));
+        }
+    }
+}
+
 // Listado de tarjetas de trabajo: dos columnas en escritorio, una en celular. Va
 // en cuadrícula para que el ancho no dependa del relleno de la tarjeta, que cambia
 // con transición a los 1200px: con flex, la segunda se caía de la fila.

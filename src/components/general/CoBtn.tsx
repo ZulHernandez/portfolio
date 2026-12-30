@@ -75,7 +75,7 @@ const CoBtn = ({ type, text, link, icon, onClick, style, ariaLabel }: CoBtnProps
 
 	if (link) {
 		return (
-			<Link to={link} onClick={onClick} style={style} aria-label={ariaLabel}>
+			<Link className="co-btn" to={link} onClick={onClick} style={style} aria-label={ariaLabel}>
 				{content}
 			</Link>
 		);
@@ -84,6 +84,7 @@ const CoBtn = ({ type, text, link, icon, onClick, style, ariaLabel }: CoBtnProps
 	return (
 		<button
 			type="button"
+			className="co-btn"
 			onClick={onClick}
 			aria-label={ariaLabel}
 			style={{

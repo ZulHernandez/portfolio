@@ -1,0 +1,73 @@
+@use "mixins" as *;
+
+// Área de toque de los controles chicos. Un ::after invisible los agranda hasta
+// 44px en celular y en pantallas táctiles, sin mover nada ni cambiar cómo se ven.
+// Donde hay otro control al lado crece solo hasta la mitad del espacio entre los
+// dos, para que cada toque caiga en el correcto.
+
+// Botones y enlaces con forma de botón. Los de las tarjetas ya abren con toda la tarjeta.
+.co-btn:not(:where(.work-card *)) {
+    @include fnTap();
+}
+
+#hola-cta .co-btn {
+    @include fnTap($x: 1rem, $y: 1rem);
+}
+
+// Flechas de carrusel: están escaladas a la mitad, así que aquí todo mide el doble.
+// La de "anterior" está girada, por eso en las dos el lado libre es el derecho.
+.colab-nav,
+.carrousel-nav,
+.music-nav,
+.book-nav {
+    .co-btn {
+        @include fnTap($size: 88px, $size-x: 130px, $x: 50px, $x-start: 10px, $y: 32px);
+    }
+}
+
+// Menú y cambio de idioma
+.nav-header__sup > button {
+    @include fnTap();
+}
+.nav-index__toggle {
+    @include fnTap($x: 0px);
+}
+.nav-header__options button {
+    @include fnTap($x: 4px, $x-start: 18px, $size-x: 88px);
+    &:last-child {
+        @include fnTap($x: 18px, $x-start: 4px, $size-x: 88px);
+    }
+}
+
+// Contacto y pie de página
+.contact-card__text .contact-card__link,
+.footer__links-card a {
+    @include fnTap($x: 0px, $y: 1rem);
+}
+.contact-card__redes .contact-card__link {
+    @include fnTap($x: 1rem);
+}
+
+// Filtros y pestañas: 1rem entre uno y otro, también entre filas
+.tags-list__tag,
+.activa-tab-switcher__pill,
+.research__tabs button,
+.noti-tabs__tab,
+.testflow-tabs__tab {
+    @include fnTap($x: 0.5rem, $y: 0.5rem);
+}
+// Las barras van casi pegadas: aquí solo caben unos 15px; las flechas de abajo
+// recorren los mismos proyectos.
+.time-line-squema__container-item {
+    @include fnTap($x: 0px, $y: 0.75rem);
+}
+.tab-buttons > span,
+.flow-schema-item {
+    @include fnTap();
+}
+
+// Enlaces del contexto a cada sección
+// (el <a> es de línea; su <div> es el que tiene medidas)
+.bullet-point a > div {
+    @include fnTap($x: 0px);
+}
