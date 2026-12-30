@@ -83,6 +83,8 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			ambient: 0.66,
 			solid: true,
 			view: { spin: 1.85, tilt: 0.3 },
+			glass: { color: "FFFFFF", glint: [-0.235, 0.47, -0.46] },
+			animation: "clicking",
 		},
 		logos: [galileo],
 	},

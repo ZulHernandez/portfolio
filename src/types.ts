@@ -125,6 +125,11 @@ export interface WorkModel {
 	cutout?: boolean;
 	/** Piezas de plástico translúcido: color original en 3D Builder -> opacidad (0 a 1). */
 	translucent?: Record<string, number>;
+	/**
+	 * Pieza de vidrio, como la pantalla de un tubo: color original en 3D Builder y punto
+	 * del .glb donde se le ve un destello redondo.
+	 */
+	glass?: { color: string; glint: [number, number, number] };
 	/** Gesto propio del modelo (ver utils/animations). Se omite con "reducir movimiento". */
 	animation?: AnimationName;
 }

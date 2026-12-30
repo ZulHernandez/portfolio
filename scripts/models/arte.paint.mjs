@@ -30,6 +30,9 @@ export const BUTTONS = [
 /** Mouse: centro a lo ancho y dónde terminan sus dos botones. */
 export const MOUSE = { z: 31, split: -68 };
 
+/** Los botones se aplastan contra el piso. */
+export const pivots = { click: [0, 0, 0], mouse: [0, 0, 0] };
+
 /** De las medidas del modelo a 3D Builder, donde Z es hacia arriba. */
 export const place = ([x, y, z]) => [x, -z, y];
 

@@ -14,6 +14,7 @@ const setup = (aspect = 1.4) => {
 		root,
 		camera,
 		part: () => new Group(),
+		tint: () => new Vector3(),
 		addPart: (geometry: BufferGeometry) => {
 			const mesh = new Mesh(geometry);
 			meshes.push(mesh);

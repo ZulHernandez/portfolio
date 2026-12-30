@@ -9,6 +9,7 @@ import {
 	IncrementStencilOp,
 	Mesh,
 	NoColorSpace,
+	type Object3D,
 	PerspectiveCamera,
 	PlaneGeometry,
 	Scene,
@@ -56,6 +57,9 @@ const GRAIN_STRENGTH = 0.11;
 const GRAIN_MS = 100; // el grano cambia 10 veces por segundo
 // Gris de la textura que deja igual el color (NEUTRAL en scripts/bakeTexture.mjs).
 const TEXTURE_NEUTRAL = 200 / 255;
+// Qué tanto se acerca a blanco la banda de brillo.
+const PLASTIC_GLOSS = "0.55";
+const GLASS_GLOSS = "0.26"; // deja ver la imagen de la pantalla
 const SPIN_UP_MS = 600;
 const START_VIEW = { spin: Math.PI / 4, tilt: 0.6 };
 const MIN_TILT = 0.1;
@@ -70,6 +74,10 @@ const vertexShader = /* glsl */ `
 	varying float vHeight;
 	varying vec3 vMapUv;
 	varying float vGloss;
+	#ifdef GLASS
+		uniform vec3 uGlint;
+		varying vec2 vGlint;
+	#endif
 
 	void main() {
 		vec4 world = modelMatrix * vec4(position, 1.0);
@@ -92,6 +100,11 @@ const vertexShader = /* glsl */ `
 		vec3 n = normalize(mat3(modelMatrix) * normal);
 		// La banda es diagonal en pantalla y se recorre según hacia dónde ve la cara.
 		vGloss = world.x * 0.8 + world.y * 0.6 - n.x * 2.4;
+		#ifdef GLASS
+			// Más lenta que en el plástico, para que cruce la pantalla durante más giro.
+			vGloss = world.x * 0.8 + world.y * 0.6 - n.x * 1.3 + 0.72;
+			vGlint = vec2(position.z - uGlint.z - n.x * 0.08, position.y - uGlint.y);
+		#endif
 		vShade = uAmbient + (1.15 - uAmbient) * max(dot(n, uLight), 0.0) + 0.12 * n.y;
 	}
 `;
@@ -156,6 +169,9 @@ const fragmentShader = /* glsl */ `
 	varying float vHeight;
 	varying vec3 vMapUv;
 	varying float vGloss;
+	#ifdef GLASS
+		varying vec2 vGlint;
+	#endif
 
 	void main() {
 		#ifdef CUTOUT
@@ -176,7 +192,12 @@ const fragmentShader = /* glsl */ `
 		vec3 color = min(uColor * vShade * paint, 1.0);
 		#ifdef GLOSS
 			float band = step(abs(vGloss), 0.13) + step(abs(vGloss - 0.27), 0.04);
-			color = mix(color, vec3(1.0), band * 0.55);
+			color = mix(color, vec3(1.0), band * GLOSS);
+		#endif
+		#ifdef GLASS
+			// Destello ovalado de la curva del tubo, difuminado con la trama.
+			float glint = clamp(1.2 - length(vGlint * vec2(9.0, 14.0)), 0.0, 1.0);
+			color = mix(color, vec3(1.0), floor(glint * 4.0 + threshold) / 4.0 * 0.7);
 		#endif
 		color = grain(color) * 31.0;
 		color = floor(color + threshold) / 31.0;
@@ -220,7 +241,7 @@ const findSpinAxis = (points: Vector3[]) => {
 
 export const createPs1Scene = async (
 	canvas: HTMLCanvasElement,
-	{ src, background, palette, textured, ambient = 0.5, zoom = 1, view = START_VIEW, solid = false, cutout = false, translucent = {}, animation: animationName, autoRotate }: Ps1SceneOptions
+	{ src, background, palette, textured, ambient = 0.5, zoom = 1, view = START_VIEW, solid = false, cutout = false, translucent = {}, glass, animation: animationName, autoRotate }: Ps1SceneOptions
 ): Promise<Ps1Scene> => {
 	const [gltf, createAnimation] = await Promise.all([
 		new GLTFLoader().loadAsync(src),
@@ -235,6 +256,7 @@ export const createPs1Scene = async (
 	const light = new Vector3(0.65, 0.72, 0.3).normalize();
 	const materials: ShaderMaterial[] = [];
 	const meshes: Mesh[] = [];
+	const tints: { mesh: Mesh; name: string; color: Vector3 }[] = [];
 	const clearParts = new Map<Mesh, number>();
 	const toVector = (color: Color) => {
 		const { r, g, b } = color.getRGB({ r: 0, g: 0, b: 0 }, SRGBColorSpace);
@@ -265,6 +287,7 @@ export const createPs1Scene = async (
 			map.colorSpace = NoColorSpace;
 			uniforms.uMap.value = map;
 		}
+		const isGlass = source.name === glass?.color;
 		// Caras planas: cada triángulo necesita sus propias normales.
 		const flat = node.geometry.index ? node.geometry.toNonIndexed() : node.geometry;
 		flat.computeVertexNormals();
@@ -273,8 +296,11 @@ export const createPs1Scene = async (
 			vertexShader,
 			fragmentShader,
 			side: solid ? FrontSide : DoubleSide,
-			defines: map ? { TEXTURED: "", ...(cutout && { CUTOUT: "" }) } : {},
-			uniforms: { ...uniforms, uColor },
+			defines: {
+				...(map && { TEXTURED: "", ...(cutout && { CUTOUT: "" }) }),
+				...(isGlass && { GLASS: "", GLOSS: GLASS_GLOSS }),
+			},
+			uniforms: { ...uniforms, uColor, uGlint: { value: new Vector3(...(glass?.glint ?? [])) } },
 		});
 		const opacity = translucent[source.name];
 		if (opacity !== undefined) {
@@ -282,6 +308,7 @@ export const createPs1Scene = async (
 		}
 		materials.push(node.material);
 		meshes.push(node);
+		tints.push({ mesh: node, name: source.name, color: uColor.value });
 	});
 
 	const sphere = new Box3().setFromObject(gltf.scene).getBoundingSphere(new Sphere());
@@ -302,7 +329,11 @@ export const createPs1Scene = async (
 	uniforms.uFloor.value = bottom - 0.01;
 	uniforms.uFade.value = Math.min((Math.max(...heights) - bottom) * 0.45, MAX_REFLECTION);
 	for (const mesh of meshes) {
-		const { defines, uniforms: { uColor } } = mesh.material as ShaderMaterial;
+		const { defines: own, uniforms: { uColor } } = mesh.material as ShaderMaterial;
+		// El brillo del vidrio va solo en la pieza, no en su sombra ni su reflejo.
+		const defines = { ...own };
+		delete defines.GLASS;
+		delete defines.GLOSS;
 		const opacity = clearParts.get(mesh);
 		const isClear = opacity !== undefined;
 		const base = {
@@ -349,7 +380,7 @@ export const createPs1Scene = async (
 			};
 			layers.push(
 				[new ShaderMaterial({ ...clear, defines, side: BackSide }), 3],
-				[new ShaderMaterial({ ...clear, defines: { ...defines, GLOSS: "" }, side: FrontSide }), 4]
+				[new ShaderMaterial({ ...clear, defines: { ...defines, GLOSS: PLASTIC_GLOSS }, side: FrontSide }), 4]
 			);
 			mesh.visible = false;
 		}
@@ -436,6 +467,15 @@ export const createPs1Scene = async (
 			const part = gltf.scene.getObjectByName(name);
 			if (!part) throw new Error(`Al modelo le falta la parte "${name}".`);
 			return part;
+		},
+		tint: (color, part) => {
+			const inside = (mesh: Mesh) => {
+				for (let node: Object3D | null = mesh; node; node = node.parent) if (node.name === part) return true;
+				return !part;
+			};
+			const found = tints.find(({ mesh, name }) => name === color && inside(mesh));
+			if (!found) throw new Error(`Al modelo le falta el color ${color} en "${part ?? "todo"}".`);
+			return found.color;
 		},
 		addPart: (geometry) => {
 			const tint = new Vector3(1, 1, 1);

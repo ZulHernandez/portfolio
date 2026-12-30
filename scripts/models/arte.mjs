@@ -13,7 +13,7 @@ import { createShapes } from "./shapes.mjs";
 import { write3mf } from "./write3mf.mjs";
 
 const OUTPUT = "src/assets/3d/ARTE.3mf";
-const { loft, box, pieces } = createShapes(place);
+const { loft, box, part, pieces } = createShapes(place);
 
 // Rectángulo con esquinas recortadas; `bow` abomba hacia el frente los bordes de
 // arriba y de abajo.
@@ -77,7 +77,8 @@ loft(
 const base = pieces[pieces.length - 1];
 base.triangles = base.triangles.filter(({ corners }) => corners.some((corner) => corner < 48));
 
-// Mouse de dos botones, frente a la pantalla; el tramo de adelante son los botones.
+// Mouse de dos botones, frente a la pantalla. Los botones, el tramo de adelante, se
+// presionan aparte: por dentro, cada mitad lleva su tapa en el corte.
 const slice = (color, x, wide, tall) => ({
 	color,
 	points: [
@@ -99,6 +100,21 @@ loft(
 	],
 	[COLORS.click, COLORS.mouse]
 );
+
+const mouse = pieces.pop();
+const CUT = 2; // sección donde se dividen
+const sides = 6;
+const isClick = ({ corners }) => corners.every((corner) => corner < (CUT + 1) * sides);
+const lid = Array.from({ length: sides - 2 }, (_, i) => [0, i + 1, i + 2].map((n) => CUT * sides + n));
+const split = (name, color, triangles, corners) =>
+	part(name, () =>
+		pieces.push(
+			{ vertices: mouse.vertices, triangles },
+			{ vertices: mouse.vertices, triangles: corners.map((list) => ({ color, corners: list })) }
+		)
+	);
+split("click", COLORS.click, mouse.triangles.filter(isClick), lid.map((corners) => corners.toReversed()));
+split("mouse", COLORS.mouse, mouse.triangles.filter((triangle) => !isClick(triangle)), lid);
 
 // Cable: rodea la base y se mete por detrás.
 const CABLE = [

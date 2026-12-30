@@ -7,6 +7,8 @@ export interface AnimationStage {
 	camera: PerspectiveCamera;
 	/** Parte móvil del modelo, por el nombre que le puso scripts/models. */
 	part: (name: string) => Object3D;
+	/** Color de una pieza (RGB de 0 a 1), por su color original y la parte en que está. */
+	tint: (color: string, part?: string) => Vector3;
 	/** Agrega una pieza que brilla con luz propia; `tint` es su color (RGB de 0 a 1). */
 	addPart: (geometry: BufferGeometry) => { mesh: Mesh; tint: Vector3 };
 }
@@ -25,6 +27,7 @@ export type CreateAnimation = (stage: AnimationStage) => ModelAnimation;
 export const MODEL_ANIMATIONS = {
 	eruptions: () => import("./eruptions").then(({ createEruptions }) => createEruptions),
 	typing: () => import("./typing").then(({ createTyping }) => createTyping),
+	clicking: () => import("./clicking").then(({ createClicking }) => createClicking),
 } satisfies Record<string, () => Promise<CreateAnimation>>;
 
 export type AnimationName = keyof typeof MODEL_ANIMATIONS;
