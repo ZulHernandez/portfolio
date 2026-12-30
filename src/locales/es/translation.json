@@ -2160,15 +2160,15 @@
     "anchors": {
       "context": {
         "id": "contexto",
-        "label": "El contexto"
+        "label": "Contexto"
       },
       "flujos": {
         "id": "flujos",
-        "label": "Adaptación y mejora de flujos"
+        "label": "Flujos"
       },
       "inversion": {
         "id": "inversion",
-        "label": "Perfil de inversión y dashboard"
+        "label": "Inversión"
       },
       "biometricos": {
         "id": "biometricos",
@@ -2176,15 +2176,15 @@
       },
       "investigacion": {
         "id": "investigacion",
-        "label": "Investigación con usuarios"
+        "label": "Investigación"
       },
       "homologacion": {
         "id": "homologacion",
-        "label": "Homologación a Sistema de diseño"
+        "label": "Homologación"
       },
       "resultados": {
         "id": "resultados",
-        "label": "Resultados y futuros pasos"
+        "label": "Resultados"
       }
     },
     "homologacion": {

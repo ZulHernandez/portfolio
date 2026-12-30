@@ -2160,15 +2160,15 @@
     "anchors": {
       "context": {
         "id": "contexto",
-        "label": "The context"
+        "label": "Context"
       },
       "flujos": {
         "id": "flujos",
-        "label": "Adapting and improving flows"
+        "label": "Flows"
       },
       "inversion": {
         "id": "inversion",
-        "label": "Investment profile and dashboard"
+        "label": "Investment"
       },
       "biometricos": {
         "id": "biometricos",
@@ -2176,15 +2176,15 @@
       },
       "investigacion": {
         "id": "investigacion",
-        "label": "User research"
+        "label": "Research"
       },
       "homologacion": {
         "id": "homologacion",
-        "label": "Design system alignment"
+        "label": "Alignment"
       },
       "resultados": {
         "id": "resultados",
-        "label": "Results and next steps"
+        "label": "Results"
       }
     },
     "homologacion": {
