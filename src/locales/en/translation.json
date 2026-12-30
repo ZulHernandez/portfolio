@@ -1927,10 +1927,10 @@
         "title": "Languages",
         "bullets": [
           {
-            "text": "Spanish"
+            "text": "Spanish (native)"
           },
           {
-            "text": "English"
+            "text": "English (B2, CENLEX IPN)"
           }
         ]
       }
@@ -1938,14 +1938,21 @@
     "skills": {
       "categories": [
         [
-          "Storytelling",
-          "Design Thinking",
-          "Leadership",
-          "Stakeholder management",
-          "Team management",
-          "Critical thinking",
-          "Agile methodologies",
-          "Design system"
+          "Figma (variables, components and plugins)",
+          "design systems",
+          "design tokens",
+          "DesignOps",
+          "applied AI (Claude)",
+          "automation",
+          "user research",
+          "prototyping",
+          "JavaScript",
+          "TypeScript",
+          "React",
+          "HTML and CSS",
+          "Google Apps Script",
+          "team leadership",
+          "stakeholder management"
         ],
         [
           "Automation",
@@ -1977,7 +1984,7 @@
     "summaries": {
       "categories": [
         [
-          "Digital product designer with experience in Fintech and e-commerce, specialized in building and automating design systems through Design Operations — custom plugins, UI Kits, templates and style guides — while working across multidisciplinary teams."
+          "I lead design systems and DesignOps and design digital products, with {{years}} years of experience in e-commerce and fintech. I build multi-brand systems with tokens and components, automate the work between design and development, and bring AI into teams' daily work. I lead teams and also code plugins and internal tools."
         ],
         [
           "Digital product designer specialized in design systems and automation for Fintech and e-commerce, expert in Design Operations — custom plugins, UI Kits, templates, documentation and style guides."

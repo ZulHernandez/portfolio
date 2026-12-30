@@ -44,6 +44,8 @@ export interface ExperienceJob {
 	startDate: string;
 	endDate: string | null;
 	top: string | null;
+	/** Sitio del proyecto. En el currículum va en lugar de la ciudad y las fechas. */
+	link?: string;
 	presence: {
 		timeline: boolean;
 		collab: boolean;

@@ -25,6 +25,7 @@ export interface ResumeItem {
 	fecha: string;
 	bullets: string[];
 	location: string;
+	link?: string;
 }
 
 // Convierte un ExperienceJob (la forma cruda de experience.json) en el
@@ -36,6 +37,7 @@ export const toResumeItem = (job: ExperienceJob, lang: Lang, location: string): 
 	fecha: formatDateRange(job.startDate, job.endDate, lang),
 	bullets: job.bullets?.resume?.[lang] ?? [],
 	location,
+	link: job.link,
 });
 
 export const byStartDateDesc = (a: ExperienceJob, b: ExperienceJob) => (a.startDate < b.startDate ? 1 : -1);

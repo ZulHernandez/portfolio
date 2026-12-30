@@ -1927,10 +1927,10 @@
         "title": "Idiomas",
         "bullets": [
           {
-            "text": "Español"
+            "text": "Español (nativo)"
           },
           {
-            "text": "Inglés"
+            "text": "Inglés (B2, CENLEX IPN)"
           }
         ]
       }
@@ -1938,14 +1938,21 @@
     "skills": {
       "categories": [
         [
-          "Storytelling",
-          "Design Thinking",
-          "Liderazgo",
-          "Manejo de stakeholders",
-          "Dirección de equipos",
-          "Pensamiento crítico",
-          "Metodologías ágiles",
-          "Sistema de diseño"
+          "Figma (variables, componentes y plugins)",
+          "sistemas de diseño",
+          "design tokens",
+          "DesignOps",
+          "IA aplicada (Claude)",
+          "automatización",
+          "investigación con usuarios",
+          "prototipado",
+          "JavaScript",
+          "TypeScript",
+          "React",
+          "HTML y CSS",
+          "Google Apps Script",
+          "dirección de equipos",
+          "manejo de stakeholders"
         ],
         [
           "Automatización",
@@ -1977,7 +1984,7 @@
     "summaries": {
       "categories": [
         [
-          "Diseñador de productos digitales con experiencia en Fintech y e-commerce, especializado en construir y automatizar sistemas de diseño mediante Design Operations —plugins propios, UI Kits, plantillas y guías de estilo— colaborando con equipos multidisciplinarios."
+          "Lidero sistemas de diseño y DesignOps, y diseño producto digital, con {{years}} años de experiencia en e-commerce y fintech. Construyo sistemas multimarca con tokens y componentes, automatizo el trabajo entre diseño y desarrollo e integro IA en el día a día de los equipos. Dirijo equipos y también programo plugins y herramientas internas."
         ],
         [
           "Diseñador de productos digitales especializado en sistemas de diseño y automatización para Fintech y e-commerce, experto en Design Operations —plugins propios, UI Kits, plantillas, documentación y guías de estilo."

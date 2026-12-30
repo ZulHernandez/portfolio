@@ -12,6 +12,13 @@ export type Lang = "en" | "es";
 export const resolveLang = (i18nLanguage: string): Lang =>
 	i18nLanguage.toLowerCase().startsWith("es") ? "es" : "en";
 
+// Respaldo de `careerStartDate` mientras carga experience.json (o si falla).
+const FALLBACK_CAREER_START = "2016-04-01";
+
+/** Años de experiencia completos, los mismos en Home y en el currículum. */
+export const careerYears = (careerStartDate = FALLBACK_CAREER_START): number =>
+	dayjs().diff(dayjs(careerStartDate), "year");
+
 const PRESENT_LABEL: Record<Lang, string> = {
 	en: "present",
 	es: "actualidad",

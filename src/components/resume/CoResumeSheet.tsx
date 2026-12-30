@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import useExperienceData from "../context/useExperienceData";
+import { careerYears } from "../../utils/experienceData";
 import { RESUME_CATEGORY_COLORS, EDUCATION_SUBTEXTS, type ResumeItem } from "./resumeSheetData";
 
 // Extraído de RoResume.tsx para que tanto la página /resume (copia en
@@ -48,7 +50,13 @@ const CoCardResume = ({ experiencia }: CoCardResumeProps) => {
 				{experiencia.empresa} - {experiencia.rol}
 			</h4>
 			<span className="resume__sheet-content__body-card-experiencia__ubicacion">
-				{experiencia.location} | {experiencia.fecha}
+				{experiencia.link ? (
+					<a href={experiencia.link} target="_blank" rel="noopener noreferrer">
+						{experiencia.link.replace("https://", "")}
+					</a>
+				) : (
+					`${experiencia.location} | ${experiencia.fecha}`
+				)}
 			</span>
 			<ul>
 				{experiencia.bullets.map((bullet, index) => (
@@ -72,8 +80,8 @@ interface InfoData {
 
 // Sacado del cuerpo de ResumeSheet: definir un componente dentro de otro
 // componente hace que React lo desmonte/remonte en cada render.
-const InfoCard = ({ info }: { info: InfoData }) => (
-	<div className="resume__sheet-content__info-card">
+const InfoCard = ({ info, inline }: { info: InfoData; inline?: boolean }) => (
+	<div className={`resume__sheet-content__info-card${inline ? " is-inline" : ""}`}>
 		<h3>{info.title}</h3>
 		<div className="resume__sheet-content__info-card__bullets">
 			{info.bullets.map((bullet, index) => (
@@ -137,7 +145,11 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 	) as Record<(typeof INFO_SLUGS)[number], InfoData>;
 
 	const habilidades = t("resume.skills.categories", { returnObjects: true }) as string[][];
-	const resumenes = t("resume.summaries.categories", { returnObjects: true }) as string[][];
+	const { data } = useExperienceData();
+	const resumenes = t("resume.summaries.categories", {
+		returnObjects: true,
+		years: careerYears(data?.careerStartDate),
+	}) as string[][];
 
 	// La copia para imprimir está en todas las páginas: su título es un <div> con
 	// rol de encabezado para no sumar otro h1 al de la página.
@@ -146,8 +158,8 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 
 	// Cada tarjeta se arma una sola vez; lo que cambia entre variantes es
 	// nada más cómo se agrupan (ver el prop `variant` arriba).
-	const contactCard = <InfoCard info={infoBySlug.contact} />;
-	const portfoliosCard = <InfoCard info={infoBySlug.portfolios} />;
+	const contactCard = <InfoCard info={infoBySlug.contact} inline={variant === "print"} />;
+	const portfoliosCard = <InfoCard info={infoBySlug.portfolios} inline={variant === "print"} />;
 	const summaryCard = (
 		<div className="resume__sheet-content__body-card">
 			<h3>{t("resume.labels.summary")}</h3>

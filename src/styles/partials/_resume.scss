@@ -150,24 +150,77 @@
         display: flex;
         zoom: 1;
         height: max-content;
-        // Denso solo aquí: esta es la copia que realmente se convierte en el
-        // PDF/impreso, así que aprieta el padding y el espacio entre
-        // tarjetas para acercarse a una sola hoja carta. La copia en
-        // pantalla (#resume) mantiene el padding/gap amplios de arriba.
-        padding: 10mm;
-        .resume__sheet-content {
-            gap: 3mm;
-        }
-        // El espacio entre el header (nombre/rol) y la primera tarjeta
-        // (Contacto) también se aprieta más aquí que en pantalla.
+        // El CV va en UNA hoja carta, con letra de 8.5pt o más. La hoja mide
+        // justo el área imprimible: si fuera más ancha, el navegador encogería
+        // todo (y la letra con ello). El margen lo pone @page.
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        transition: none;
+        line-height: 1.17;
         .resume__sheet-body {
-            gap: 0mm;
+            gap: 0;
+        }
+        .resume__sheet-content {
+            gap: 2mm;
+        }
+        .resume__sheet-header__name {
+            font-size: 16pt;
+        }
+        .resume__sheet-header__tagline,
+        .resume__sheet-header__separator,
+        h3 {
+            font-size: 10pt;
+        }
+        h4,
+        p,
+        a p,
+        ul,
+        .resume__sheet-content__body-card-experiencia__ubicacion {
+            font-size: 8.5pt;
+        }
+        .resume__sheet-content__body-card-experiencia {
+            padding-top: 1mm;
+        }
+        // Sin "gráficos de fondo" (lo normal al imprimir) un fondo no se ve.
+        hr {
+            height: 0;
+            border-top: 0.3mm solid $shade-200;
+            border-radius: 0;
+            margin-bottom: 1mm;
+        }
+        p:empty {
+            display: none;
+        }
+        // Contacto y portafolios, cada uno en un renglón; en educación, la
+        // escuela y el título van juntos.
+        .resume__sheet-content__info-card {
+            gap: 0;
+            &.is-inline .resume__sheet-content__info-card__bullets {
+                flex-direction: row;
+                align-items: baseline;
+                gap: 5mm;
+            }
+            &__bullets > div {
+                display: flex;
+                gap: 1.5mm;
+                br {
+                    display: none;
+                }
+            }
         }
     }
 
+    html,
+    body {
+        min-height: 0;
+        background: white;
+    }
+
     @page {
-        margin: 10mm;
-        margin-top: 0mm;
-        size: auto;
+        margin: 9mm 12mm;
+        size: letter;
     }
 }
