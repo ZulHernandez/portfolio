@@ -1187,7 +1187,7 @@
     "summary": {
       "title": "HUBBUB y la visualización del ruido en la CDMX",
       "dateRange": "may 2022 - actualidad",
-      "description": "Sitio web para el despliegue de data sobre el fenómeno del ruido en la CDMX y área Metropolitana",
+      "description": "HUBBUB convierte los reportes de ruido de la Ciudad de México en mapas y gráficos que cualquiera puede explorar. Investigué, diseñé y programé el sitio para el Laboratorio de Diseño Acústico de la UAM. No llegó a producción, pero lo presenté en dos ediciones de un coloquio internacional.",
       "role": [
         "Desarrollador UX / UI",
         "Product designer, BA, developer, project manager"
@@ -1532,13 +1532,13 @@
     "summary": {
       "title": "Sistema de electrolineras, MoviLidad",
       "dateRange": "oct 2024 - sep 2025",
-      "description": "Aplicativo para el ofrecimiento de centro de carga para automóviles eléctricos",
+      "description": "Diseñé la app de Liverpool para encontrar un cargador, cargar el auto eléctrico y pagar, en una red de 17 estaciones y 139 cargadores. Trabajé desde la investigación con usuarios hasta el flujo de pago y los avisos en tiempo real. El proyecto quedó en pausa antes de su lanzamiento.",
       "role": [
         "Diseñador UX / UI",
         "Product designer, service designer, BA"
       ],
       "sector": "Automotriz, fuentes alternativas, servicios",
-      "team": "Desarrolladores Front y Back, negocio automotriz, business analist, project manager"
+      "team": "Desarrollo front y back, negocio automotriz, business analyst y project manager"
     },
     "anchors": {
       "context": {
@@ -2149,7 +2149,7 @@
     },
     "hubbub": {
       "title": "HUBBUB — Visualización del ruido en la CDMX | Caso de estudio",
-      "description": "Sitio web para el despliegue de data sobre el fenómeno del ruido en la CDMX y área Metropolitana."
+      "description": "Sitio web para el despliegue de datos sobre el fenómeno del ruido en la CDMX y área Metropolitana."
     },
     "notFound": {
       "title": "Página no encontrada | Saúl Hernández",
@@ -2319,7 +2319,7 @@
     "summary": {
       "title": "Activa, un producto de ahorro e inversión",
       "dateRange": "mar 2023 - sep 2025",
-      "description": "Proyecto de fintech en colaboración con Actinver sobre ahorro e inversión para usuarios Liverpool",
+      "description": "Activa es la cuenta de ahorro e inversión 100 % digital de Liverpool y Actinver. Sumé ocho flujos, del registro completo a la inversión, y estudié la app con 15 usuarios. Reunió 1,400 registros en su primer fin de semana, y el 40 % de las cuentas llegó a tener fondos en el primer trimestre.",
       "role": [
         "Diseñador UX / UI",
         ""
