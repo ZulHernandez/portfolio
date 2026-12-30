@@ -38,7 +38,7 @@ import s6 from "../../../assets/imgs/works/hubbub/sketch/sketch6.webp";
 import s7 from "../../../assets/imgs/works/hubbub/sketch/sketch7.webp";
 import s8 from "../../../assets/imgs/works/hubbub/sketch/sketch8.webp";
 
-import hus from "../../../assets/imgs/works/hubbub/hus.svg";
+import hus from "../../../assets/imgs/works/hubbub/hus.webp";
 
 interface StepText {
 	title: string;
