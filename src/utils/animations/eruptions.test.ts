@@ -1,4 +1,4 @@
-import { BufferGeometry, Group, Mesh, PerspectiveCamera, Vector3 } from "three";
+import { BufferGeometry, Group, Mesh, PerspectiveCamera, Vector3, Vector4 } from "three";
 import { describe, expect, it } from "vitest";
 import { createEruptions, ERUPTION_MS, MAX_HEIGHT, SHARDS } from "./eruptions";
 import { COOLDOWN_MS } from "./gesture";
@@ -15,6 +15,7 @@ const setup = (aspect = 1.4) => {
 		camera,
 		part: () => new Group(),
 		tint: () => new Vector3(),
+		sweep: new Vector4(),
 		addPart: (geometry: BufferGeometry) => {
 			const mesh = new Mesh(geometry);
 			meshes.push(mesh);

@@ -19,6 +19,7 @@ import {
 	type Texture,
 	Vector2,
 	Vector3,
+	Vector4,
 	WebGLRenderer,
 	type MeshStandardMaterial,
 } from "three";
@@ -60,6 +61,7 @@ const TEXTURE_NEUTRAL = 200 / 255;
 // Qué tanto se acerca a blanco la banda de brillo.
 const PLASTIC_GLOSS = "0.55";
 const GLASS_GLOSS = "0.26"; // deja ver la imagen de la pantalla
+const SWEEP_AWAY = 9; // fuera de cualquier modelo
 const SPIN_UP_MS = 600;
 const START_VIEW = { spin: Math.PI / 4, tilt: 0.6 };
 const MIN_TILT = 0.1;
@@ -74,6 +76,8 @@ const vertexShader = /* glsl */ `
 	varying float vHeight;
 	varying vec3 vMapUv;
 	varying float vGloss;
+	uniform vec4 uSweep;
+	varying float vSweep;
 	#ifdef GLASS
 		uniform vec3 uGlint;
 		varying vec2 vGlint;
@@ -100,6 +104,7 @@ const vertexShader = /* glsl */ `
 		vec3 n = normalize(mat3(modelMatrix) * normal);
 		// La banda es diagonal en pantalla y se recorre según hacia dónde ve la cara.
 		vGloss = world.x * 0.8 + world.y * 0.6 - n.x * 2.4;
+		vSweep = dot(position, uSweep.xyz) - uSweep.w;
 		#ifdef GLASS
 			// Más lenta que en el plástico, para que cruce la pantalla durante más giro.
 			vGloss = world.x * 0.8 + world.y * 0.6 - n.x * 1.3 + 0.72;
@@ -169,11 +174,13 @@ const fragmentShader = /* glsl */ `
 	varying float vHeight;
 	varying vec3 vMapUv;
 	varying float vGloss;
+	varying float vSweep;
 	#ifdef GLASS
 		varying vec2 vGlint;
 	#endif
 
 	void main() {
+		float opacity = uOpacity;
 		#ifdef CUTOUT
 			if (texture2D(uMap, vMapUv.xy / vMapUv.z).r < 0.02) discard;
 		#endif
@@ -193,6 +200,10 @@ const fragmentShader = /* glsl */ `
 		#ifdef GLOSS
 			float band = step(abs(vGloss), 0.13) + step(abs(vGloss - 0.27), 0.04);
 			color = mix(color, vec3(1.0), band * GLOSS);
+			// Brillo que recorre la pieza en una animación: ancho y otro delgado detrás.
+			float sweep = min(step(abs(vSweep), 0.11) + step(abs(vSweep + 0.2), 0.03), 1.0);
+			color = mix(color, vec3(1.0), sweep * 0.75);
+			opacity = mix(opacity, max(opacity, 0.85), sweep);
 		#endif
 		#ifdef GLASS
 			// Destello ovalado de la curva del tubo, difuminado con la trama.
@@ -206,7 +217,7 @@ const fragmentShader = /* glsl */ `
 			float fade = floor(clamp(1.0 - vHeight / uFade, 0.0, 1.0) * 8.0 + threshold) / 8.0;
 			color = mix(backdrop(threshold), color, fade * uReflection);
 		#endif
-		gl_FragColor = vec4(color, uOpacity);
+		gl_FragColor = vec4(color, opacity);
 	}
 `;
 
@@ -274,6 +285,7 @@ export const createPs1Scene = async (
 		uMap: { value: null as Texture | null },
 		uGrain: { value: GRAIN_STRENGTH },
 		uSeed: { value: 0 },
+		uSweep: { value: new Vector4(0, 0, 0, SWEEP_AWAY) },
 		uBackground: { value: toVector(new Color(background)) },
 	};
 
@@ -463,6 +475,7 @@ export const createPs1Scene = async (
 	const animation = createAnimation?.({
 		root: gltf.scene,
 		camera,
+		sweep: uniforms.uSweep.value,
 		part: (name) => {
 			const part = gltf.scene.getObjectByName(name);
 			if (!part) throw new Error(`Al modelo le falta la parte "${name}".`);

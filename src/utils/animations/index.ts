@@ -1,4 +1,4 @@
-import type { BufferGeometry, Mesh, Object3D, PerspectiveCamera, Vector3 } from "three";
+import type { BufferGeometry, Mesh, Object3D, PerspectiveCamera, Vector3, Vector4 } from "three";
 
 /** Lo que el visor (ps1Scene.ts) le presta a la animación de un modelo. */
 export interface AnimationStage {
@@ -9,6 +9,8 @@ export interface AnimationStage {
 	part: (name: string) => Object3D;
 	/** Color de una pieza (RGB de 0 a 1), por su color original y la parte en que está. */
 	tint: (color: string, part?: string) => Vector3;
+	/** Banda de luz sobre el plástico translúcido: dirección (x, y, z) y dónde va (w). */
+	sweep: Vector4;
 	/** Agrega una pieza que brilla con luz propia; `tint` es su color (RGB de 0 a 1). */
 	addPart: (geometry: BufferGeometry) => { mesh: Mesh; tint: Vector3 };
 }
@@ -30,6 +32,7 @@ export const MODEL_ANIMATIONS = {
 	clicking: () => import("./clicking").then(({ createClicking }) => createClicking),
 	building: () => import("./building").then(({ createBuilding }) => createBuilding),
 	charging: () => import("./charging").then(({ createCharging }) => createCharging),
+	paying: () => import("./paying").then(({ createPaying }) => createPaying),
 } satisfies Record<string, () => Promise<CreateAnimation>>;
 
 export type AnimationName = keyof typeof MODEL_ANIMATIONS;

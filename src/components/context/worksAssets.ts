@@ -131,6 +131,7 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			zoom: 0.92,
 			// Caras a medias, como la semitransparencia de PS1, y canto casi sólido.
 			translucent: { F07FAA: 0.4, FFE3EC: 0.8 },
+			animation: "paying",
 		},
 		logos: [liver],
 	},
