@@ -30,7 +30,12 @@ const CONTACT_LINKS = [
 	},
 ] as const;
 
-const CoConozca = () => {
+interface CoConozcaProps {
+	/** false si la sección de arriba ya es gris, para que no se junten. */
+	grey?: boolean;
+}
+
+const CoConozca = ({ grey = true }: CoConozcaProps) => {
 	const { t } = useTranslation();
 
 	const contactos: Contacto[] = [
@@ -43,7 +48,7 @@ const CoConozca = () => {
 	];
 
 	return (
-		<div id={t("home.anchors.conozca.id")} className="container-fluid grey">
+		<div id={t("home.anchors.conozca.id")} className={grey ? "container-fluid grey" : "container-fluid"}>
 			<CoTitle titles={t("getInTouch.title")} />
 			<div className="contact-card">
 				<div className="contact-card__text">

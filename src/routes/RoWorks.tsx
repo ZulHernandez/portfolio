@@ -1,6 +1,7 @@
 import CoNavLeft from "../components/general/CoNavLeft";
 import CoTrabajos from "../components/works/CoTrabajos";
 import CoTimeline from "../components/works/CoTimeline";
+import CoConozca from "../components/general/CoConozca";
 import CoSeo from "../components/general/CoSeo";
 
 import { useContext, useEffect } from "react";
@@ -17,6 +18,7 @@ const RoWorks = () => {
 	const anclasWork = [
 		{ text: t("works.heading"), id: t("works.id") },
 		{ text: t("works.timelineAnchorLabel"), id: t("timeline.id") },
+		{ text: t("home.anchors.conozca.label"), id: t("home.anchors.conozca.id") },
 	];
 
 	useEffect(() => {
@@ -33,6 +35,7 @@ const RoWorks = () => {
 			<div>
 				<CoTrabajos />
 				<CoTimeline />
+				<CoConozca grey={false} />
 			</div>
 			<CoNavLeft anclas={anclasWork} />
 		</>

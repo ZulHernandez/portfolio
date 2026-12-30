@@ -6,6 +6,7 @@ import { useLocation } from "react-router-dom";
 import useScreenSize from "../components/context/useScreenSize";
 
 import CoBtn from "../components/general/CoBtn";
+import CoConozca from "../components/general/CoConozca";
 import CoSeo from "../components/general/CoSeo";
 import { resolveLang } from "../utils/experienceData";
 import useExperienceData from "../components/context/useExperienceData";
@@ -66,31 +67,34 @@ const RoResume = () => {
 		.map((job) => toResumeItem(job, lang, resumeLocation));
 
 	return (
-		<div id="resume" className="container-fluid">
-			<CoSeo routeKey="resume" path="/resume" />
-			<CoBtn
-				type={"secondary"}
-				text={t("resume.labels.download")}
-				onClick={() => window.print()}
-				icon={"none"}
-			/>
-			{experiencias.length > 0 && (
-				<div className="resume__sheet" style={{ zoom: width / 1200 }}>
-					<ResumeSheet
-						filtroResumen={filtroResumen}
-						experiencias={experiencias}
-						proyectos={proyectos}
-						variant="screen"
-					/>
-				</div>
-			)}
-			<CoBtn
-				type={"secondary"}
-				text={t("resume.labels.download")}
-				onClick={() => window.print()}
-				icon={"none"}
-			/>
-		</div>
+		<>
+			<div id="resume" className="container-fluid">
+				<CoSeo routeKey="resume" path="/resume" />
+				<CoBtn
+					type={"secondary"}
+					text={t("resume.labels.download")}
+					onClick={() => window.print()}
+					icon={"none"}
+				/>
+				{experiencias.length > 0 && (
+					<div className="resume__sheet" style={{ zoom: width / 1200 }}>
+						<ResumeSheet
+							filtroResumen={filtroResumen}
+							experiencias={experiencias}
+							proyectos={proyectos}
+							variant="screen"
+						/>
+					</div>
+				)}
+				<CoBtn
+					type={"secondary"}
+					text={t("resume.labels.download")}
+					onClick={() => window.print()}
+					icon={"none"}
+				/>
+			</div>
+			<CoConozca />
+		</>
 	);
 };
 

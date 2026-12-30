@@ -2,13 +2,14 @@ import sign from "/sign.svg";
 import signGrey from "/Greysign.svg";
 import menu from "../../assets/imgs/vectores/menu.svg";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useContext, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { NavigationContext } from "../context/NavigationContext";
 import useIsMobile from "../context/useIsMobile";
 import CoLanguageSwitch from "./CoLanguageSwitch";
 import { isActiveLink } from "../../utils/navigation";
+import { goToSection } from "../../utils/scroll";
 import redes from "../context/varRedes";
 
 interface Opcion {
@@ -29,6 +30,7 @@ const opciones: Opcion[] = [
 const CoNav = () => {
 	const { ruta, amplio, setAmplio, setIndexSlot } = useContext(NavigationContext);
 	const { t } = useTranslation();
+	const { search } = useLocation();
 	const isMobile = useIsMobile();
 
 	// Al pasar a escritorio se cierra, para que no reaparezca abierto al volver.
@@ -48,6 +50,22 @@ const CoNav = () => {
 			</Link>
 		);
 	});
+
+	// Todas las páginas cierran con la sección de contacto, menos la de error
+	// (sin `ruta`), que lleva a la de Home.
+	const contactId = t("home.anchors.conozca.id");
+	links.push(
+		<Link
+			key="contact"
+			to={ruta ? { search, hash: contactId } : { pathname: "/", hash: contactId }}
+			onClick={() => {
+				setAmplio(false);
+				if (ruta) goToSection(contactId);
+			}}
+		>
+			<span>{t("nav.contact")}</span>
+		</Link>
+	);
 
 	if (!isMobile) {
 		return (

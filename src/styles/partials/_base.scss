@@ -239,7 +239,7 @@ a {
             width: 100%;
             min-height: calc(100vh - 20rem);
             &--text {
-                @include fnFlex(column, flex-start, flex-end, 15rem);
+                @include fnFlex(column, flex-start, flex-end, min(15rem, 6vh));
                 width: 100%;
             }
         }
