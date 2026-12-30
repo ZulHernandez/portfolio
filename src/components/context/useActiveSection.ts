@@ -19,7 +19,9 @@ const useActiveSection = (ids: string[]): number => {
 			// Una última sección corta puede no llegar a la línea ni al final.
 			const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= scrollHeight - 2;
 			const line = atEnd ? window.innerHeight : window.innerHeight * LINE;
-			setActive(Math.max(0, tops.filter((top) => top <= line).length - 1));
+			// Hasta arriba siempre es la primera, aunque la segunda ya cruce la línea.
+			const index = window.scrollY > 0 ? tops.filter((top) => top <= line).length - 1 : 0;
+			setActive(Math.max(0, index));
 		};
 		const schedule = () => {
 			frame ||= requestAnimationFrame(update);

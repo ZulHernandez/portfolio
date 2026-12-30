@@ -6,7 +6,7 @@
 // dos, para que cada toque caiga en el correcto.
 
 // Botones y enlaces con forma de botón. Los de las tarjetas ya abren con toda la tarjeta.
-.co-btn:not(:where(.work-card *)) {
+.co-btn:not(:where(.work-card *, .project-card *)) {
     @include fnTap();
 }
 
@@ -61,7 +61,6 @@
 .time-line-squema__container-item {
     @include fnTap($x: 0px, $y: 0.75rem);
 }
-.tab-buttons > span,
 .flow-schema-item {
     @include fnTap();
 }

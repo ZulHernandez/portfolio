@@ -1,5 +1,4 @@
 import { useContext, useEffect, useState, useRef, lazy, Suspense } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { NavigationContext } from "../components/context/NavigationContext";
 import { useLocation } from "react-router-dom";
@@ -9,6 +8,7 @@ import CoConozca from "../components/general/CoConozca";
 import CoNavLeft from "../components/general/CoNavLeft";
 import CoSeo from "../components/general/CoSeo";
 import CoBtn from "../components/general/CoBtn";
+import CoProyectos from "../components/about/CoProyectos";
 import RoCarga from "../routes/RoCarga";
 
 const RoSport = lazy(() => import("./about/RoSport"));
@@ -97,21 +97,6 @@ const CoCard = ({ cover, title, author, url }: CoCardProps) => {
 				<h3>{title}</h3>
 				<p>{author}</p>
 			</div>
-		</div>
-	);
-};
-
-interface CoTabProps {
-	status?: string;
-	icon?: string;
-	text?: string;
-}
-
-const CoTab = ({ status, icon, text }: CoTabProps) => {
-	return (
-		<div className={`tab-buttons__item ${status}`}>
-			<img loading="lazy" src={icon} alt={text} />
-			<span className="text-normal">{text}</span>
 		</div>
 	);
 };
@@ -285,6 +270,14 @@ const CoMusic = () => {
 	);
 };
 
+const TABS = [
+	{ key: "music", filtro: 2, icon: music },
+	{ key: "manga", filtro: 4, icon: manga },
+	{ key: "games", filtro: 3, icon: games },
+	{ key: "sport", filtro: 1, icon: sport },
+	{ key: "food", filtro: 5, icon: food },
+];
+
 const RoAbout = () => {
 	const { t } = useTranslation();
 	const { setRuta, setAmplio } = useContext(NavigationContext);
@@ -293,18 +286,10 @@ const RoAbout = () => {
 
 	const anclasAbout = [
 		{ text: t("about.anchors.intro.label"), id: t("about.anchors.intro.id") },
+		{ text: t("about.anchors.projects.label"), id: t("about.anchors.projects.id") },
+		{ text: t("about.anchors.likes.label"), id: t("about.anchors.likes.id") },
 		{ text: t("home.anchors.conozca.label"), id: t("home.anchors.conozca.id") },
 	];
-
-	// Los tabs de "about" eran <span onClick> sin foco ni rol accesible; se
-	// mantiene el <span> (para no anidar el <div> de CoTab dentro de un
-	// <button>) pero se le da semántica y operación por teclado de botón.
-	const onTabKeyDown = (e: ReactKeyboardEvent, activate: () => void) => {
-		if (e.key === "Enter" || e.key === " ") {
-			e.preventDefault();
-			activate();
-		}
-	};
 
 	useEffect(() => {
 		setRuta("/about-me"); // Se ejecuta después del renderizado inicial
@@ -324,82 +309,33 @@ const RoAbout = () => {
 			>
 				<CoTitle as="h1" titles={t("about.intro.title")} />
 				<span className="text-normal">{t("about.intro.subtitle")}</span>
-				<div className="tab">
-					<div className="tab-buttons">
-						<span
-							role="button"
-							tabIndex={0}
-							aria-pressed={filtro == 2}
-							onClick={() => setFiltro(2)}
-							onKeyDown={(e) => onTabKeyDown(e, () => setFiltro(2))}
-						>
-							<CoTab
-								status={filtro == 2 ? "active" : "inactive"}
-								icon={music}
-								text={t("about.tabs.music")}
-							/>
-						</span>
-						<span
-							role="button"
-							tabIndex={0}
-							aria-pressed={filtro == 4}
-							onClick={() => setFiltro(4)}
-							onKeyDown={(e) => onTabKeyDown(e, () => setFiltro(4))}
-						>
-							<CoTab
-								status={filtro == 4 ? "active" : "inactive"}
-								icon={manga}
-								text={t("about.tabs.manga")}
-							/>
-						</span>
-						<span
-							role="button"
-							tabIndex={0}
-							aria-pressed={filtro == 3}
-							onClick={() => setFiltro(3)}
-							onKeyDown={(e) => onTabKeyDown(e, () => setFiltro(3))}
-						>
-							<CoTab
-								status={filtro == 3 ? "active" : "inactive"}
-								icon={games}
-								text={t("about.tabs.games")}
-							/>
-						</span>
-						<span
-							role="button"
-							tabIndex={0}
-							aria-pressed={filtro == 1}
-							onClick={() => setFiltro(1)}
-							onKeyDown={(e) => onTabKeyDown(e, () => setFiltro(1))}
-						>
-							<CoTab
-								status={filtro == 1 ? "active" : "inactive"}
-								icon={sport}
-								text={t("about.tabs.sport")}
-							/>
-						</span>
-						<span
-							role="button"
-							tabIndex={0}
-							aria-pressed={filtro == 5}
-							onClick={() => setFiltro(5)}
-							onKeyDown={(e) => onTabKeyDown(e, () => setFiltro(5))}
-						>
-							<CoTab
-								status={filtro == 5 ? "active" : "inactive"}
-								icon={food}
-								text={t("about.tabs.food")}
-							/>
-						</span>
+				<CoProyectos />
+				<section id={t("about.anchors.likes.id")}>
+					<CoTitle titles={t("about.tabs.title")} />
+					<div className="tab">
+						<div className="tab-buttons">
+							{TABS.map(({ key, filtro: tab, icon }) => (
+								<button
+									key={key}
+									type="button"
+									className={`tab-buttons__item${filtro === tab ? " active" : ""}`}
+									aria-pressed={filtro === tab}
+									onClick={() => setFiltro(tab)}
+								>
+									<img src={icon} alt="" />
+									<span>{t(`about.tabs.${key}`)}</span>
+								</button>
+							))}
+						</div>
 					</div>
-				</div>
-				<Suspense fallback={<RoCarga />}>
-					{filtro === 1 && <RoSport />}
-					{filtro === 2 && <CoMusic />}
-					{filtro === 3 && <RoGames />}
-					{filtro === 4 && <RoManga />}
-					{filtro === 5 && <RoComida />}
-				</Suspense>
+					<Suspense fallback={<RoCarga />}>
+						{filtro === 1 && <RoSport />}
+						{filtro === 2 && <CoMusic />}
+						{filtro === 3 && <RoGames />}
+						{filtro === 4 && <RoManga />}
+						{filtro === 5 && <RoComida />}
+					</Suspense>
+				</section>
 			</div>
 			<CoConozca></CoConozca>
 			<CoNavLeft anclas={anclasAbout} />

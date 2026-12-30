@@ -10,6 +10,12 @@
         padding: 15rem 10rem;
     }
     @include fnMobilePage(15rem, 8rem);
+    > section {
+        @include fnFlex(column, flex-start, center, 5rem);
+        width: 100%;
+        padding-top: 5rem;
+        scroll-margin-top: 5rem;
+    }
     .tab {
         @include fnFlex(row, center, center, 5rem);
         width: 100%;
@@ -17,39 +23,42 @@
             @include fnFlex(row, space-between, center, 1rem);
             width: 100%;
             &__item {
-                @include fnFlex(row, center, center, 1rem);
-                @include fnCard();
+                @include fnFlex(row, center, center, 0.8rem);
                 padding: 1rem 2rem;
+                border: 0.15rem solid $shade-800;
+                border-radius: 5rem;
+                background-color: $shade-0;
                 cursor: pointer;
                 transition: all 0.3s ease-in-out;
                 &:hover {
-                    text-decoration: underline;
+                    background-color: $shade-100;
                 }
                 img {
                     width: 2rem;
                     height: 2rem;
-                    @include tablet {
-                        width: 3rem;
-                        height: 3rem;
-                    }
+                }
+                span {
+                    @include fnFont("Raleway-SemiBold", 1.4rem, none, $shade-800);
                 }
                 &.active {
-                    background-color: $shade-0;
-                    border-radius: 5px;
+                    background-color: $shade-800;
+                    img {
+                        filter: brightness(0) invert(1);
+                    }
                     span {
-                        display: block;
-                        @include tablet {
-                            display: none;
-                        }
+                        color: $shade-0;
                     }
                 }
-                &.inactive {
-                    opacity: 25%;
-                    span {
-                        display: block;
-                        @include tablet {
-                            display: none;
-                        }
+                // Cinco en una sola fila: el nombre va debajo del ícono.
+                @include mobile {
+                    @include fnFlex(column, center, center, 4px);
+                    flex: 1 1 0;
+                    min-width: 0;
+                    padding: 8px 2px;
+                    border-radius: 10px;
+                    img {
+                        width: 20px;
+                        height: 20px;
                     }
                 }
             }
@@ -230,6 +239,66 @@
                 &-item {
                     @include fnFlex(row, center, flex-start, 0rem);
                 }
+            }
+        }
+    }
+}
+
+// Proyecto personal. Toda la tarjeta abre el sitio: su enlace se estira sobre ella.
+.project-card {
+    @include fnFlex(row, flex-start, stretch, 5rem);
+    @include fnCard();
+    @include fnMobileFull();
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    @include mobile {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    &:has(a:focus-visible) {
+        outline: 0.3rem solid $red-800;
+        outline-offset: 0.4rem;
+    }
+    &__stage {
+        @include fnFlex(row, space-evenly, flex-end, 0rem);
+        flex: 0 0 58%;
+        align-self: center;
+        min-width: 0;
+        box-sizing: border-box;
+        aspect-ratio: 16 / 10;
+        padding: 0 4%;
+        border-radius: 1rem;
+        // La mesa donde se apoyan los vasos
+        background-image: linear-gradient(transparent 82%, rgba($shade-900, 0.12) 82%);
+        img {
+            height: auto;
+            margin-bottom: 7%;
+            transition: transform 0.4s ease-in-out;
+        }
+        @include mobile {
+            flex: none;
+            width: 100%;
+        }
+    }
+    &:hover &__stage img:nth-child(2) {
+        transform: translateY(-2%);
+    }
+    &__body {
+        @include fnFlex(column, center, flex-start, 2rem);
+        flex: 1;
+        min-width: 0;
+        h3 {
+            @include fnFont("Raleway-Bold", 3.2rem, none, $shade-700);
+        }
+        a {
+            outline: none;
+            margin-top: 1rem;
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 2rem;
             }
         }
     }

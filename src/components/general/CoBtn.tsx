@@ -73,6 +73,23 @@ const CoBtn = ({ type, text, link, icon, onClick, style, ariaLabel }: CoBtnProps
 		</div>
 	);
 
+	// Otro sitio: se abre en otra pestaña.
+	if (link?.startsWith("http")) {
+		return (
+			<a
+				className="co-btn"
+				href={link}
+				target="_blank"
+				rel="noopener noreferrer"
+				onClick={onClick}
+				style={style}
+				aria-label={ariaLabel}
+			>
+				{content}
+			</a>
+		);
+	}
+
 	if (link) {
 		return (
 			<Link className="co-btn" to={link} onClick={onClick} style={style} aria-label={ariaLabel}>

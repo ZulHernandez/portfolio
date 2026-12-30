@@ -2009,13 +2009,31 @@
       "intro": {
         "id": "esto-soy-yo",
         "label": "Esto soy yo"
+      },
+      "projects": {
+        "id": "lo-que-hago",
+        "label": "Lo que hago por gusto"
+      },
+      "likes": {
+        "id": "lo-que-me-gusta",
+        "label": "Lo que me gusta"
       }
     },
     "intro": {
       "title": "Este soy yo",
-      "subtitle": "Te dejo este apartado para que conozcas más sobre mí; más allá de mi trabajo hay otras cosas sobre mí que pueden ser interesantes."
+      "subtitle": "Cuando cierro Figma sigo haciendo cosas: programo por gusto, toco la guitarra, nado y cocino. Aquí hay un poco de todo eso."
+    },
+    "projects": {
+      "title": "Lo que hago por gusto",
+      "open": "Ver {{name}}",
+      "openAlt": "Ver {{name}} (se abre en otra pestaña)",
+      "salud": {
+        "text": "Un catálogo de cócteles que hice porque tenía ganas. Cada bebida tiene su vaso en 3D, con sus ingredientes por capas, sus calorías y su grado de alcohol. Puedes filtrar por licor, color o vaso, y cambiar el idioma.",
+        "imgAlt": "Tres vasos en 3D de ¡Salud!: dos servidos y una copa con sus ingredientes separados por capas"
+      }
     },
     "tabs": {
+      "title": "Lo que me gusta",
       "music": "Música",
       "manga": "Manga",
       "games": "Juegos",
@@ -2128,7 +2146,7 @@
     },
     "about": {
       "title": "Sobre mí | Saúl Hernández",
-      "description": "Conoce a Saúl Hernández más allá del diseño: música, deportes, videojuegos, manga y comida."
+      "description": "Conoce a Saúl Hernández más allá del diseño: proyectos personales, música, natación, videojuegos, manga y cocina."
     },
     "io": {
       "title": "IO, un sistema para tres marcas | Caso de estudio",

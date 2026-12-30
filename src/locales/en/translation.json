@@ -2009,13 +2009,31 @@
       "intro": {
         "id": "this-is-me",
         "label": "This is me"
+      },
+      "projects": {
+        "id": "what-i-make",
+        "label": "What I make for fun"
+      },
+      "likes": {
+        "id": "what-i-enjoy",
+        "label": "What I enjoy"
       }
     },
     "intro": {
       "title": "This is me",
-      "subtitle": "I leave you this section so you can learn more about me — beyond my work, there are other things about me that may be interesting."
+      "subtitle": "When I close Figma, I keep making things: I code for fun, play guitar, swim and cook. Here's a bit of all that."
+    },
+    "projects": {
+      "title": "What I make for fun",
+      "open": "See {{name}}",
+      "openAlt": "See {{name}} (opens in a new tab)",
+      "salud": {
+        "text": "A cocktail catalog I made because I felt like it. Each drink has its own 3D glass, with its ingredients in layers, its calories and its alcohol content. You can filter by liquor, color or glass, and switch languages.",
+        "imgAlt": "Three 3D glasses from ¡Salud!: two served and one coupe with its ingredients separated into layers"
+      }
     },
     "tabs": {
+      "title": "What I enjoy",
       "music": "Music",
       "manga": "Manga",
       "games": "Games",
@@ -2128,7 +2146,7 @@
     },
     "about": {
       "title": "About Me | Saúl Hernández",
-      "description": "Get to know Saúl Hernández beyond design: music, sports, games, manga, and food."
+      "description": "Meet Saúl Hernández beyond design: personal projects, music, swimming, video games, manga and cooking."
     },
     "io": {
       "title": "IO, one system for three brands | Case Study",
