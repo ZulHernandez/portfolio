@@ -11,10 +11,6 @@ interface CoWorkCardProps {
 	activeTag?: string;
 }
 
-// Dos tarjetas por fila: cada una descuenta la mitad del espacio entre ellas
-// (1.5rem) y su propio relleno (5rem), para terminar justo donde la de fila completa.
-const HALF_WIDTH = "calc(50% - 6.5rem)";
-
 // Movimiento en px a partir del cual un clic sobre el modelo 3D es un arrastre.
 const DRAG_PX = 5;
 
@@ -51,12 +47,7 @@ const CoWorkCard = ({ trabajo, index, activeTag }: CoWorkCardProps) => {
 			className="work-card"
 			style={{
 				flexDirection: isFullRow ? "row" : "column",
-				width:
-					isMobile
-						? "calc(100% - 5rem)"
-						: isFullRow
-						? "100%"
-						: HALF_WIDTH,
+				gridColumn: isFullRow ? "1 / -1" : undefined,
 			}}
 		>
 			{trabajo.model ? (

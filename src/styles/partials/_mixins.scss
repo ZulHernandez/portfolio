@@ -40,6 +40,18 @@
     gap: $gap;
 }
 
+// Listado de tarjetas de trabajo: dos columnas en escritorio, una en celular. Va
+// en cuadrícula para que el ancho no dependa del relleno de la tarjeta, que cambia
+// con transición a los 1200px: con flex, la segunda se caía de la fila.
+@mixin fnWorkGrid() {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 // Breakpoints: 860px (mobile) and 1200px (tablet) cover the vast majority of
 // this file's responsive rules. The mobile value must match MOBILE_BREAKPOINT
 // in utils/breakpoints.ts. breakpoint($max-width) covers the rest.
