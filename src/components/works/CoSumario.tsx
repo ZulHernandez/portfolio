@@ -31,7 +31,7 @@ const CoSumario = ({ slug, title, date, description, role, sector, team }: CoSum
 					<div className="sumario-card__body-text">
 						<div className="sumario-card__body-text-upper">
 							<div className="sumario-card__body-text-upper-head">
-								<h2>{title}</h2>
+								<h1>{title}</h1>
 								<span>{date}</span>
 							</div>
 							<span className="text-normal">{description}</span>

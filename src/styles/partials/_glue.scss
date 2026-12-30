@@ -31,7 +31,7 @@
                     &-head {
                         @include fnFlex(row, space-between, center, 2rem);
                         width: 100%;
-                        h2 {
+                        h1 {
                             @include fnFont("Raleway-SemiBold", 2.4rem, none, $shade-800);
                         }
                         span {

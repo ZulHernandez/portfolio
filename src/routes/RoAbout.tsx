@@ -319,7 +319,7 @@ const RoAbout = () => {
 				className="container-fluid"
 				style={{ minHeight: "50vh" }}
 			>
-				<CoTitle titles={t("about.intro.title")} />
+				<CoTitle as="h1" titles={t("about.intro.title")} />
 				<span className="text-normal">{t("about.intro.subtitle")}</span>
 				<div className="tab">
 					<div className="tab-buttons">

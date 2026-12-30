@@ -139,6 +139,11 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 	const habilidades = t("resume.skills.categories", { returnObjects: true }) as string[][];
 	const resumenes = t("resume.summaries.categories", { returnObjects: true }) as string[][];
 
+	// La copia para imprimir está en todas las páginas: su título es un <div> con
+	// rol de encabezado para no sumar otro h1 al de la página.
+	const Title = variant === "screen" ? "h1" : "div";
+	const titleRole = variant === "screen" ? {} : { role: "heading", "aria-level": 1 };
+
 	// Cada tarjeta se arma una sola vez; lo que cambia entre variantes es
 	// nada más cómo se agrupan (ver el prop `variant` arriba).
 	const contactCard = <InfoCard info={infoBySlug.contact} />;
@@ -190,7 +195,7 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 	return (
 		<div className="resume__sheet-body">
 			<div className="resume__sheet-header">
-				<h1 className="resume__sheet-header__title">
+				<Title className="resume__sheet-header__title" {...titleRole}>
 					<span
 						className="resume__sheet-header__name"
 						style={{ color: RESUME_CATEGORY_COLORS[filtroResumen] }}
@@ -204,7 +209,7 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 							company: experiencias[0].empresa,
 						})}
 					</span>
-				</h1>
+				</Title>
 				<hr />
 			</div>
 			{variant === "screen" ? (

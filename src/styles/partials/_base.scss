@@ -134,6 +134,7 @@ a {
 .div-title {
     @include fnFlex(row, flex-start, center, 2rem);
     width: 100%;
+    h1,
     h2 {
         @include fnFont("Raleway-Bold", 3.2rem, none, $shade-700);
     }

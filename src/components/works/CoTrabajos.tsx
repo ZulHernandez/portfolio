@@ -70,7 +70,7 @@ const CoTrabajos = () => {
 
 	return (
 		<div id={t("works.id")} className="container-fluid">
-			<CoTitle titles={t("works.heading")} />
+			<CoTitle as="h1" titles={t("works.heading")} />
 			<span className="text-normal">{t("works.chooseTag")}</span>
 			<div className="tags-list">
 				{trabajos.length > 0 && (
