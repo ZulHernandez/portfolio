@@ -5574,6 +5574,7 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   align-items: flex-start;
   gap: 1rem;
   width: 100%;
+  min-width: 0;
 }
 #sumario .sumario-card__body-text,
 #summary .sumario-card__body-text {
@@ -5634,8 +5635,8 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   flex-direction: row;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 5rem;
-  padding: 0px 5rem;
+  gap: 3rem;
+  width: 100%;
   padding-bottom: 2rem;
 }
 @media (max-width: 1200px) {
