@@ -23,6 +23,7 @@ const RoWorks = preloadable(() => import("./routes/RoWorks"));
 const RoResume = React.lazy(() => import("./routes/RoResume"));
 const RoAbout = React.lazy(() => import("./routes/RoAbout"));
 const RoError = React.lazy(() => import("./routes/RoError"));
+const RoCase = React.lazy(() => import("./routes/works/RoCase"));
 const RoIO = React.lazy(() => import("./routes/works/RoIO"));
 const RoTopito = React.lazy(() => import("./routes/works/RoTopito"));
 const RoArte = React.lazy(() => import("./routes/works/RoArte"));
@@ -68,13 +69,15 @@ function App() {
 					<Routes>
 						<Route path="/" element={<RoHome />} />
 						<Route path="/works" element={<RoWorks />} />
-						<Route path="/works/io" element={<RoIO />} />
-						<Route path="/works/topito" element={<RoTopito />} />
-						<Route path="/works/arte" element={<RoArte />} />
-						<Route path="/works/glue" element={<RoGLUE />} />
-						<Route path="/works/movilidad" element={<RoMovilidad />} />
-						<Route path="/works/activa" element={<RoActiva />} />
-						<Route path="/works/hubbub" element={<RoHUBBUB />} />
+						<Route element={<RoCase />}>
+							<Route path="/works/io" element={<RoIO />} />
+							<Route path="/works/topito" element={<RoTopito />} />
+							<Route path="/works/arte" element={<RoArte />} />
+							<Route path="/works/glue" element={<RoGLUE />} />
+							<Route path="/works/movilidad" element={<RoMovilidad />} />
+							<Route path="/works/activa" element={<RoActiva />} />
+							<Route path="/works/hubbub" element={<RoHUBBUB />} />
+						</Route>
 						<Route path="/resume" element={<RoResume />} />
 						<Route path="/about-me" element={<RoAbout />} />
 						<Route path="*" element={<RoError />} />

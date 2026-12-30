@@ -73,6 +73,8 @@
     "nextAlt": "Show next experience"
   },
   "caseStudy": {
+    "next": "Next case",
+    "seeAll": "See all works",
     "summary": {
       "id": "summary",
       "label": "Summary"

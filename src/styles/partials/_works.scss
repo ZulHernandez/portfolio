@@ -253,6 +253,24 @@
     }
 }
 
+.case-end {
+    .work-list {
+        width: 100%;
+    }
+    .work__cta {
+        @include fnFlex(row, flex-end, center, 1rem);
+        width: 100%;
+    }
+}
+
+// Si el caso no termina en gris, el mismo divisor que separa sus secciones.
+div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
+    content: "";
+    width: 80%;
+    border: 0.2rem solid #ccc;
+    border-radius: 5rem;
+}
+
 // Visor 3D (CoModelViewer): 16:9 como las portadas, pero crece hasta la altura de
 // la tarjeta si el texto de al lado es más alto, y nunca baja de 260px para que el
 // modelo no se vea chico en columnas angostas.

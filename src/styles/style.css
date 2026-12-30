@@ -1802,6 +1802,25 @@ footer img {
   }
 }
 
+.case-end .work-list {
+  width: 100%;
+}
+.case-end .work__cta {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
+  content: "";
+  width: 80%;
+  border: 0.2rem solid #ccc;
+  border-radius: 5rem;
+}
+
 .model-cover {
   position: relative;
   flex-shrink: 0;

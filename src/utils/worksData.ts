@@ -7,6 +7,14 @@ import type { TrabajoItem, WorkEntry } from "../types";
 import { formatDateRange, type Lang } from "./experienceData";
 import { WORK_ASSETS } from "../components/context/worksAssets";
 
+/** El caso que sigue a `slug` en works.json; después del último va el primero. */
+export const nextCase = (works: WorkEntry[], slug: string): WorkEntry | undefined => {
+	const cases = works.filter((work) => work.hasDetail);
+	const index = cases.findIndex((work) => work.slug === slug);
+	const next = cases[(index + 1) % cases.length];
+	return index === -1 || next.slug === slug ? undefined : next;
+};
+
 export const toTrabajoItem = (work: WorkEntry, lang: Lang): TrabajoItem => {
 	const assets = WORK_ASSETS[work.slug];
 
