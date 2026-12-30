@@ -11,6 +11,8 @@
         width: calc(100% - 4rem);
         @include mobile {
             @include fnFlex(column, center, center, 3rem);
+            box-sizing: border-box;
+            width: 100%;
         }
         &__photo {
             border-radius: 1rem;
@@ -84,7 +86,9 @@
                 padding: 5rem;
                 @include mobile {
                     @include fnFlex(column, center, center, 5rem);
-                    width: calc(100% - 10rem);
+                    box-sizing: border-box;
+                    width: 100%;
+                    padding: 4rem 3rem;
                     border-width: 0.4rem;
                 }
                 &__item {
@@ -133,6 +137,7 @@
         @include fnFlex(column, center, center, 3rem);
         @include fnCard();
         width: calc(100% - 4rem);
+        @include fnMobileFull();
         @include mobile {
             padding: 3rem;
         }
@@ -249,9 +254,7 @@
                 @include fnFlex(row, center, center, 3rem);
                 @include fnCard();
                 width: 100%;
-                @include mobile {
-                    width: calc(100% - 4rem);
-                }
+                @include fnMobileFull();
                 &-schema {
                     @include fnFlex(column, center, flex-start, 1rem);
                 }
@@ -266,6 +269,7 @@
             clip-path: fill-box;
             width: calc(100% - 10rem);
             margin: 0rem 5rem;
+            @include fnMobileFull();
             .bullet__body__card {
                 margin: 3rem 0px;
             }
@@ -282,6 +286,7 @@
         @include fnFlex(row, flex-end, center, -1rem);
         width: calc(100% - 10rem);
         margin: 0.5rem 5rem 0px 5rem;
+        @include fnMobileFull();
     }
 }
 
@@ -295,6 +300,7 @@
             overflow-x: auto;
             width: calc(100% - 10rem);
             margin: 0rem 5rem;
+            @include fnMobileFull();
             &__card {
                 @include fnFlex(column, center, center, 2rem);
                 @include fnCard();
@@ -348,6 +354,7 @@
         @include fnFlex(row, flex-end, center, -1rem);
         width: calc(100% - 10rem);
         margin: 0.5rem 5rem 0px 5rem;
+        @include fnMobileFull();
     }
 
     #server {
@@ -356,6 +363,7 @@
         clip-path: none;
         padding: 3rem 0px;
         width: calc(100% - 10rem);
+        @include fnMobileFull();
         @include mobile {
             @include fnFlex(column, center, center, 3rem);
         }
@@ -365,6 +373,7 @@
                 width: calc(100% - 7.5rem);
                 margin: 0rem;
             }
+            @include fnMobileFull();
             &-header-tech {
                 @include breakpoint(400px) {
                     display: none;

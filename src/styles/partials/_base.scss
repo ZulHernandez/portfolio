@@ -152,6 +152,7 @@ a {
     @include tablet {
         padding: 7.5rem 10rem 5rem 10rem;
     }
+    @include fnMobilePage(6.5rem, 5rem);
     &.grey {
         background-image: url("../assets/imgs/general/noise.webp");
         background-repeat: repeat;
@@ -160,6 +161,7 @@ a {
         @include tablet {
             padding: 7.5rem 10rem 5rem 10rem;
         }
+        @include fnMobilePage(6.5rem, 5rem);
     }
 }
 
@@ -221,6 +223,9 @@ a {
     border-radius: 1rem;
     @include mobile {
         @include fnFlex(column, flex-start, center, 0rem);
+        // Su contenido empieza en el mismo margen que las páginas
+        width: calc(100% - 2 * #{$mobile-side});
+        padding: 1.5rem calc(#{$mobile-side} - 1rem);
     }
     &__sup {
         @include fnFlex(row, space-between, center, 2rem);

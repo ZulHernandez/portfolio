@@ -8,6 +8,7 @@
     @include tablet {
         padding: 15rem 10rem;
     }
+    @include fnMobilePage(15rem, 8rem);
     .work-card__body-info-tags {
         @include fnFlex(row, flex-start, center, 1rem);
         flex-wrap: wrap;

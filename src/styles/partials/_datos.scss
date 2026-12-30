@@ -52,6 +52,9 @@
         @include fnFlex(row, flex-start, center, 1.5rem);
         // Deja lugar para el valor junto a la barra más larga
         padding-right: max(13rem, 88px);
+        @include mobile {
+            padding-right: max(17rem, 104px);
+        }
         i {
             display: block;
             flex-shrink: 0;

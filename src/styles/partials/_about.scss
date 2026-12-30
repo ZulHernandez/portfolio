@@ -9,6 +9,7 @@
     @include tablet {
         padding: 15rem 10rem;
     }
+    @include fnMobilePage(15rem, 8rem);
     .tab {
         @include fnFlex(row, center, center, 5rem);
         width: 100%;
@@ -184,6 +185,9 @@
             img {
                 width: 30rem;
                 transition: all 0.3s ease-in-out;
+                @include mobile {
+                    width: 24rem;
+                }
             }
         }
     }

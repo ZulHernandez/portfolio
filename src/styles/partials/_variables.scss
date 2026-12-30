@@ -28,3 +28,7 @@ $liverpool-700: #A0006C;
 $liverpool-500: #E10098;
 $liverpool-300: #EB54BA;
 $liverpool-100: #F6B0DF;
+
+// Margen lateral de todas las páginas en celular y tablet chica: 20px hasta los 480px
+// de ancho y crece hasta 48px a los 860. MOBILE_SIDE en utils/breakpoints.ts lo repite.
+$mobile-side: clamp(20px, calc(20px + (100vw - 480px) * 0.074), 48px);

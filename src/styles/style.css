@@ -220,6 +220,11 @@ a {
     padding: 7.5rem 10rem 5rem 10rem;
   }
 }
+@media (max-width: 860px) {
+  .container-fluid {
+    padding: 6.5rem clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) 5rem;
+  }
+}
 .container-fluid.grey {
   background-image: url("../assets/imgs/general/noise.webp");
   background-repeat: repeat;
@@ -229,6 +234,11 @@ a {
 @media (max-width: 1200px) {
   .container-fluid.grey {
     padding: 7.5rem 10rem 5rem 10rem;
+  }
+}
+@media (max-width: 860px) {
+  .container-fluid.grey {
+    padding: 6.5rem clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) 5rem;
   }
 }
 
@@ -335,6 +345,8 @@ a {
     justify-content: flex-start;
     align-items: center;
     gap: 0rem;
+    width: calc(100% - 2 * clamp(20px, 20px + (100vw - 480px) * 0.074, 48px));
+    padding: 1.5rem calc(clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) - 1rem);
   }
 }
 .nav-header__sup {
@@ -836,6 +848,12 @@ footer {
     align-items: center;
     gap: 8rem;
     padding: 20rem 10rem 10rem 10rem;
+  }
+}
+@media (max-width: 860px) {
+  #hola,
+  #hello {
+    padding: 17rem clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) 8rem;
   }
 }
 #hola #hola-head,
@@ -1367,6 +1385,11 @@ footer img {
     text-align: center;
   }
 }
+@media (max-width: 860px) {
+  .div-error {
+    padding: 0rem clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) 0rem;
+  }
+}
 .div-error img {
   width: 30rem;
 }
@@ -1421,6 +1444,12 @@ footer img {
   #mis-trabajos,
   #my-works {
     padding: 15rem 10rem;
+  }
+}
+@media (max-width: 860px) {
+  #mis-trabajos,
+  #my-works {
+    padding: 15rem clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) 8rem;
   }
 }
 #mis-trabajos .work-card__body-info-tags,
@@ -1988,6 +2017,12 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
     padding: 15rem 10rem;
   }
 }
+@media (max-width: 860px) {
+  #esto-soy-yo,
+  #this-is-me {
+    padding: 15rem clamp(20px, 20px + (100vw - 480px) * 0.074, 48px) 8rem;
+  }
+}
 #esto-soy-yo .tab,
 #this-is-me .tab {
   display: flex;
@@ -2358,6 +2393,12 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
 #this-is-me .frame-container div img {
   width: 30rem;
   transition: all 0.3s ease-in-out;
+}
+@media (max-width: 860px) {
+  #esto-soy-yo .frame-container div img,
+  #this-is-me .frame-container div img {
+    width: 24rem;
+  }
 }
 #esto-soy-yo .receipe,
 #this-is-me .receipe {
@@ -5553,6 +5594,8 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
     justify-content: center;
     align-items: center;
     gap: 3rem;
+    box-sizing: border-box;
+    width: 100%;
   }
 }
 #sumario .sumario-card__photo,
@@ -5736,7 +5779,9 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
     justify-content: center;
     align-items: center;
     gap: 5rem;
-    width: calc(100% - 10rem);
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4rem 3rem;
     border-width: 0.4rem;
   }
 }
@@ -5850,6 +5895,14 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
 }
 .tokens-list__card {
   width: calc(100% - 4rem);
+}
+@media (max-width: 860px) {
+  .tokens-list__card {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 @media (max-width: 860px) {
   .tokens-list__card {
@@ -6088,7 +6141,10 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
 @media (max-width: 860px) {
   #mejora-de-insumos .bullet__body__card,
   #improvement-of-inputs .bullet__body__card {
-    width: calc(100% - 4rem);
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 #mejora-de-insumos .bullet__body__card-schema,
@@ -6124,6 +6180,15 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   width: calc(100% - 10rem);
   margin: 0rem 5rem;
 }
+@media (max-width: 860px) {
+  #mejora-de-insumos .bullet__carrousel,
+  #improvement-of-inputs .bullet__carrousel {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
 #mejora-de-insumos .bullet__carrousel .bullet__body__card,
 #improvement-of-inputs .bullet__carrousel .bullet__body__card {
   margin: 3rem 0px;
@@ -6142,6 +6207,15 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   gap: -1rem;
   width: calc(100% - 10rem);
   margin: 0.5rem 5rem 0px 5rem;
+}
+@media (max-width: 860px) {
+  #mejora-de-insumos .carrousel-nav,
+  #improvement-of-inputs .carrousel-nav {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 #automatizacion-de-procesos .plugins,
@@ -6163,6 +6237,15 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   overflow-x: auto;
   width: calc(100% - 10rem);
   margin: 0rem 5rem;
+}
+@media (max-width: 860px) {
+  #automatizacion-de-procesos .plugins-carrousel,
+  #automation-of-processes .plugins-carrousel {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 #automatizacion-de-procesos .plugins-carrousel__card,
 #automation-of-processes .plugins-carrousel__card {
@@ -6279,6 +6362,15 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   width: calc(100% - 10rem);
   margin: 0.5rem 5rem 0px 5rem;
 }
+@media (max-width: 860px) {
+  #automatizacion-de-procesos .carrousel-nav,
+  #automation-of-processes .carrousel-nav {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
 #automatizacion-de-procesos #server,
 #automation-of-processes #server {
   overflow-x: unset;
@@ -6286,6 +6378,15 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   clip-path: none;
   padding: 3rem 0px;
   width: calc(100% - 10rem);
+}
+@media (max-width: 860px) {
+  #automatizacion-de-procesos #server,
+  #automation-of-processes #server {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 @media (max-width: 860px) {
   #automatizacion-de-procesos #server,
@@ -6306,6 +6407,15 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
   #automation-of-processes #server .plugins-carrousel__card {
     width: calc(100% - 7.5rem);
     margin: 0rem;
+  }
+}
+@media (max-width: 860px) {
+  #automatizacion-de-procesos #server .plugins-carrousel__card,
+  #automation-of-processes #server .plugins-carrousel__card {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 @media (max-width: 400px) {
@@ -8011,7 +8121,7 @@ iframe {
 }
 @media (max-width: 860px) {
   .screens {
-    width: 90%;
+    gap: 2rem;
   }
 }
 .screens img {
@@ -8020,7 +8130,7 @@ iframe {
 }
 @media (max-width: 860px) {
   .screens img {
-    width: calc(100% - 35rem);
+    width: calc((100% - 4rem) / 3);
   }
 }
 @media (max-width: 860px) {
@@ -8518,7 +8628,10 @@ iframe {
 }
 @media (max-width: 860px) {
   .activa-account-card {
+    box-sizing: border-box;
     width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
 .activa-account-card h3 {
@@ -8566,6 +8679,11 @@ iframe {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
+  }
+}
+@media (max-width: 400px) {
+  .activa-flows {
+    gap: 1.5rem;
   }
 }
 .activa-flows__legend {
@@ -8678,6 +8796,13 @@ iframe {
     text-align: left;
   }
 }
+@media (max-width: 400px) {
+  .activa-flow__steps li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    -moz-column-gap: 7px;
+         column-gap: 7px;
+  }
+}
 .activa-flow__steps li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -8760,6 +8885,12 @@ iframe {
     grid-column: 2;
     width: 100%;
     padding: 6px 8px;
+  }
+}
+@media (max-width: 400px) {
+  .activa-flow__branch {
+    gap: 5px;
+    padding: 6px;
   }
 }
 .activa-flow__branch img {
@@ -9021,6 +9152,14 @@ iframe {
   padding: 1.75rem 2rem;
   color: #fff;
 }
+@media (max-width: 860px) {
+  .activa-phase-card {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
 .activa-phase-card img {
   width: 2.4rem;
   height: 2.4rem;
@@ -9088,6 +9227,14 @@ iframe {
   gap: 0.8rem;
   width: 100%;
   padding-left: 1.8rem;
+}
+@media (max-width: 860px) {
+  .activa-homologacion-bullets {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 .activa-homologacion-bullets li {
   font-family: "Raleway-Medium", sans-serif;
@@ -9651,6 +9798,11 @@ iframe {
   align-items: center;
   gap: 1.5rem;
   padding-right: max(13rem, 88px);
+}
+@media (max-width: 860px) {
+  .compare__bar {
+    padding-right: max(17rem, 104px);
+  }
 }
 .compare__bar i {
   display: block;

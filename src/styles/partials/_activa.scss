@@ -97,9 +97,7 @@
     @include fnCard();
     width: calc((100% - 4rem) / 2);
     @include fnFlex(column, flex-start, flex-start, 2rem);
-    @include mobile {
-        width: 100%;
-    }
+    @include fnMobileFull();
     h3 {
         @include fnFont("Raleway-Bold", 2.2rem, none, $shade-800);
         &.is-n4 {
@@ -128,6 +126,9 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 3rem;
+    }
+    @include breakpoint(400px) {
+        gap: 1.5rem;
     }
     &__legend {
         @include fnFlex(row, flex-start, center, 1.2rem);
@@ -189,6 +190,10 @@
                 flex: none;
                 text-align: left;
             }
+            @include breakpoint(400px) {
+                grid-template-columns: 40px minmax(0, 1fr);
+                column-gap: 7px;
+            }
             // Conector con el paso siguiente
             &:not(:last-child)::after {
                 content: "";
@@ -246,6 +251,10 @@
             grid-column: 2;
             width: 100%;
             padding: 6px 8px;
+        }
+        @include breakpoint(400px) {
+            gap: 5px;
+            padding: 6px;
         }
         img {
             width: 2.4rem;
@@ -425,6 +434,7 @@
     border-radius: 1.5rem;
     padding: 1.75rem 2rem;
     color: $shade-0;
+    @include fnMobileFull();
     img {
         width: 2.4rem;
         height: 2.4rem;
@@ -463,6 +473,7 @@
     @include fnFlex(column, flex-start, flex-start, 0.8rem);
     width: 100%;
     padding-left: 1.8rem;
+    @include fnMobileFull();
     li {
         @include fnFont("Raleway-Medium", 1.6rem, none, $shade-700);
     }

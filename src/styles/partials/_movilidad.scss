@@ -869,13 +869,13 @@ iframe {
     @include fnFlex(row, center, center, 5rem);
     width: 100%;
     @include mobile {
-        width: 90%;
+        gap: 2rem;
     }
     img {
         width: calc((100% - 40rem) / 5);
         height: auto;
         @include mobile {
-            width: calc((100% - 35rem));
+            width: calc((100% - 4rem) / 3);
         }
     }
     #hubbub-1,

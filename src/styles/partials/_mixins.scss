@@ -40,6 +40,23 @@
     gap: $gap;
 }
 
+// Margen de una sección en celular (ver $mobile-side en _variables.scss).
+@mixin fnMobilePage($top, $bottom) {
+    @include mobile {
+        padding: $top $mobile-side $bottom;
+    }
+}
+
+// Bloque con relleno propio que en celular ocupa justo el ancho de la página.
+@mixin fnMobileFull() {
+    @include mobile {
+        box-sizing: border-box;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
 // Listado de tarjetas de trabajo: dos columnas en escritorio, una en celular. Va
 // en cuadrícula para que el ancho no dependa del relleno de la tarjeta, que cambia
 // con transición a los 1200px: con flex, la segunda se caía de la fila.

@@ -10,6 +10,7 @@
         @include fnFlex(column, center, center, 8rem);
         padding: 20rem 10rem 10rem 10rem;
     }
+    @include fnMobilePage(17rem, 8rem);
     #hola-head {
         @include fnFlex(row, flex-start, center, 8rem);
         @include tablet {
