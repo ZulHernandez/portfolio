@@ -124,7 +124,9 @@ interface ResumeSheetProps {
 	// así que una columna angosta (Contacto/Skills) termina empujada hasta
 	// abajo por lo alta que es Experiencia. Por eso "screen" arma dos
 	// contenedores flex de verdad, cada uno con su propio flujo vertical.
-	variant: "screen" | "print";
+	// "mobile" es la de pantalla en celular: una columna, en el orden de la
+	// impresa, con letra de tamaño normal (ver .resume__sheet--mobile).
+	variant: "screen" | "mobile" | "print";
 }
 
 const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: ResumeSheetProps) => {
@@ -153,8 +155,8 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 
 	// La copia para imprimir está en todas las páginas: su título es un <div> con
 	// rol de encabezado para no sumar otro h1 al de la página.
-	const Title = variant === "screen" ? "h1" : "div";
-	const titleRole = variant === "screen" ? {} : { role: "heading", "aria-level": 1 };
+	const Title = variant === "print" ? "div" : "h1";
+	const titleRole = variant === "print" ? { role: "heading", "aria-level": 1 } : {};
 
 	// Cada tarjeta se arma una sola vez; lo que cambia entre variantes es
 	// nada más cómo se agrupan (ver el prop `variant` arriba).

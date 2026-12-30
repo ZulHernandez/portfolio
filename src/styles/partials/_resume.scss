@@ -131,6 +131,88 @@
     }
 }
 
+// El currículum en celular: una columna que se lee sin acercar la pantalla.
+.resume__sheet--mobile {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px 20px;
+    border-radius: 12px;
+    line-height: 1.4;
+    .resume__sheet-body {
+        gap: 20px;
+    }
+    .resume__sheet-header {
+        gap: 12px;
+        &__title {
+            gap: 4px;
+        }
+        &__name {
+            width: 100%;
+            font-size: 26px;
+        }
+        &__separator {
+            display: none;
+        }
+        &__tagline {
+            font-size: 16px;
+        }
+    }
+    .resume__sheet-content {
+        gap: 28px;
+    }
+    h3 {
+        font-size: 20px;
+    }
+    h4,
+    p,
+    a p,
+    ul,
+    .resume__sheet-content__body-card-experiencia__ubicacion {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+    h4 {
+        font-family: "Raleway-Bold";
+    }
+    p:empty {
+        display: none;
+    }
+    ul {
+        margin-top: 8px;
+        padding-left: 20px;
+    }
+    li + li {
+        margin-top: 8px;
+    }
+    // Cada enlace ocupa un renglón de 44px, cómodo para el dedo. Los títulos de
+    // Educación son <a> sin destino: se ven como texto.
+    a[href] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .resume__sheet-content__info-card {
+        gap: 4px;
+        &__bullets {
+            gap: 0;
+            > div + div:has(a:not([href])) {
+                margin-top: 12px;
+            }
+        }
+        &__inline-list {
+            margin-top: 4px;
+        }
+    }
+    .resume__sheet-content__body-card-summary {
+        margin-top: 8px;
+    }
+    .resume__sheet-content__body-card-experiencia {
+        padding-top: 20px;
+    }
+}
+
 .printable {
     display: none;
 }

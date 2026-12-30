@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import useIsMobile from "../components/context/useIsMobile";
 import useScreenSize from "../components/context/useScreenSize";
-import { mobileSide } from "../utils/breakpoints";
 
 import CoBtn from "../components/general/CoBtn";
 import CoConozca from "../components/general/CoConozca";
@@ -35,9 +34,6 @@ import { toResumeItem, byStartDateDesc } from "../components/resume/resumeSheetD
 // compartirlo con CoPrintableResume (la copia .printable montada en
 // App.tsx) sin duplicar ~150 líneas de JSX.
 
-// Ancho de la hoja en pantalla: 215mm más 15mm de relleno por lado, en px.
-const SHEET_WIDTH = (245 * 96) / 25.4;
-
 const RoResume = () => {
 	const { t, i18n } = useTranslation();
 	const lang = resolveLang(i18n.language);
@@ -52,8 +48,8 @@ const RoResume = () => {
 	const location = useLocation();
 	const { width } = useScreenSize();
 	const isMobile = useIsMobile();
-	// En celular la hoja ocupa todo el ancho entre los márgenes de la página.
-	const zoom = isMobile ? (width - 2 * mobileSide(width)) / SHEET_WIDTH : width / 1200;
+	// En celular no hay hoja a escala: es una columna con letra de tamaño normal.
+	const zoom = isMobile ? undefined : width / 1200;
 	const { data } = useExperienceData();
 
 	useEffect(() => {
@@ -85,12 +81,12 @@ const RoResume = () => {
 					icon={"none"}
 				/>
 				{experiencias.length > 0 && (
-					<div className="resume__sheet" style={{ zoom }}>
+					<div className={`resume__sheet${isMobile ? " resume__sheet--mobile" : ""}`} style={{ zoom }}>
 						<ResumeSheet
 							filtroResumen={filtroResumen}
 							experiencias={experiencias}
 							proyectos={proyectos}
-							variant="screen"
+							variant={isMobile ? "mobile" : "screen"}
 						/>
 					</div>
 				)}

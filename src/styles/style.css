@@ -9785,6 +9785,85 @@ iframe {
   }
 }
 
+.resume__sheet--mobile {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 20px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+.resume__sheet--mobile .resume__sheet-body {
+  gap: 20px;
+}
+.resume__sheet--mobile .resume__sheet-header {
+  gap: 12px;
+}
+.resume__sheet--mobile .resume__sheet-header__title {
+  gap: 4px;
+}
+.resume__sheet--mobile .resume__sheet-header__name {
+  width: 100%;
+  font-size: 26px;
+}
+.resume__sheet--mobile .resume__sheet-header__separator {
+  display: none;
+}
+.resume__sheet--mobile .resume__sheet-header__tagline {
+  font-size: 16px;
+}
+.resume__sheet--mobile .resume__sheet-content {
+  gap: 28px;
+}
+.resume__sheet--mobile h3 {
+  font-size: 20px;
+}
+.resume__sheet--mobile h4,
+.resume__sheet--mobile p,
+.resume__sheet--mobile a p,
+.resume__sheet--mobile ul,
+.resume__sheet--mobile .resume__sheet-content__body-card-experiencia__ubicacion {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.resume__sheet--mobile h4 {
+  font-family: "Raleway-Bold";
+}
+.resume__sheet--mobile p:empty {
+  display: none;
+}
+.resume__sheet--mobile ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+.resume__sheet--mobile li + li {
+  margin-top: 8px;
+}
+.resume__sheet--mobile a[href] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.resume__sheet--mobile .resume__sheet-content__info-card {
+  gap: 4px;
+}
+.resume__sheet--mobile .resume__sheet-content__info-card__bullets {
+  gap: 0;
+}
+.resume__sheet--mobile .resume__sheet-content__info-card__bullets > div + div:has(a:not([href])) {
+  margin-top: 12px;
+}
+.resume__sheet--mobile .resume__sheet-content__info-card__inline-list {
+  margin-top: 4px;
+}
+.resume__sheet--mobile .resume__sheet-content__body-card-summary {
+  margin-top: 8px;
+}
+.resume__sheet--mobile .resume__sheet-content__body-card-experiencia {
+  padding-top: 20px;
+}
+
 .printable {
   display: none;
 }
