@@ -27,7 +27,8 @@ const PRESENT_LABEL: Record<Lang, string> = {
 /**
  * "sep 2025 - present" (granularity "month", el default) o "2025 - present"
  * (granularity "year", usado por las tarjetas compactas de "Where I have
- * collaborated"). endDate null se muestra como "present"/"actualidad".
+ * collaborated") o "09/2025 - present" (granularity "numeric", la del
+ * currículum: los sistemas de reclutamiento la leen igual en cualquier idioma). endDate null se muestra como "present"/"actualidad".
  *
  * Antes cada sección (timeline/colab/resume) guardaba esta cadena ya escrita
  * a mano en translation.json — lo que permitió que se desincronizaran (p.ej.
@@ -39,9 +40,9 @@ export const formatDateRange = (
 	startDate: string,
 	endDate: string | null,
 	lang: Lang,
-	granularity: "month" | "year" = "month"
+	granularity: "month" | "year" | "numeric" = "month"
 ): string => {
-	const format = granularity === "year" ? "YYYY" : "MMM YYYY";
+	const format = { month: "MMM YYYY", year: "YYYY", numeric: "MM/YYYY" }[granularity];
 	const start = dayjs(startDate).locale(lang).format(format).toLowerCase();
 	const end = endDate ? dayjs(endDate).locale(lang).format(format).toLowerCase() : PRESENT_LABEL[lang];
 	return `${start} - ${end}`;

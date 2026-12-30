@@ -1,3 +1,4 @@
+@charset "UTF-8";
 ::-webkit-scrollbar {
   width: 7.5px;
   height: 7.5px;
@@ -9596,6 +9597,19 @@ iframe {
   padding: 15mm;
   border-radius: 3mm;
 }
+.resume__sheet h1,
+.resume__sheet h3,
+.resume__sheet h4,
+.resume__sheet strong, .resume__sheet-header__title {
+  font-weight: 400;
+}
+.resume__sheet h4,
+.resume__sheet strong {
+  font-family: "Raleway-Bold", sans-serif;
+}
+.resume__sheet .nowrap {
+  white-space: nowrap;
+}
 .resume__sheet-body {
   display: flex;
   flex-direction: column;
@@ -9787,7 +9801,7 @@ iframe {
   padding: 2mm 0px 0px 0px;
 }
 .resume__sheet-content__body-card-experiencia h4 {
-  font-family: "Raleway-Medium", sans-serif;
+  font-family: "Raleway-Bold", sans-serif;
   font-size: max(10px, 12px);
   text-decoration: none;
   color: #4d4d4d;
@@ -9924,6 +9938,23 @@ iframe {
     box-shadow: none;
     transition: none;
     line-height: 1.17;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0;
+  }
+  .printable :not(.resume__sheet-header__name) {
+    color: #333333;
+  }
+  .printable .resume__sheet-header__name {
+    width: 100%;
+  }
+  .printable .resume__sheet-header__separator {
+    display: none;
+  }
+  .printable .resume__sheet-header__title {
+    row-gap: 0;
+  }
+  .printable ul {
+    list-style-type: "•  ";
   }
   .printable .resume__sheet-body {
     gap: 0;
@@ -9979,7 +10010,7 @@ iframe {
     background: white;
   }
   @page {
-    margin: 9mm 12mm;
+    margin: 8mm 12mm;
     size: letter;
   }
 }

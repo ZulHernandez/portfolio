@@ -34,7 +34,7 @@ export interface ResumeItem {
 export const toResumeItem = (job: ExperienceJob, lang: Lang, location: string): ResumeItem => ({
 	empresa: job.company,
 	rol: job.role[lang],
-	fecha: formatDateRange(job.startDate, job.endDate, lang),
+	fecha: formatDateRange(job.startDate, job.endDate, lang, "numeric"),
 	bullets: job.bullets?.resume?.[lang] ?? [],
 	location,
 	link: job.link,

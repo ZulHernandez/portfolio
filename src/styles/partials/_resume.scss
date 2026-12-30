@@ -21,6 +21,21 @@
     background: white;
     padding: 15mm;
     border-radius: 3mm;
+    // Las negritas usan Raleway-Bold; sin esto el navegador engrosa otra vez la letra.
+    h1,
+    h3,
+    h4,
+    strong,
+    &-header__title {
+        font-weight: 400;
+    }
+    h4,
+    strong {
+        font-family: "Raleway-Bold", sans-serif;
+    }
+    .nowrap {
+        white-space: nowrap;
+    }
     &-body {
         @include fnFlex(column, flex-start, center, 3mm);
         width: 100%;
@@ -114,7 +129,7 @@
             &-experiencia {
                 padding: 2mm 0px 0px 0px;
                 h4 {
-                    @include fnFont("Raleway-Medium", 10px, none, $shade-700);
+                    @include fnFont("Raleway-Bold", 10px, none, $shade-700);
                 }
                 &__ubicacion {
                     @include fnFont("Raleway-Medium", 10px, none, $shade-600);
@@ -242,6 +257,28 @@
         box-shadow: none;
         transition: none;
         line-height: 1.17;
+        // Raleway une "fi" y cambia la letra que sigue a una diagonal; esas formas
+        // no tienen su carácter en el PDF y "UX/UI" se leía "UX I".
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0;
+        // Todo en gris oscuro, para que una impresora de oficina no lo aclare.
+        :not(.resume__sheet-header__name) {
+            color: $shade-800;
+        }
+        // El nombre solo en su renglón y el puesto debajo.
+        .resume__sheet-header__name {
+            width: 100%;
+        }
+        .resume__sheet-header__separator {
+            display: none;
+        }
+        .resume__sheet-header__title {
+            row-gap: 0;
+        }
+        // Viñeta de texto: la normal es un dibujo y al extraer se pegan los puntos.
+        ul {
+            list-style-type: "•  ";
+        }
         .resume__sheet-body {
             gap: 0;
         }
@@ -302,7 +339,7 @@
     }
 
     @page {
-        margin: 9mm 12mm;
+        margin: 8mm 12mm;
         size: letter;
     }
 }

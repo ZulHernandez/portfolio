@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { resolveLang } from "../../utils/experienceData";
@@ -26,6 +27,26 @@ const CoPrintableResume = () => {
 		.filter((job) => job.presence.resume === "projects")
 		.sort(byStartDateDesc)
 		.map((job) => toResumeItem(job, lang, resumeLocation));
+
+	// El navegador usa el título de la página como nombre del PDF. Sin acentos,
+	// para que ningún sistema lo deforme al subirlo.
+	const fileName = `Saul Hernandez - ${experiencias[0]?.rol} - ${lang === "es" ? "CV" : "Resume"}`;
+	useEffect(() => {
+		let pageTitle = document.title;
+		const setName = () => {
+			pageTitle = document.title;
+			document.title = fileName;
+		};
+		const restore = () => {
+			document.title = pageTitle;
+		};
+		window.addEventListener("beforeprint", setName);
+		window.addEventListener("afterprint", restore);
+		return () => {
+			window.removeEventListener("beforeprint", setName);
+			window.removeEventListener("afterprint", restore);
+		};
+	}, [fileName]);
 
 	if (experiencias.length === 0) return null;
 
