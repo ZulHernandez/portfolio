@@ -2454,6 +2454,7 @@
       "title": "Investment profile and dashboard",
       "intro1": "This axis covers the investment journey within the app: the main dashboard, explaining investment concepts to users who were often investing for the first time, profiling (the questionnaire that determines the user's risk profile and recommends one of four strategies — conservative, balanced, aggressive, or currency-hedged), an investment simulator, and the data verification flows tied to accounts and cards.",
       "intro2": "The design challenge was twofold: translating financial concepts unfamiliar to the average Liverpool user into simple language, and sustaining user trust at every verification step without excessive friction.",
+      "stepsAlt": "Diagram of the 6 steps: investment home, investment details, choose a strategy, enter an amount, activity summary and thank-you page",
       "simulatorSteps": {
         "value": "6 steps",
         "desc": "Nested across 4 simple screens",
@@ -2504,6 +2505,8 @@
     },
     "resultados": {
       "title": "Results and next steps",
+      "cardAlt": "Black Liverpool Visa credit card",
+      "banxicoAlt": "Banco de México logo",
       "signups": {
         "value": "1,400 sign-ups",
         "desc": "In its first weekend alone"

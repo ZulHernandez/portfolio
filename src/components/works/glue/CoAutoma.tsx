@@ -113,11 +113,21 @@ const CoCardPlugin = ({ icon, title, description, kpi, color, capacidades, users
 	);
 };
 
+const TECH = {
+	node: { icon: node, name: "Node.js" },
+	express: { icon: express, name: "Express" },
+	puppeteer: { icon: puppeteer, name: "Puppeteer" },
+	js: { icon: js, name: "JavaScript" },
+	render: { icon: render, name: "Render" },
+	insomnia: { icon: insomnia, name: "Insomnia" },
+	cron: { icon: cron, name: "Cron" },
+};
+
 interface CoCardServerProps {
 	icon: string;
 	title: string[];
 	description: string;
-	tech: string[];
+	tech: { icon: string; name: string }[];
 }
 
 const CoCardServer = ({ icon, title, description, tech }: CoCardServerProps) => {
@@ -134,11 +144,12 @@ const CoCardServer = ({ icon, title, description, tech }: CoCardServerProps) => 
 					</span>
 				</div>
 				<div className="plugins-carrousel__card-header-tech">
-					{tech.map((item, index) => (
+					{tech.map(({ icon, name }) => (
 						<img
 							loading="lazy"
-							key={index}
-							src={item}
+							key={name}
+							src={icon}
+							alt={name}
 							style={{ width: "2rem", height: "2rem", margin: "0 0.5rem" }}
 						/>
 					))}
@@ -241,13 +252,13 @@ const CoAutoma = () => {
 			icon: credential,
 			title: t("glue.automa.servers.credential.title", { returnObjects: true }) as string[],
 			description: t("glue.automa.servers.credential.description"),
-			tech: [node, express, js, render, insomnia, cron],
+			tech: [TECH.node, TECH.express, TECH.js, TECH.render, TECH.insomnia, TECH.cron],
 		},
 		{
 			icon: crawler,
 			title: t("glue.automa.servers.crawler.title", { returnObjects: true }) as string[],
 			description: t("glue.automa.servers.crawler.description"),
-			tech: [node, express, puppeteer, js, render, insomnia, cron],
+			tech: Object.values(TECH),
 		},
 	];
 

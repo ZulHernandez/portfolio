@@ -74,6 +74,7 @@ const CoInversion = () => {
 					dato={simulatorSteps.value}
 					desc={simulatorSteps.desc}
 					imgs={[investSteps]}
+					imgAlt={t("activa.inversion.stepsAlt")}
 					pos="left"
 				/>
 				<div className="activa-steps-row__col">

@@ -5,12 +5,14 @@ interface CoKPIProps {
 	dato: string | number;
 	desc?: ReactNode;
 	imgs: (string | null)[];
+	/** Qué muestra la imagen; sin esto se toma el título o, si no hay, se trata como decorativa. */
+	imgAlt?: string;
 	imgSize?: string | number;
 	pos?: string;
 	color?: string;
 }
 
-const CoKPI = ({ title, dato, desc, imgs, imgSize, pos, color }: CoKPIProps) => {
+const CoKPI = ({ title, dato, desc, imgs, imgAlt, imgSize, pos, color }: CoKPIProps) => {
 	return (
 		<div className="card-kpi" style={{ alignItems: pos }}>
 			<div
@@ -23,7 +25,7 @@ const CoKPI = ({ title, dato, desc, imgs, imgSize, pos, color }: CoKPIProps) => 
 			</div>
 			<div className="card-kpi__img" style={{ justifyContent: pos }}>
 				{imgs.map((img, index) => (
-					<img loading="lazy" key={index} src={img ?? undefined} alt={typeof title === "string" ? title : undefined} style={{ height: imgSize, display: img ? "block" : "none" }} />
+					<img loading="lazy" key={index} src={img ?? undefined} alt={imgAlt ?? (typeof title === "string" ? title : "")} style={{ height: imgSize, display: img ? "block" : "none" }} />
 				))}
 			</div>
 		</div>

@@ -47,7 +47,7 @@ const CoResultados = () => {
 			<CoTitle titles={t("activa.resultados.title")} />
 
 			<div className="activa-resultados-stats">
-				<CoKPI dato={signups.value} desc={signups.desc} imgs={[liverpoolVisaCard]} imgSize="6rem" pos="center" />
+				<CoKPI dato={signups.value} desc={signups.desc} imgs={[liverpoolVisaCard]} imgAlt={t("activa.resultados.cardAlt")} imgSize="6rem" pos="center" />
 				<div className="card-kpi" style={{ alignItems: "center" }}>
 					<div className="card-kpi__header" style={{ alignItems: "center", textAlign: "center" }}>
 						<h5>{funded.value}</h5>
@@ -55,7 +55,7 @@ const CoResultados = () => {
 					</div>
 					<img className="activa-funded-grid" src={fundedDotGrid} alt="" />
 				</div>
-				<CoKPI dato={biometricsTime.value} desc={biometricsTime.desc} imgs={[banxicoLogo]} imgSize="4rem" pos="center" />
+				<CoKPI dato={biometricsTime.value} desc={biometricsTime.desc} imgs={[banxicoLogo]} imgAlt={t("activa.resultados.banxicoAlt")} imgSize="4rem" pos="center" />
 			</div>
 
 			<figure className="growth">

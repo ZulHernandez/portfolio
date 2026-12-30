@@ -2319,7 +2319,7 @@
     "summary": {
       "title": "Activa, un producto de ahorro e inversión",
       "dateRange": "mar 2023 - sep 2025",
-      "description": "Activa es la cuenta de ahorro e inversión 100 % digital de Liverpool y Actinver. Sumé ocho flujos, del registro completo a la inversión, y estudié la app con 15 usuarios. Reunió 1,400 registros en su primer fin de semana, y el 40 % de las cuentas llegó a tener fondos en el primer trimestre.",
+      "description": "Activa es la cuenta de ahorro e inversión 100 % digital de Liverpool y Actinver. Sumé ocho flujos, del registro completo a la inversión, y estudié la app con 15 usuarios. Reunió 1,400 registros en su primer fin de semana, y el 40 % de las cuentas llegó a tener fondos en el primer trimestre.",
       "role": [
         "Diseñador UX / UI",
         ""
@@ -2454,6 +2454,7 @@
       "title": "Perfil de inversión y dashboard",
       "intro1": "Este eje cubre el viaje de inversión dentro de la app: el dashboard principal, la explicación de conceptos de inversión para usuarios que muchas veces invertían por primera vez, la perfilación (el cuestionario que determina el perfil de riesgo del usuario y recomienda una de las cuatro estrategias — conservadora, balanceada, agresiva o de protección cambiaria), un simulador de inversión, y los flujos de verificación de datos asociados a cuentas y tarjetas.",
       "intro2": "El reto de diseño fue doble: traducir conceptos financieros poco familiares para el usuario promedio de Liverpool en lenguaje simple, y sostener la confianza del usuario en cada paso de verificación sin fricción excesiva.",
+      "stepsAlt": "Diagrama de los 6 pasos: home de inversión, detalle de la inversión, elegir estrategia, ingresar monto, resumen de actividad y pantalla de agradecimiento",
       "simulatorSteps": {
         "value": "6 pasos",
         "desc": "Anidados en 4 simples pantallas",
@@ -2504,6 +2505,8 @@
     },
     "resultados": {
       "title": "Resultados y futuros pasos",
+      "cardAlt": "Tarjeta de crédito Liverpool Visa negra",
+      "banxicoAlt": "Logotipo del Banco de México",
       "signups": {
         "value": "1,400 registros",
         "desc": "Solo en su primer fin de semana"
