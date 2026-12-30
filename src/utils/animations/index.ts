@@ -28,6 +28,7 @@ export const MODEL_ANIMATIONS = {
 	eruptions: () => import("./eruptions").then(({ createEruptions }) => createEruptions),
 	typing: () => import("./typing").then(({ createTyping }) => createTyping),
 	clicking: () => import("./clicking").then(({ createClicking }) => createClicking),
+	building: () => import("./building").then(({ createBuilding }) => createBuilding),
 } satisfies Record<string, () => Promise<CreateAnimation>>;
 
 export type AnimationName = keyof typeof MODEL_ANIMATIONS;

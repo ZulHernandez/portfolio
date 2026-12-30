@@ -96,6 +96,7 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			background: "#d8caff",
 			textured: true,
 			view: { spin: 5.3, tilt: 0.6 },
+			animation: "building",
 			palette: {
 				FAFBEF: "#e0119d",
 				"202020": "#46206e",
