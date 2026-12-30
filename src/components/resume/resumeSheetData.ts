@@ -16,8 +16,11 @@ export const RESUME_CATEGORY_COLORS = [
 	ACCENT_COLORS.orange,
 ];
 
-// Instituciones educativas, mismo orden que resume.infos.education.bullets.
-export const EDUCATION_SUBTEXTS = ["Universidad Autónoma Metropolitana", "Instituto Politécnico Nacional"];
+// Instituciones educativas y años, mismo orden que resume.infos.education.bullets.
+export const EDUCATION_SUBTEXTS = [
+	"Universidad Autónoma Metropolitana | 2018 - 2022",
+	"Instituto Politécnico Nacional | 2014 - 2017",
+];
 
 export interface ResumeItem {
 	empresa: string;

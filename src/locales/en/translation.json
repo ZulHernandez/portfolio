@@ -1186,7 +1186,7 @@
   "hubbub": {
     "summary": {
       "title": "HUBBUB and the visualization of noise in Mexico City",
-      "dateRange": "may 2022 - present",
+      "dateRange": "may 2022 - sep 2025",
       "description": "HUBBUB turns Mexico City's noise reports into maps and charts anyone can explore. I researched, designed and coded the site for UAM's Acoustic Design Laboratory. It never went into production, but I presented it at two editions of an international colloquium.",
       "role": [
         "UX / UI developer",
@@ -1261,7 +1261,7 @@
     },
     "viz": {
       "title": "What was built",
-      "intro": "The site, which runs locally today, turns noise reports into maps and charts anyone can explore. They rely on JavaScript libraries such as p5, noise and charts, and on APIs such as Sketchfab."
+      "intro": "The site, which runs locally, turns noise reports into maps and charts anyone can explore. They rely on JavaScript libraries such as p5, noise and charts, and on APIs such as Sketchfab."
     },
     "invest": {
       "title": "Research",
@@ -1488,7 +1488,7 @@
           "branchDesc": "The main one and another for a responsive mobile version"
         },
         "react": {
-          "dateRange": "sep 2024 - present",
+          "dateRange": "sep 2024 - sep 2025",
           "description": "Second version of the site with improvements in components and full integration with React.js",
           "techLabel": "3 technologies",
           "techDesc": "Highlights: JavaScript, HTML, SCSS",
@@ -1916,10 +1916,10 @@
         "title": "Education",
         "bullets": [
           {
-            "text": "BA in Graphic Communication Design"
+            "text": "BA in Graphic Communication Design (degree completed)"
           },
           {
-            "text": "Tech. in Programming"
+            "text": "Technical degree in Programming, upper secondary (completed)"
           }
         ]
       },

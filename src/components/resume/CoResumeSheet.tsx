@@ -98,7 +98,7 @@ const InfoCard = ({ info, inline }: { info: InfoData; inline?: boolean }) => (
 			{info.bullets.map((bullet, index) => (
 				<div key={index}>
 					<p>
-						{bullet.subtext && <span>{bullet.subtext}</span>}
+						{bullet.subtext && <span>{bullet.subtext.split(" | ")[0]} | <span style={{ whiteSpace: "nowrap" }}>{bullet.subtext.split(" | ")[1]}</span></span>}
 						{bullet.subtext && <br />}
 					</p>
 					<a href={bullet.link} target="_blank" rel="noopener noreferrer">
@@ -223,7 +223,7 @@ const ResumeSheet = ({ filtroResumen, experiencias, proyectos, variant }: Resume
 				<h3>{infoBySlug.education.title}</h3>
 				{infoBySlug.education.bullets.map(({ text, subtext }) => (
 					<p key={text} className="resume__sheet-content__info-card__inline-list">
-						{text} | {subtext}
+						<strong>{text}</strong> | {subtext}
 					</p>
 				))}
 			</div>

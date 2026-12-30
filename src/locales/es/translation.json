@@ -1186,7 +1186,7 @@
   "hubbub": {
     "summary": {
       "title": "HUBBUB y la visualización del ruido en la CDMX",
-      "dateRange": "may 2022 - actualidad",
+      "dateRange": "may 2022 - sep 2025",
       "description": "HUBBUB convierte los reportes de ruido de la Ciudad de México en mapas y gráficos que cualquiera puede explorar. Investigué, diseñé y programé el sitio para el Laboratorio de Diseño Acústico de la UAM. No llegó a producción, pero lo presenté en dos ediciones de un coloquio internacional.",
       "role": [
         "Desarrollador UX / UI",
@@ -1261,7 +1261,7 @@
     },
     "viz": {
       "title": "Lo que se construyó",
-      "intro": "El sitio, que hoy corre en local, convierte los reportes de ruido en mapas y gráficos que cualquiera puede explorar. Se apoyan en librerías de JavaScript como p5, noise y charts, y en APIs como la de Sketchfab."
+      "intro": "El sitio, que corre en local, convierte los reportes de ruido en mapas y gráficos que cualquiera puede explorar. Se apoyan en librerías de JavaScript como p5, noise y charts, y en APIs como la de Sketchfab."
     },
     "invest": {
       "title": "Investigación",
@@ -1488,7 +1488,7 @@
           "branchDesc": "La principal y una versión responsiva para móviles"
         },
         "react": {
-          "dateRange": "sep 2024 - actualidad",
+          "dateRange": "sep 2024 - sep 2025",
           "description": "Segunda versión del sitio con mejoras en componentes e integración completa con React.js",
           "techLabel": "3 tecnologías",
           "techDesc": "Destaca: JavaScript, HTML, SCSS",
@@ -1916,10 +1916,10 @@
         "title": "Educación",
         "bullets": [
           {
-            "text": "Lic. en Diseño de la Comunicación Gráfica"
+            "text": "Licenciado en Diseño de la Comunicación Gráfica (titulado)"
           },
           {
-            "text": "Tec. en Programación"
+            "text": "Técnico en Programación (titulado)"
           }
         ]
       },
