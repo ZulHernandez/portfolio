@@ -16,4 +16,6 @@ export const NavigationContext = createContext<NavigationContextValue>({
 	setRuta: () => {},
 	amplio: false,
 	setAmplio: () => {},
+	indexSlot: null,
+	setIndexSlot: () => {},
 });

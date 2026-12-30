@@ -40,6 +40,7 @@ function App() {
 	// consumer on every update. Removed.
 	const [ruta, setRuta] = useState("/");
 	const [amplio, setAmplio] = useState(false);
+	const [indexSlot, setIndexSlot] = useState<HTMLElement | null>(null);
 
 	// 🔮 Precarga anticipada (ejemplo: al estar en home)
 	useEffect(() => {
@@ -49,8 +50,8 @@ function App() {
 	}, [ruta]);
 
 	const navigationValue: NavigationContextValue = useMemo(
-		() => ({ ruta, setRuta, amplio, setAmplio }),
-		[ruta, amplio]
+		() => ({ ruta, setRuta, amplio, setAmplio, indexSlot, setIndexSlot }),
+		[ruta, amplio, indexSlot]
 	);
 
 	return (

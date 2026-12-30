@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType, type Location } from "react-router-dom";
+import { USER_INPUT } from "../../utils/scroll";
 
 // Tiempo que se insiste en llegar a la posición: works.json, las imágenes y los
 // modelos cargan después, y hasta entonces la página puede ser más corta.
 const SETTLE_MS = 1500;
-const USER_INPUT = ["wheel", "touchstart", "pointerdown", "keydown"];
 
 const entryOf = ({ key, pathname, search, hash }: Location) => `${key}${pathname}${search}${hash}`;
 

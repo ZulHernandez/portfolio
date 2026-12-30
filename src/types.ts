@@ -10,6 +10,9 @@ export interface NavigationContextValue {
 	setRuta: Dispatch<SetStateAction<string>>;
 	amplio: boolean;
 	setAmplio: Dispatch<SetStateAction<boolean>>;
+	/** Hueco del header de celular donde CoNavLeft pinta el índice del caso. */
+	indexSlot: HTMLElement | null;
+	setIndexSlot: Dispatch<SetStateAction<HTMLElement | null>>;
 }
 
 /** Una red social (CoNav, CoConozca). */

@@ -520,8 +520,8 @@ a {
   justify-content: space-between;
   align-items: flex-start;
   gap: 0rem;
-  height: 70dvh;
-  top: 15vh;
+  height: calc(100dvh - 12rem);
+  top: 9rem;
   width: 5rem;
   position: fixed;
   left: 2rem;
@@ -531,11 +531,15 @@ a {
     display: none;
   }
 }
+.nav-left a {
+  flex: 0 1 10rem;
+  min-height: 0;
+}
 .nav-left span {
   text-decoration: none;
   width: -moz-max-content;
   width: max-content;
-  height: 10rem;
+  height: 100%;
   text-align: center;
   display: block !important;
   writing-mode: vertical-rl;
@@ -544,6 +548,81 @@ a {
 .nav-left span:hover {
   -webkit-text-decoration: dotted underline;
           text-decoration: dotted underline;
+}
+.nav-left span.text-normal {
+  font-size: max(1.4rem, 12px);
+}
+.nav-left [aria-current] span {
+  font-family: "Raleway-Bold", sans-serif;
+  color: #ff2079;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 860px) {
+  .container-fluid {
+    scroll-margin-top: 4rem;
+  }
+}
+
+.nav-index__toggle {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  margin: -1rem 0;
+  padding: 0 2rem;
+  max-width: 60vw;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-index__toggle span {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: max(1.4rem, 12px);
+  text-decoration: none;
+  color: #ff2079;
+}
+@media (max-width: 860px) {
+  .nav-index__toggle span {
+    font-size: max(1.68rem, 12px);
+  }
+}
+.nav-index__toggle span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-index__toggle img {
+  flex-shrink: 0;
+}
+.nav-index__list {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  border-radius: 1rem;
+  background-color: #fff;
+  box-shadow: 0.5rem 0.5rem 5rem rgba(0, 0, 0, 0.2);
+}
+.nav-index__list a {
+  display: block;
+  padding: 12px 5rem;
+}
+.nav-index__list .text-normal {
+  font-size: 16px;
+}
+.nav-index__list [aria-current] span {
+  font-family: "Raleway-Bold", sans-serif;
+  color: #ff2079;
 }
 
 .tags-list {

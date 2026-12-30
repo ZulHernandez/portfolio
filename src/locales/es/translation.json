@@ -73,6 +73,7 @@
     "nextAlt": "Mostrar siguiente experiencia"
   },
   "caseStudy": {
+    "indexAlt": "Secciones del caso. Estás en: {{section}}",
     "next": "Siguiente caso",
     "seeAll": "Ver todos los trabajos",
     "summary": {

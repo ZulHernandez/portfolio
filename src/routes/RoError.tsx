@@ -10,9 +10,13 @@ import CoBtn from "../components/general/CoBtn";
 import CoSeo from "../components/general/CoSeo";
 
 const RoError = () => {
-	const { setAmplio } = useContext(NavigationContext);
+	const { setRuta, setAmplio } = useContext(NavigationContext);
 	const location = useLocation();
 	const { t } = useTranslation();
+
+	useEffect(() => {
+		setRuta(""); // Fuera del mapa del sitio: ninguna sección queda activa
+	}, [setRuta]);
 
 	useEffect(() => {
 		setAmplio(false); // Reset amplio on route change

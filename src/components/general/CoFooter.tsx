@@ -4,6 +4,7 @@ import { NavigationContext } from "../context/NavigationContext";
 import sign from "/sign.svg";
 import { Link } from "react-router-dom";
 import CoLanguageSwitch from "./CoLanguageSwitch";
+import { isActiveLink } from "../../utils/navigation";
 
 interface OtherSpaceLink {
 	name: string;
@@ -46,7 +47,7 @@ const siteMap = [
 ];
 
 const CoFooter = () => {
-	const { ruta, setRuta } = useContext(NavigationContext);
+	const { ruta } = useContext(NavigationContext);
 	const { t } = useTranslation();
 
 	return (
@@ -56,18 +57,19 @@ const CoFooter = () => {
 					<h4>{t("footer.otherSpaces")}</h4>
 					{otherSpaces.map((link, index) => (
 						<Link to={link.url} key={index} target={link.target} rel="noopener noreferrer">
-							<span onClick={() => setRuta(link.url)}>{link.name}</span>
+							<span>{link.name}</span>
 						</Link>
 					))}
 				</div>
 				<div className="footer__links-card">
 					<h4>{t("footer.siteMap")}</h4>
 					{siteMap.map((link, index) => (
-						<Link to={link.url} key={index}>
-							<span
-								onClick={() => setRuta(link.url)}
-								className={ruta === link.url ? "active" : ""}
-							>
+						<Link
+							to={link.url}
+							key={index}
+							aria-current={isActiveLink(ruta, link.url) ? "page" : undefined}
+						>
+							<span className={isActiveLink(ruta, link.url) ? "active" : ""}>
 								{t(`nav.${link.navKey}`)}
 							</span>
 						</Link>

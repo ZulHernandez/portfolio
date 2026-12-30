@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { NavigationContext } from "../context/NavigationContext";
 import useIsMobile from "../context/useIsMobile";
 import CoLanguageSwitch from "./CoLanguageSwitch";
+import { isActiveLink } from "../../utils/navigation";
 import redes from "../context/varRedes";
 
 interface Opcion {
@@ -26,7 +27,7 @@ const opciones: Opcion[] = [
 
 //* Componente del header
 const CoNav = () => {
-	const { ruta, amplio, setAmplio } = useContext(NavigationContext);
+	const { ruta, amplio, setAmplio, setIndexSlot } = useContext(NavigationContext);
 	const { t } = useTranslation();
 	const isMobile = useIsMobile();
 
@@ -35,24 +36,24 @@ const CoNav = () => {
 		if (!isMobile) setAmplio(false);
 	}, [isMobile, setAmplio]);
 
+	const links = opciones.map(({ id, key, icon, link }) => {
+		const active = isActiveLink(ruta, link);
+		return (
+			<Link to={link} key={id} aria-current={active ? "page" : undefined}>
+				{icon ? (
+					<img src={active ? icon[0] : icon[1]} alt={t(`nav.${key}`)} />
+				) : (
+					<span className={active ? "active" : ""}>{t(`nav.${key}`)}</span>
+				)}
+			</Link>
+		);
+	});
+
 	if (!isMobile) {
 		return (
 			<div className="nav-header">
 				<div className="nav-header__links">
-					{opciones.map((opcion) => (
-						<Link to={opcion.link} key={opcion.id}>
-							{opcion.icon ? (
-								<img
-									src={ruta === opcion.link ? opcion.icon[0] : opcion.icon[1]}
-									alt={t(`nav.${opcion.key}`)}
-								/>
-							) : (
-								<span className={ruta === opcion.link ? "active" : ""}>
-									{t(`nav.${opcion.key}`)}
-								</span>
-							)}
-						</Link>
-					))}
+					{links}
 				</div>
 				<CoLanguageSwitch />
 			</div>
@@ -87,6 +88,7 @@ const CoNav = () => {
 							alt=""
 						/>
 					</button>
+					<div className="nav-header__index" ref={setIndexSlot} />
 					<CoLanguageSwitch />
 				</div>
 				<div
@@ -97,20 +99,7 @@ const CoNav = () => {
 					}}
 				>
 					<div className="nav-header__links--text">
-						{opciones.map((opcion) => (
-							<Link to={opcion.link} key={opcion.id}>
-								{opcion.icon ? (
-									<img
-										src={ruta === opcion.link ? opcion.icon[0] : opcion.icon[1]}
-										alt={t(`nav.${opcion.key}`)}
-									/>
-								) : (
-									<span className={ruta === opcion.link ? "active" : ""}>
-										{t(`nav.${opcion.key}`)}
-									</span>
-								)}
-							</Link>
-						))}
+						{links}
 					</div>
 					<div className="contact-card__redes">
 						{redes.map((red, index) => (
