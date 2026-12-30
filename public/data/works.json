@@ -1,10 +1,10 @@
 {
  "categories": [
-  { "en": "Design systems", "es": "Sistemas de diseño" },
-  { "en": "DesignOps", "es": "DesignOps" },
-  { "en": "AI", "es": "IA" },
-  { "en": "Digital product", "es": "Producto digital" },
-  { "en": "Development", "es": "Desarrollo" }
+  { "id": "sistemas-de-diseno", "en": "Design systems", "es": "Sistemas de diseño" },
+  { "id": "designops", "en": "DesignOps", "es": "DesignOps" },
+  { "id": "ia", "en": "AI", "es": "IA" },
+  { "id": "producto-digital", "en": "Digital product", "es": "Producto digital" },
+  { "id": "desarrollo", "en": "Development", "es": "Desarrollo" }
  ],
  "works": [
   {

@@ -1,13 +1,16 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { act, render, screen, fireEvent } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import i18n from "../../i18n";
 import CoTrabajos from "./CoTrabajos";
 
-const renderWorks = async () => {
+const Search = () => <output>{useLocation().search}</output>;
+
+const renderWorks = async (url = "/works") => {
 	render(
-		<MemoryRouter>
+		<MemoryRouter initialEntries={[url]}>
 			<CoTrabajos />
+			<Search />
 		</MemoryRouter>
 	);
 	// Los tags salen de /data/works.json, que se pide en runtime
@@ -69,6 +72,25 @@ describe("CoTrabajos", () => {
 		fireEvent.click(all);
 		expect(cards()).toBe(total);
 		expect(pressed()).toEqual([all.textContent]);
+	});
+
+	it("keeps the filter in the URL", async () => {
+		const [all] = await renderWorks("/works?categoria=producto-digital");
+		const search = screen.getByRole("status");
+		expect(pressed()).toEqual(["Producto digital 3"]);
+		expect(cards()).toBe(3);
+
+		fireEvent.click(screen.getByRole("button", { name: /^IA/ }));
+		expect(search).toHaveTextContent("?categoria=ia");
+
+		fireEvent.click(all);
+		expect(search).toBeEmptyDOMElement();
+	});
+
+	it("shows every work when the category in the URL does not exist", async () => {
+		await renderWorks("/works?categoria=nope");
+		expect(pressed()).toEqual(["Todos 7"]);
+		expect(cards()).toBe(7);
 	});
 
 	it("keeps the category selected when the language changes", async () => {

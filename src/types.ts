@@ -89,10 +89,15 @@ export interface WorkEntry {
 	featured: boolean;
 }
 
+/** Un filtro de /works. `id` va en la URL (?categoria=ia): no debe cambiar. */
+export interface WorkCategory extends Bilingual {
+	id: string;
+}
+
 /** Forma completa de public/data/works.json. */
 export interface WorksData {
 	/** Orden de los filtros en /works; un tag que no esté aquí va al final. */
-	categories: Bilingual[];
+	categories: WorkCategory[];
 	works: WorkEntry[];
 }
 

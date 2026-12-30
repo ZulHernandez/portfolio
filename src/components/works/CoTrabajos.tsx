@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 
 import CoTitle from "../general/CoTitle";
 import CoWorkList from "../general/CoWorkList";
@@ -9,6 +10,8 @@ import close from "../../assets/imgs/vectores/close.svg";
 import useWorksData from "../context/useWorksData";
 import { toTrabajoItem } from "../../utils/worksData";
 import { resolveLang } from "../../utils/experienceData";
+
+const FILTER_PARAM = "categoria";
 
 const CoTrabajos = () => {
 	const { t, i18n } = useTranslation();
@@ -22,16 +25,20 @@ const CoTrabajos = () => {
 		[data, lang]
 	);
 
-	// Cada categoría se identifica por su nombre en inglés, para que el filtro
-	// siga activo al cambiar de idioma. El orden sale de `categories` en
-	// works.json; un tag que no esté ahí va al final.
+	// Cada categoría se identifica por su `id` de works.json, igual en ambos
+	// idiomas. Ahí también sale el orden; un tag que no esté en la lista va al
+	// final y usa su nombre en inglés como id.
 	const categorias = useMemo(() => {
-		const orden = (data?.categories ?? []).map((category) => category.en);
-		const posicion = (id: string) => (orden.includes(id) ? orden.indexOf(id) : orden.length);
+		const orden = data?.categories ?? [];
+		const posicion = (id: string) => {
+			const index = orden.findIndex((category) => category.id === id);
+			return index === -1 ? orden.length : index;
+		};
 		const porId = new Map<string, { id: string; label: string; total: number }>();
 
 		(data?.works ?? []).forEach(({ tags }) =>
-			tags.en.forEach((id, index) => {
+			tags.en.forEach((tag, index) => {
+				const id = orden.find((category) => category.en === tag)?.id ?? tag;
 				const total = (porId.get(id)?.total ?? 0) + 1;
 				porId.set(id, { id, label: tags[lang][index], total });
 			})
@@ -39,8 +46,22 @@ const CoTrabajos = () => {
 		return [...porId.values()].sort((a, b) => posicion(a.id) - posicion(b.id));
 	}, [data, lang]);
 
-	const [filtro, setFiltro] = useState("");
-	const activeTag = categorias.find(({ id }) => id === filtro)?.label ?? "";
+	// El filtro vive en la URL (?categoria=ia) para conservarlo al volver de un
+	// caso, recargar o compartir. Un valor desconocido equivale a "Todos".
+	const [params, setParams] = useSearchParams();
+	const activa = categorias.find(({ id }) => id === params.get(FILTER_PARAM));
+	const filtro = activa?.id ?? "";
+	const activeTag = activa?.label ?? "";
+
+	const setFiltro = (id: string) =>
+		setParams(
+			(prev) => {
+				if (id) prev.set(FILTER_PARAM, id);
+				else prev.delete(FILTER_PARAM);
+				return prev;
+			},
+			{ replace: true }
+		);
 
 	const destacados = useMemo(() => {
 		if (activeTag === "") return trabajos;

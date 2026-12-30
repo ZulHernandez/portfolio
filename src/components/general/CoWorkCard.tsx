@@ -1,3 +1,4 @@
+import { useRef, type MouseEvent, type PointerEvent } from "react";
 import CoBtn from "./CoBtn";
 import CoModelViewer from "./CoModelViewer";
 import { useTranslation } from "react-i18next";
@@ -14,6 +15,9 @@ interface CoWorkCardProps {
 // (1.5rem) y su propio relleno (5rem), para terminar justo donde la de fila completa.
 const HALF_WIDTH = "calc(50% - 6.5rem)";
 
+// Movimiento en px a partir del cual un clic sobre el modelo 3D es un arrastre.
+const DRAG_PX = 5;
+
 // Tarjeta de un trabajo destacado, compartida entre Home (CoTrabajos) y
 // Works (CoTrabajos). Antes vivía duplicada casi al 100% en ambos archivos.
 // El contenido bilingüe ya viene resuelto al idioma activo en `trabajo`
@@ -25,6 +29,22 @@ const CoWorkCard = ({ trabajo, index, activeTag }: CoWorkCardProps) => {
 	const isMobile = useIsMobile();
 	const isFullRow = !isMobile && index % 3 === 0;
 	const mediaWidth = isFullRow ? "40%" : "100%";
+	const pressedAt = useRef({ x: 0, y: 0 });
+
+	// El enlace de la flecha cubre toda la tarjeta (ver .work-card en _base.scss),
+	// menos el modelo 3D, que queda encima para poder girarlo. Un clic sin
+	// arrastre sobre el modelo se le pasa a ese mismo enlace.
+	const onModelDown = ({ clientX, clientY }: PointerEvent) => {
+		pressedAt.current = { x: clientX, y: clientY };
+	};
+	const onModelClick = (event: MouseEvent) => {
+		const { x, y } = pressedAt.current;
+		if (Math.hypot(event.clientX - x, event.clientY - y) > DRAG_PX) return;
+		event.currentTarget
+			.closest(".work-card")
+			?.querySelector("a")
+			?.dispatchEvent(new window.MouseEvent("click", event.nativeEvent));
+	};
 
 	return (
 		<div
@@ -40,7 +60,12 @@ const CoWorkCard = ({ trabajo, index, activeTag }: CoWorkCardProps) => {
 			}}
 		>
 			{trabajo.model ? (
-				<div className="model-cover" style={{ width: mediaWidth }}>
+				<div
+					className="model-cover"
+					style={{ width: mediaWidth }}
+					onPointerDown={onModelDown}
+					onClick={onModelClick}
+				>
 					<CoModelViewer
 						model={trabajo.model}
 						poster={trabajo.cover}

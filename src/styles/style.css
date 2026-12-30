@@ -612,6 +612,35 @@ a {
   font-size: max(1.2rem, 12px);
 }
 
+.work-card {
+  position: relative;
+}
+.work-card:has(a:focus-visible) {
+  outline: 0.3rem solid #ff2079;
+  outline-offset: 0.4rem;
+}
+.work-card a {
+  outline: none;
+}
+.work-card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+}
+.work-card:has(a):hover .btn.primary {
+  background-color: #333333;
+}
+.work-card:has(a):hover .btn.primary #chevron {
+  fill: #fff;
+}
+.work-card .model-viewer {
+  z-index: 1;
+}
+.work-card:has(a) .model-viewer__canvas:not(:active) {
+  cursor: pointer;
+}
+
 .card-kpi {
   display: flex;
   flex-direction: column;

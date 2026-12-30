@@ -371,6 +371,37 @@ a {
     }
 }
 
+// Toda la tarjeta abre el caso: el enlace de la flecha se estira sobre ella. El
+// modelo 3D va encima para poder girarlo (ver CoWorkCard).
+.work-card {
+    position: relative;
+    &:has(a:focus-visible) {
+        outline: 0.3rem solid $red-800;
+        outline-offset: 0.4rem;
+    }
+    a {
+        outline: none;
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 2rem;
+        }
+    }
+    &:has(a):hover .btn.primary {
+        background-color: $shade-800;
+        #chevron {
+            fill: $shade-0;
+        }
+    }
+    .model-viewer {
+        z-index: 1;
+    }
+    &:has(a) .model-viewer__canvas:not(:active) {
+        cursor: pointer;
+    }
+}
+
 .card-kpi {
     @include fnFlex(column, flex-start, flex-start, 2rem);
     &__header {
