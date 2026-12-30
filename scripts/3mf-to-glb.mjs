@@ -124,6 +124,7 @@ const texture = custom.image ? wrapImage() : bakeTexture(triangles, {
 	smooth: custom.smooth,
 	grain: custom.grain,
 	sizes: custom.sizes,
+	detail: custom.detail,
 	paint: custom.paint && (({ color, point }) => custom.paint({ color, point: toMillimeters(point) })),
 });
 

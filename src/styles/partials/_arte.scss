@@ -1,0 +1,821 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+//main Arte y automatización
+$qa-red: #e5383b;
+$qa-yellow: #f2b01e;
+$qa-green: #3fae5a;
+
+@keyframes arte-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.6rem);
+    }
+}
+
+@mixin arte-enter {
+    animation: arte-in 0.4s ease-out backwards;
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+// Contexto
+.arte-areas-figure {
+    flex-wrap: wrap;
+    max-width: 24rem;
+}
+
+// Los cuatro banners tienen la misma altura: cada uno crece según su proporción.
+.arte-campaign {
+    @include fnFlex(column, center, stretch, 1.4rem);
+    width: 100%;
+    margin: 0;
+    > div {
+        @include fnFlex(row, center, stretch, 1.6rem);
+        img {
+            flex: 1 1 0;
+            min-width: 0;
+            height: auto;
+            border-radius: 1rem;
+        }
+        @include mobile {
+            justify-content: flex-start;
+            gap: 10px;
+            overflow-x: auto;
+            img {
+                flex: none;
+                width: auto;
+                height: 240px;
+                border-radius: 8px;
+                // Primero los de celular: caben enteros y dejan ver que la tira sigue.
+                &:nth-child(even) {
+                    order: -1;
+                }
+            }
+        }
+    }
+    figcaption {
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+    }
+}
+
+// Pedir bien
+.arte-request {
+    @include fnFlex(row, center, center, 3rem);
+    width: 100%;
+    .io-connector {
+        margin-top: 0;
+    }
+    @include mobile {
+        flex-direction: column;
+    }
+    &__form {
+        box-sizing: border-box;
+        flex: none;
+        width: 34rem;
+        padding: 3rem;
+        border-radius: 2rem;
+        background-color: $red-800;
+        color: $shade-0;
+        @include mobile {
+            width: 100%;
+            padding: 24px;
+        }
+        h3 {
+            @include fnFont("Raleway-Bold", 2.8rem, none, $shade-0);
+        }
+        dl {
+            margin: 2rem 0 0;
+        }
+        dl div {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        dt {
+            @include fnFont("Raleway-Medium", 1.6rem, none, $shade-0);
+        }
+        dd {
+            @include fnFont("Raleway-Bold", 1.6rem, none, $shade-0);
+            margin: 0;
+            font-variant-numeric: lining-nums;
+        }
+    }
+    &__areas {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3.6rem 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        @include tablet {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        @include mobile {
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+        }
+        li {
+            @include fnFlex(column, flex-start, flex-start, 1rem);
+            @include arte-enter;
+            color: $red-800;
+        }
+        strong {
+            @include fnFont("Raleway-Bold", 2rem, none, $shade-700);
+        }
+        span {
+            @include fnFlex(row, flex-start, center, 0.8rem);
+            @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+        }
+        .is-legend {
+            justify-content: center;
+        }
+    }
+}
+
+// Línea de tiempo a escala: `--at` va de 0 (28 días antes) a 1 (la salida).
+.arte-countdown {
+    position: relative;
+    box-sizing: border-box;
+    width: calc(100% - 12rem);
+    height: 27rem;
+    margin: 0 9rem 0 3rem;
+    padding: 0;
+    list-style: none;
+    &::before {
+        content: "";
+        position: absolute;
+        top: calc(50% - 0.3rem);
+        left: 0;
+        width: 100%;
+        height: 0.6rem;
+        border-radius: 1rem;
+        background: linear-gradient(90deg, $red-200, $red-800);
+    }
+    li {
+        @include fnFlex(column, flex-end, flex-start, 0.4rem);
+        position: absolute;
+        bottom: 50%;
+        left: calc(var(--at) * 100%);
+        box-sizing: border-box;
+        width: 17rem;
+        height: 50%;
+        padding: 0 0 3.6rem 1.4rem;
+        border-left: 0.2rem solid $red-800;
+        &::before {
+            content: "";
+            position: absolute;
+            bottom: -0.9rem;
+            left: -1rem;
+            width: 1.8rem;
+            height: 1.8rem;
+            border-radius: 50%;
+            background-color: $red-800;
+        }
+        &:nth-child(even) {
+            top: 50%;
+            bottom: auto;
+            justify-content: flex-start;
+            padding: 3.6rem 0 0 1.4rem;
+            &::before {
+                top: -0.9rem;
+                bottom: auto;
+            }
+        }
+    }
+    strong {
+        @include fnFont("Raleway-Bold", 4.8rem, none, $shade-700);
+        font-variant-numeric: lining-nums;
+        line-height: 1;
+    }
+    span {
+        @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+        line-height: 1.25;
+    }
+    .is-launch strong {
+        color: $red-800;
+    }
+    // En celular la línea es vertical, con la misma escala.
+    @include mobile {
+        width: 100%;
+        height: 520px;
+        margin: 10px 0 40px;
+        &::before {
+            top: 0;
+            left: 8px;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, $red-200, $red-800);
+        }
+        li,
+        li:nth-child(even) {
+            @include fnFlex(row, flex-start, center, 12px);
+            top: calc(var(--at) * 100% - 16px);
+            bottom: auto;
+            left: 0;
+            width: 100%;
+            height: 32px;
+            padding: 0 0 0 32px;
+            border: none;
+            &::before {
+                top: 8px;
+                bottom: auto;
+                left: 2px;
+                width: 16px;
+                height: 16px;
+            }
+        }
+        strong {
+            width: 40px;
+            font-size: 26px;
+        }
+    }
+}
+
+// Servirse solo
+.arte-library {
+    @include fnFlex(column, center, center, 2.4rem);
+    width: 100%;
+    &__stage {
+        @include fnFlex(row, center, center, 2.4rem);
+        box-sizing: border-box;
+        width: 100%;
+        height: 480px;
+        padding: 3rem;
+        border-radius: 2rem;
+        background-color: #1e1e1e;
+        img {
+            @include arte-enter;
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: max-content;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        @include mobile {
+            justify-content: flex-start;
+            height: 320px;
+            padding: 20px;
+            overflow-x: auto;
+            img {
+                flex: none;
+                height: 100%;
+                max-width: none;
+            }
+        }
+    }
+    p {
+        @include fnFont("Raleway-Bold", 2.4rem, none, $shade-700);
+        margin: 0;
+        text-align: center;
+    }
+}
+
+// Dejar lo repetitivo
+.arte-plugin-title {
+    @include fnFont("Raleway-Bold", 3.6rem, none, $red-800);
+    width: 100%;
+    margin: 0;
+}
+
+.arte-window {
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: $shade-0;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 1.6rem 4.8rem rgba(0, 0, 0, 0.22);
+    p {
+        @include fnFlex(row, space-between, center, 12px);
+        margin: 0;
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    b {
+        font: 600 13px/1.4 "Hanken Grotesk", sans-serif;
+        color: #1e1e1e;
+    }
+    svg {
+        width: 12px;
+        fill: none;
+        stroke: #1e1e1e;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+// Cada plugin en una sola línea: lo que recibe, su ventana y lo que entrega.
+.arte-flow {
+    @include fnFlex(row, space-between, center, 1.2rem);
+    width: 100%;
+    .io-connector {
+        flex: 1 1 2rem;
+        margin: 0 0 4rem;
+    }
+    figure {
+        @include fnFlex(column, center, center, 1.8rem);
+        flex: none;
+        width: 280px;
+        margin: 0;
+        &.is-window {
+            width: 340px;
+        }
+    }
+    figcaption {
+        @include fnFont("Raleway-Bold", 1.8rem, none, $shade-700);
+        text-align: center;
+    }
+    @include breakpoint(1300px) {
+        figure,
+        figure.is-window {
+            width: 28%;
+        }
+    }
+    @include mobile {
+        flex-direction: column;
+        gap: 20px;
+        .io-connector {
+            flex: none;
+            height: 28px;
+            margin: 0;
+        }
+        figure,
+        figure.is-window {
+            width: 280px;
+            max-width: 100%;
+        }
+    }
+}
+
+.arte-sheet {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $shade-0;
+    th,
+    td {
+        padding: 1rem 0.4rem;
+        border: 1px solid #dcdfe3;
+        font-variant-numeric: lining-nums tabular-nums;
+        text-align: center;
+        &:first-child {
+            padding-left: 0.8rem;
+            text-align: left;
+        }
+    }
+    th {
+        @include fnFont("Raleway-Bold", 1.3rem, none, $shade-700);
+        background-color: #e3f1e6;
+    }
+    td {
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-700);
+    }
+}
+
+// La hoja para imprenta, con uno de sus imanes ampliado encima.
+.arte-print {
+    --magnet: #000;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 100%;
+    justify-items: center;
+    width: 100%;
+    &.is-bv {
+        --magnet: #233981;
+    }
+}
+
+.arte-paper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 6px 8px;
+    box-sizing: border-box;
+    width: 80%;
+    aspect-ratio: 210 / 297;
+    padding: 7%;
+    background-color: $shade-0;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+    i {
+        aspect-ratio: 6;
+        outline: 1px dashed $shade-300;
+        outline-offset: 1px;
+        // Nombre a la izquierda y dos renglones de precio a la derecha.
+        background:
+            linear-gradient(#fff, #fff) 8% 50% / 24% 28% no-repeat,
+            linear-gradient(#bbb, #bbb) 85% 25% / 48% 14% no-repeat,
+            linear-gradient(#bbb, #bbb) 92% 72% / 54% 14% no-repeat,
+            var(--magnet);
+    }
+}
+
+// Mismas proporciones que el imán real; las letras crecen con su ancho.
+.arte-magnet {
+    display: grid;
+    grid-template-columns: 30cqw 1fr;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 420 / 62;
+    margin-top: -22cqw;
+    background-color: var(--magnet);
+    box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.35);
+    color: $shade-0;
+    font: 3.3cqw/1.35 "Hanken Grotesk", sans-serif;
+    div,
+    p {
+        @include fnFlex(column, center, flex-start, 0);
+        margin: 0;
+        white-space: nowrap;
+    }
+    div {
+        align-items: center;
+        border-right: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    p {
+        padding-left: 3cqw;
+    }
+    strong {
+        font: 700 5.4cqw/1.1 Georgia, "Times New Roman", serif;
+        letter-spacing: -0.04em;
+    }
+    // En .container-fluid los span y small heredan otros tamaños.
+    span,
+    small {
+        color: inherit;
+        font: inherit;
+    }
+    small {
+        font-size: 2.9cqw;
+    }
+    b {
+        font-weight: 700;
+    }
+    &.is-bv {
+        grid-template-columns: auto 1fr;
+        aspect-ratio: 268 / 45;
+        padding: 0 5cqw;
+        // El contorno redondeado del imán de Bombavista.
+        position: relative;
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0.4cqw;
+            border: 1px solid $shade-0;
+            border-radius: 99px;
+        }
+        div {
+            align-items: flex-start;
+            border: none;
+        }
+        p {
+            align-items: flex-end;
+        }
+        strong {
+            font: 400 7cqw/1.1 "Hanken Grotesk", sans-serif;
+            letter-spacing: 0;
+        }
+        svg {
+            width: 8cqw;
+            fill: $shade-0;
+        }
+        b {
+            font-size: 6.6cqw;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+        small {
+            font-size: 2.8cqw;
+        }
+    }
+}
+
+.arte-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 84%;
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+    @include mobile {
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+    }
+}
+
+.arte-result {
+    display: block;
+    width: 100%;
+    aspect-ratio: 600 / 746;
+    border-radius: 1.6rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+}
+
+.arte-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+    }
+    li {
+        @include fnFlex(row, flex-start, center, 1.4rem);
+        color: $red-800;
+    }
+    span {
+        @include fnFont("Raleway-Bold", 1.6rem, none, $shade-700);
+    }
+    small {
+        @include fnFont("Raleway-Medium", 1.4rem, none, $shade-600);
+        display: block;
+    }
+}
+
+// Revisar antes de salir
+.arte-qa {
+    @include fnFlex(row, center, center, 8rem);
+    width: 100%;
+    @include tablet {
+        gap: 5rem;
+    }
+    @include mobile {
+        flex-direction: column;
+        gap: 4rem;
+    }
+    // Las marcas se colocan sobre la pieza; el archivo va por encima de ella.
+    &__piece {
+        position: relative;
+        flex: none;
+        width: 400px;
+        max-width: 100%;
+        margin: 44px 0 0;
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
+        }
+    }
+    &__file {
+        @include fnFlex(row, space-between, center, 8px);
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 0;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        padding: 0 44px;
+        span {
+            font: 13px/1.4 ui-monospace, Consolas, monospace;
+            color: $shade-700;
+        }
+    }
+    &__mark {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 3px solid $shade-0;
+        border-radius: 50%;
+        background-color: $shade-700;
+        color: $shade-0;
+        font-family: "Raleway-Bold", sans-serif;
+        font-size: 16px;
+        font-variant-numeric: lining-nums;
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        transition: all 0.2s ease-in-out;
+        // Área de toque más grande que el círculo.
+        &::after {
+            content: "";
+            position: absolute;
+            inset: -7px;
+        }
+        &:hover,
+        &.is-active {
+            background-color: $red-800;
+        }
+        &.is-active {
+            box-shadow: 0 0 0 6px rgba($red-800, 0.3);
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+    }
+    &__detail {
+        @include fnFlex(column, center, stretch, 3rem);
+        flex: 1;
+        min-width: 0;
+        max-width: 64rem;
+        @include mobile {
+            width: 100%;
+            max-width: none;
+        }
+        > div {
+            @include arte-enter;
+            min-height: 30rem;
+            color: $red-800;
+            @include mobile {
+                min-height: 230px;
+            }
+        }
+        h3 {
+            @include fnFont("Raleway-Bold", 3.6rem, none, $shade-700);
+            margin: 1rem 0 2rem;
+        }
+        dl {
+            margin: 0;
+        }
+        dt {
+            @include fnFont("Raleway-Bold", 1.5rem, none, $red-800);
+        }
+        dd {
+            @include fnFont("Raleway-SemiBold", 2.2rem, none, $shade-700);
+            margin: 0.2rem 0 1.6rem;
+            font-variant-numeric: lining-nums;
+        }
+        ol {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 2.4rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        button {
+            @include fnFlex(row, flex-start, center, 1.2rem);
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+            width: 100%;
+            min-height: 44px;
+            padding: 0.8rem 0;
+            border: none;
+            border-top: 1px solid $shade-200;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            b {
+                @include fnFont("Raleway-Bold", 1.6rem, none, inherit);
+                min-width: 1em;
+                font-variant-numeric: lining-nums;
+            }
+            &:hover,
+            &.is-active {
+                color: $red-800;
+            }
+        }
+    }
+}
+
+.arte-others-title {
+    @include fnFont("Raleway-Bold", 2rem, none, $shade-700);
+    width: 100%;
+    margin: 0;
+}
+
+.arte-reviews {
+    @include fnFlex(column, center, stretch, 3rem);
+    width: 100%;
+    margin-top: 2rem;
+    .topito-big strong {
+        @include mobile {
+            font-size: clamp(40px, 12vw, 88px);
+        }
+    }
+    svg {
+        display: block;
+        width: 100%;
+    }
+    path.is-red {
+        fill: $qa-red;
+    }
+    path.is-yellow {
+        fill: $qa-yellow;
+    }
+    path.is-green {
+        fill: $qa-green;
+    }
+    ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: 1.6rem;
+        }
+    }
+    li {
+        @include fnFlex(row, flex-start, center, 1.5rem);
+        strong {
+            @include fnFont("Raleway-Bold", 4.8rem, none, $shade-700);
+            font-variant-numeric: lining-nums;
+            line-height: 1;
+        }
+        &::before {
+            content: "";
+            flex: none;
+            width: 1.8rem;
+            height: 1.8rem;
+            border-radius: 50%;
+        }
+        &.is-red::before {
+            background-color: $qa-red;
+        }
+        &.is-yellow::before {
+            background-color: $qa-yellow;
+        }
+        &.is-green::before {
+            background-color: $qa-green;
+        }
+        span {
+            @include fnFont("Raleway-SemiBold", 1.6rem, none, $shade-600);
+        }
+    }
+}
+
+// El resultado
+.arte-clocks {
+    @include fnFlex(row, center, center, 6rem);
+    width: 100%;
+    > img {
+        width: 5rem;
+        transform: rotate(45deg);
+    }
+    @include mobile {
+        flex-direction: column;
+        gap: 3rem;
+        > img {
+            transform: rotate(135deg);
+        }
+    }
+}
+
+.arte-clock {
+    @include fnFlex(column, center, center, 1.6rem);
+    color: $shade-500;
+    &.is-now {
+        color: $red-800;
+    }
+    svg {
+        width: 26rem;
+        @include mobile {
+            width: 200px;
+        }
+        line {
+            stroke: $shade-700;
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+    }
+    &__face {
+        fill: none;
+        stroke: $shade-700;
+        stroke-width: 5;
+    }
+    &__fill {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 80;
+    }
+    & &__hand {
+        stroke-width: 6;
+    }
+    &__pin {
+        fill: $shade-700;
+    }
+    strong {
+        @include fnFont("Raleway-Bold", 9rem, none, currentColor);
+        font-variant-numeric: lining-nums;
+        line-height: 1;
+        @include mobile {
+            font-size: 56px;
+        }
+    }
+    span {
+        @include fnFont("Raleway-SemiBold", 1.8rem, none, $shade-700);
+    }
+}

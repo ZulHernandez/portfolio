@@ -603,6 +603,305 @@
       "cta": "See the IO case study"
     }
   },
+  "arte": {
+    "summary": {
+      "title": "Art and automation",
+      "dateRange": "Nov 2025 - Present",
+      "description": "A series of improvements to the marketing art process at Ben & Frank and Bombavista. I automated requests, put together a self-service library, built Figma plugins and added an automatic quality review.",
+      "role": [
+        "Product Design Chapter Lead",
+        "Process design and tool development"
+      ],
+      "sector": "DesignOps, automation, marketing, applied AI",
+      "team": "Me, for the art, marketing and visual merchandising teams"
+    },
+    "anchors": {
+      "context": {
+        "id": "context",
+        "label": "Context"
+      },
+      "ask": {
+        "id": "ask-well",
+        "label": "Ask well"
+      },
+      "library": {
+        "id": "help-yourself",
+        "label": "Help yourself"
+      },
+      "plugins": {
+        "id": "drop-the-repetitive",
+        "label": "Drop the repetitive"
+      },
+      "qa": {
+        "id": "check-before-it-ships",
+        "label": "Check before it ships"
+      },
+      "result": {
+        "id": "the-result",
+        "label": "The result"
+      }
+    },
+    "context": {
+      "title": "Context",
+      "intro": "An eyewear campaign is not one piece: it is ads, emails, social, screens and store material, for two brands and three countries. Each one starts with a request and ends in a delivery someone has to review.",
+      "campaign": {
+        "caption": "The holiday campaign on the web, for both brands and in two formats. Public banners from benandfrank.com and bombavista.mx.",
+        "alts": [
+          "Ben & Frank holiday banner for desktop: six frames on a blue table and a line in Spanish for those still without a gift",
+          "The same Ben & Frank banner for phones, with the frames on top and the text below",
+          "Bombavista holiday banner for desktop: five frames on a turquoise background and the line “La navidad se ve con bombavista”",
+          "The same Bombavista banner for phones, with the text on top and the frames below"
+        ]
+      },
+      "brands": {
+        "value": "2 brands",
+        "desc": "Ben & Frank and Bombavista"
+      },
+      "countries": {
+        "value": "3 countries",
+        "desc": "Mexico, Colombia and Chile"
+      },
+      "areas": {
+        "value": "7 areas",
+        "desc": "In every campaign: visual merch, strategy, ads, email, social, web and screens"
+      },
+      "turn": "In between there was a lot of work that wasn’t design: creating tasks, opening folders, repeating formats, hunting for mistakes. I set out to take that weight off the team, step by step.",
+      "participationIntro": "My work focused on four improvements:",
+      "goToAlt": "Go to {{title}}",
+      "bullets": [
+        {
+          "title": "1. Ask well.",
+          "description": "One request sets up the whole project."
+        },
+        {
+          "title": "2. Help yourself.",
+          "description": "Templates and elements ready for marketing and visual merchandising."
+        },
+        {
+          "title": "3. Drop the repetitive.",
+          "description": "Two Figma plugins for the most mechanical tasks."
+        },
+        {
+          "title": "4. Check before it ships.",
+          "description": "An automatic QA that reads every delivery."
+        }
+      ]
+    },
+    "ask": {
+      "title": "Ask well",
+      "body": "Everything starts with a single request: brand, country, campaign type and launch date. From there, the system creates the project in ClickUp, assigns tasks to seven areas, adds the deliverables that type of campaign needs and opens the folders in Drive.",
+      "formTitle": "One request",
+      "fields": [
+        {
+          "label": "Brand",
+          "value": "Ben & Frank"
+        },
+        {
+          "label": "Country",
+          "value": "Mexico"
+        },
+        {
+          "label": "Campaign",
+          "value": "Launch"
+        },
+        {
+          "label": "Goes live",
+          "value": "February 28"
+        }
+      ],
+      "areas": [
+        "Visual merch",
+        "Strategy",
+        "Ads",
+        "Email",
+        "Social",
+        "Web",
+        "Screens"
+      ],
+      "legendTasks": "Tasks and deliverables in ClickUp",
+      "legendFolder": "Folder in Drive",
+      "datesIntro": "Dates work themselves out too, counting back from launch:",
+      "dates": [
+        "Store material for print",
+        "Social copy",
+        "Strategy",
+        "Ads, email, web and screens",
+        "Review meeting",
+        "Launch"
+      ],
+      "datesUnit": "Days before launch by which each thing must be ready.",
+      "status": "I also sorted out the statuses, so every request says where it stands without anyone having to ask."
+    },
+    "library": {
+      "title": "Help yourself",
+      "body": "Not every request needs a designer. I put together a Figma library of templates and brand elements that marketing and visual merchandising can use on their own.",
+      "tabsLabel": "Template type",
+      "groups": {
+        "campaigns": {
+          "label": "Campaigns",
+          "description": "Ads in every format, store openings and discounts",
+          "alt": "The same discount ad as a story, a feed post and a square"
+        },
+        "email": {
+          "label": "Email",
+          "description": "Newsletters and transactional",
+          "alt": "Four newsletter templates with the photo area marked"
+        },
+        "web": {
+          "label": "Web",
+          "description": "Banners and popups",
+          "alt": "Banner templates for desktop and mobile"
+        },
+        "store": {
+          "label": "Store",
+          "description": "Price magnets, canvas holders, opening hours and QR codes",
+          "alt": "Templates for a price canvas holder and an opening hours sign"
+        },
+        "support": {
+          "label": "Support",
+          "description": "Infographics and format guides",
+          "alt": "Display guide templates for both brands’ stores"
+        }
+      },
+      "note": "Real templates from the library. The grey squares mark where the photo goes."
+    },
+    "plugins": {
+      "title": "Drop the repetitive",
+      "magnets": {
+        "title": "Magnet maker",
+        "body": "Every pair of glasses in store has a magnet with its model and price, and it changes by brand and country. The plugin reads the price sheet, generates the magnets, lays them out on A4 sheets and delivers a print-ready PDF. If it finds a zero price or a repeated model, it says so.",
+        "shotAlt": {
+          "bf": "Magnet maker plugin window with a Ben & Frank file and {{country}} selected: magnet preview, heights and A4 sheet measurements",
+          "bv": "Magnet maker plugin window with a Bombavista file: blue magnet preview and A4 sheet measurements"
+        },
+        "tabsLabel": "Brand or country",
+        "tabs": {
+          "mx": "Mexico",
+          "co": "Colombia",
+          "cl": "Chile",
+          "bv": "Bombavista"
+        },
+        "steps": {
+          "sheet": "Reads the price sheet",
+          "magnets": "Generates the magnets",
+          "print": "Builds the print-ready PDF"
+        },
+        "note": "Sample prices. A prescription is “graduación” in Mexico, “fórmula” in Colombia and “receta” in Chile."
+      },
+      "gif": {
+        "title": "FrameToGIF",
+        "body": "Turns Figma frames into GIF, WebP or video without leaving the file. It keeps the prototype’s transitions, works in batches and adjusts the weight to the limit you set.",
+        "framesAlt": "Six of the 16 frames of Ben & Frank’s Flip-On email: a man flips the sun lenses on his glasses up and down",
+        "shotAlt": "FrameToGIF window with the email preview: 16 frames in a 700 KB GIF, under the 1 MB limit",
+        "alt": "The Flip-On email, now animated: the man flips the sun lenses up and back down",
+        "steps": {
+          "frames": "Takes the email’s frames",
+          "plugin": "Animates them and adjusts the weight",
+          "result": "Delivers GIF, WebP or video"
+        },
+        "features": [
+          "Keeps the prototype’s transitions",
+          "Exports in batches",
+          "Fits the weight you ask for"
+        ]
+      }
+    },
+    "qa": {
+      "title": "Check before it ships",
+      "body": "Whoever delivers just pastes their Drive link in the task, as always. From there, the review runs on its own:",
+      "steps": [
+        {
+          "label": "Spots",
+          "description": "The delivery in the ClickUp comment"
+        },
+        {
+          "label": "Downloads",
+          "description": "The images and videos in the folder"
+        },
+        {
+          "label": "Measures",
+          "description": "Format, size, color, safe zones, contrast and file name"
+        },
+        {
+          "label": "Looks",
+          "description": "Claude reads the piece: spelling, models, each country’s words, typography and composition"
+        },
+        {
+          "label": "Replies",
+          "description": "In the same thread, with a traffic light, the exact action and the marked-up images"
+        },
+        {
+          "label": "Compares",
+          "description": "With the previous delivery: what was fixed and what is missing"
+        }
+      ],
+      "flagsTitle": "What it usually flags and what it protects",
+      "exampleLabel": "In this piece",
+      "protectsLabel": "What it protects",
+      "flags": [
+        {
+          "title": "Contrast and small text",
+          "example": "The white “Clip-on Molina” label on a light background",
+          "protects": "Reading it on a phone"
+        },
+        {
+          "title": "File name",
+          "example": "Missing platform, format or campaign",
+          "protects": "Finding each piece and sending it where it goes"
+        },
+        {
+          "title": "Composition",
+          "example": "The badge covers “Molina” in the headline",
+          "protects": "The product as the hero"
+        },
+        {
+          "title": "Format and color",
+          "example": "A digital piece in CMYK instead of RGB",
+          "protects": "Color that comes out as designed"
+        },
+        {
+          "title": "Each country’s words",
+          "example": "“Gafas” in a piece for Mexico, where people say “lentes”",
+          "protects": "Sounding local"
+        }
+      ],
+      "pieceAlt": "Ben & Frank piece with two clip-on frames on a blue background, the Spanish headline “Nuevas Gafas Maria y Molina” and an orange limited-time badge",
+      "pieceNote": "Sample piece, with mistakes on purpose.",
+      "othersTitle": "In other pieces it also checks",
+      "others": [
+        {
+          "title": "Safe zones",
+          "example": "Text under a story’s buttons"
+        },
+        {
+          "title": "Models",
+          "example": "A name that isn’t in the catalog"
+        },
+        {
+          "title": "Spelling and prices",
+          "example": "“Agata” for “Ágata”, “$1990” for “$1,990”"
+        }
+      ],
+      "value": "1 in 5",
+      "valueDesc": "came back red, with something to fix or confirm before publishing",
+      "dotsAlt": "485 reviews: 95 red, 282 yellow and 108 green",
+      "levels": {
+        "red": "red: mistakes that should not be published",
+        "yellow": "yellow: it suggests, and the art team decides",
+        "green": "green: ready to go"
+      },
+      "caution": "That is 485 piece reviews in its first six weeks. If the model can’t see something clearly, it doesn’t report it.",
+      "anecdote": "In one campaign, a misspelled “fotocromáticas” appeared in six pieces. In the next delivery it was gone from all of them."
+    },
+    "result": {
+      "title": "The result",
+      "body": "Less back and forth to make a request, fewer pieces from scratch and a second pair of eyes on every delivery.",
+      "chartTitle": "Marketing tasks closed on time",
+      "before": "Last quarter of 2025",
+      "now": "Last quarter of 2026",
+      "note": "Tasks with a due date in ClickUp, across all marketing areas, with one day of tolerance. The improvement coincides with this series of changes, but is not due to them alone."
+    }
+  },
   "glue": {
     "summary": {
       "title": "GLUE & DesignOps",
@@ -790,7 +1089,10 @@
       "serversLabel": "Servers (2 tools)",
       "plugins": {
         "projectSetter": {
-          "users": { "team": "The whole UX team", "count": "15 people" },
+          "users": {
+            "team": "The whole UX team",
+            "count": "15 people"
+          },
           "title": [
             "PROJECT",
             "SETTER"
@@ -812,7 +1114,10 @@
           ]
         },
         "plpFiller": {
-          "users": { "team": "Search and Browse team", "count": "4 people" },
+          "users": {
+            "team": "Search and Browse team",
+            "count": "4 people"
+          },
           "title": [
             "PLP",
             "FILLER"
@@ -829,7 +1134,10 @@
           ]
         },
         "frameReferencer": {
-          "users": { "team": "Internal tools team", "count": "4 to 5 people" },
+          "users": {
+            "team": "Internal tools team",
+            "count": "4 to 5 people"
+          },
           "title": [
             "FRAME",
             "REFERENCER"
@@ -1818,6 +2126,10 @@
       "title": "Topito Writer, the brand on everyone's lips | Case Study",
       "description": "AI copy assistant that writes in the voice of Ben & Frank and Bombavista from Slack, Figma and Google Workspace."
     },
+    "arte": {
+      "title": "Art and automation | Case Study",
+      "description": "How I automated requests, templates, repetitive tasks and quality control for marketing art at Ben & Frank and Bombavista."
+    },
     "glue": {
       "title": "GLUE & DesignOps | Case Study",
       "description": "As part of the ongoing evolution of the design system at Liverpool, we integrated task automation tools, adopted Figma variables, and optimized system auditing and management."
@@ -2022,8 +2334,14 @@
         "desc": "When I joined, flows like Login, simple N2 registration, profiler, and account funding already existed"
       },
       "highlights": {
-        "signups": { "value": "1,400", "desc": "sign-ups in its first weekend" },
-        "funded": { "value": "40%", "desc": "of accounts funded in its first quarter" }
+        "signups": {
+          "value": "1,400",
+          "desc": "sign-ups in its first weekend"
+        },
+        "funded": {
+          "value": "40%",
+          "desc": "of accounts funded in its first quarter"
+        }
       },
       "flowsToAdd": {
         "value": "8 flows to add",
