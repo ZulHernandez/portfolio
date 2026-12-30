@@ -1216,9 +1216,9 @@
         "id": "programacion",
         "label": "Programación"
       },
-      "future": {
-        "id": "futuros-pasos",
-        "label": "Otros medios y futuros pasos"
+      "colloquium": {
+        "id": "coloquio",
+        "label": "Coloquio"
       }
     },
     "context": {
@@ -1497,35 +1497,9 @@
         }
       }
     },
-    "future": {
-      "title": "Otros medios y futuros pasos",
-      "intro": "Aunque el sitio no llegó a producción, al representar una investigación científica universitaria, ha permeado otros canales desde los cuales se plantea dar seguimiento o se pretende desarrollar aún más su alcance. De esto ya se han dado algunos eventos y otros se encuentran en camino.",
-      "steps": {
-        "coloquio": {
-          "title": [
-            "Coloquio",
-            "Internacional"
-          ],
-          "tag": "1er y 2da edición",
-          "description": "Siendo expositor en las dos últimas ediciones del “Coloquio internacional de paisaje sonoro” organizadas por instituciones como la Universidad Autónoma Metropolitana, la Benemérita Universidad Autónoma de Puebla y otras universidades públicas."
-        },
-        "implementation": {
-          "title": [
-            "Implementación",
-            "en otras localidades"
-          ],
-          "tag": "amplificación",
-          "description": "Gracias a la exposición que ha tenido el proyecto dentro de eventos, coloquios y espacios internacionales, este proyecto se está planeando replicar en otros estados de la república y en otros países iberoamericanos."
-        },
-        "articles": {
-          "title": [
-            "Artículos",
-            "y patentes"
-          ],
-          "tag": "en proceso",
-          "description": "La Universidad Autónoma Metropolitana, en conjunto con diferentes instituciones gubernamentales y prensa científica, busca la aprobación de artículos relacionados con la investigación, más el registro del sitio y la metodología de obtención de datos como patente"
-        }
-      }
+    "colloquium": {
+      "title": "Coloquio internacional",
+      "body": "Fui ponente en la primera y la segunda edición del “Coloquio internacional de paisaje sonoro”, organizado por instituciones como la Universidad Autónoma Metropolitana, la Benemérita Universidad Autónoma de Puebla y otras universidades públicas."
     }
   },
   "movilidad": {

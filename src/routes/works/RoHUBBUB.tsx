@@ -11,7 +11,7 @@ import CoVisualizadores from "../../components/works/hubbub/CoVisualizadores";
 import CoInvest from "../../components/works/hubbub/CoInvest";
 import CoDesign from "../../components/works/hubbub/CoDesign";
 import CoProgra from "../../components/works/hubbub/CoProgra";
-import CoFuture from "../../components/works/hubbub/CoFuture";
+import CoColoquio from "../../components/works/hubbub/CoColoquio";
 import CoSeo from "../../components/general/CoSeo";
 
 import liverpool from "../../assets/imgs/works/companies/liverpool.svg";
@@ -51,7 +51,7 @@ const RoHUBBUB = () => {
 		{ text: t("hubbub.anchors.invest.label"), id: t("hubbub.anchors.invest.id") },
 		{ text: t("hubbub.anchors.design.label"), id: t("hubbub.anchors.design.id") },
 		{ text: t("hubbub.anchors.progra.label"), id: t("hubbub.anchors.progra.id") },
-		{ text: t("hubbub.anchors.future.label"), id: t("hubbub.anchors.future.id") },
+		{ text: t("hubbub.anchors.colloquium.label"), id: t("hubbub.anchors.colloquium.id") },
 	];
 
 	return (
@@ -104,7 +104,7 @@ const RoHUBBUB = () => {
 					/>
 				</center>
 				<CoProgra />
-				<CoFuture />
+				<CoColoquio />
 			</div>
 		</>
 	);

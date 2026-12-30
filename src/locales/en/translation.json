@@ -1216,9 +1216,9 @@
         "id": "programming",
         "label": "Programming"
       },
-      "future": {
-        "id": "future-steps",
-        "label": "Other media and future steps"
+      "colloquium": {
+        "id": "colloquium",
+        "label": "Colloquium"
       }
     },
     "context": {
@@ -1497,35 +1497,9 @@
         }
       }
     },
-    "future": {
-      "title": "Other media and future steps",
-      "intro": "Although the site never reached production, as it represents university scientific research, it has permeated other channels from which it is planned to follow up on or further develop its scope. Some events have already taken place and others are on the way.",
-      "steps": {
-        "coloquio": {
-          "title": [
-            "International",
-            "Colloquium"
-          ],
-          "tag": "1st and 2nd edition",
-          "description": "Being a speaker at the last two editions of the “International Colloquium on Soundscape” organized by institutions such as the Universidad Autónoma Metropolitana, the Benemérita Universidad Autónoma de Puebla, and other public universities."
-        },
-        "implementation": {
-          "title": [
-            "Implementation",
-            "in other locations"
-          ],
-          "tag": "amplification",
-          "description": "Thanks to the exposure that the project has had within international events, colloquiums and spaces, this project is being planned to be replicated in other states of the republic and in other Ibero-American countries."
-        },
-        "articles": {
-          "title": [
-            "Articles",
-            "and patents"
-          ],
-          "tag": "in process",
-          "description": "The Universidad Autónoma Metropolitana, in conjunction with various governmental institutions and scientific press, is seeking the approval of articles related to the research as well as the registration of the site and data collection methodology as a patent."
-        }
-      }
+    "colloquium": {
+      "title": "International colloquium",
+      "body": "I was a speaker at the first and second editions of the “International Colloquium on Soundscape”, organized by institutions such as the Universidad Autónoma Metropolitana, the Benemérita Universidad Autónoma de Puebla, and other public universities."
     }
   },
   "movilidad": {
