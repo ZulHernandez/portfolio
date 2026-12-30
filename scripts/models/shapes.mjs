@@ -87,5 +87,12 @@ export const createShapes = (place) => {
 		loft([end(from), end(to)], [color, color]);
 	};
 
-	return { pieces, loft, oval, box, rod };
+	/** Las piezas que agrega `build` forman una parte que se puede mover aparte. */
+	const part = (name, build) => {
+		const first = pieces.length;
+		build();
+		for (const piece of pieces.slice(first)) piece.part = name;
+	};
+
+	return { pieces, loft, oval, box, rod, part };
 };

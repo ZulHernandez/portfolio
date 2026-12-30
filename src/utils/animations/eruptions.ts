@@ -1,5 +1,6 @@
 import { MathUtils, TetrahedronGeometry, Vector3 } from "three";
 import type { CreateAnimation } from ".";
+import { createGesture } from "./gesture";
 
 // Volcanes de Ío, la luna con más actividad volcánica del sistema solar. Casi sin
 // aire ni gravedad, lo que lanzan se abre como paraguas y cae despacio.
@@ -23,8 +24,6 @@ const FLIGHT_MS = 1000;
 const STAGGER_MS = 500;
 export const ERUPTION_MS = FLIGHT_MS + STAGGER_MS;
 const HALF_WAY_SPIN = 0.45;
-const REST_MS = { min: 3000, max: 5000 };
-export const HOVER_COOLDOWN_MS = 2500;
 
 // Amarillo claro al salir, naranja en lo alto y rojo oscuro al caer.
 const HEAT = [
@@ -43,8 +42,6 @@ export const createEruptions: CreateAnimation = ({ root, camera, addPart }) => {
 	});
 
 	let vent = VENTS[0];
-	let age = Infinity;
-	let wait = 1200;
 	const spot = new Vector3();
 	const eye = new Vector3();
 
@@ -55,13 +52,11 @@ export const createEruptions: CreateAnimation = ({ root, camera, addPart }) => {
 		return Math.abs(spot.dot(eye.copy(camera.position).normalize())) < 0.35;
 	};
 
-	const erupt = () => {
+	const start = () => {
 		const others = VENTS.filter((candidate) => candidate !== vent);
 		const visible = others.filter(onEdge);
 		const options = visible.length ? visible : onEdge(vent) ? [vent] : others;
 		vent = options[Math.floor(Math.random() * options.length)];
-		age = 0;
-		wait = MathUtils.randFloat(REST_MS.min, REST_MS.max);
 
 		const side = new Vector3(0, 1, 0).cross(vent).normalize();
 		const up = new Vector3().crossVectors(vent, side);
@@ -76,15 +71,13 @@ export const createEruptions: CreateAnimation = ({ root, camera, addPart }) => {
 			shard.size = MathUtils.randFloat(0.7, 1.2);
 			shard.turn = MathUtils.randFloatSpread(14);
 		});
+		return ERUPTION_MS;
 	};
 
-	return {
-		update: (elapsedMs) => {
-			age += elapsedMs;
-			if (age >= ERUPTION_MS) {
-				wait -= elapsedMs;
-				if (wait <= 0) erupt();
-			}
+	return createGesture({
+		rest: [2, 4],
+		start,
+		pose: (age) => {
 			for (const { mesh, tint, delay, height, out, size, turn } of shards) {
 				const t = (age - delay) / FLIGHT_MS;
 				mesh.visible = t > 0 && t < 1;
@@ -99,8 +92,5 @@ export const createEruptions: CreateAnimation = ({ root, camera, addPart }) => {
 				tint.lerpVectors(HEAT[step], HEAT[step + 1], heat - step);
 			}
 		},
-		onEnter: () => {
-			if (age >= HOVER_COOLDOWN_MS) erupt();
-		},
-	};
+	});
 };

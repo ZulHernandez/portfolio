@@ -5,6 +5,8 @@ export interface AnimationStage {
 	/** El modelo, que gira; lo que se le agrega gira con él. */
 	root: Object3D;
 	camera: Camera;
+	/** Parte móvil del modelo, por el nombre que le puso scripts/models. */
+	part: (name: string) => Object3D;
 	/** Agrega una pieza que brilla con luz propia; `tint` es su color (RGB de 0 a 1). */
 	addPart: (geometry: BufferGeometry) => { mesh: Mesh; tint: Vector3 };
 }

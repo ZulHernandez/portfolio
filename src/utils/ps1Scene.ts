@@ -432,6 +432,11 @@ export const createPs1Scene = async (
 	const animation = createAnimation?.({
 		root: gltf.scene,
 		camera,
+		part: (name) => {
+			const part = gltf.scene.getObjectByName(name);
+			if (!part) throw new Error(`Al modelo le falta la parte "${name}".`);
+			return part;
+		},
 		addPart: (geometry) => {
 			const tint = new Vector3(1, 1, 1);
 			const material = new ShaderMaterial({

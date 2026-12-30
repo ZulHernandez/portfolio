@@ -13,6 +13,9 @@
 // multiplica por el color de cada pieza. No hay que preparar nada en 3D Builder.
 // Si existe scripts/models/<nombre>.paint.mjs, ahí se dibujan detalles propios del
 // modelo (p. ej. el chip de ACTIVA).
+//
+// Las partes que se mueven (atributo "partnumber" del .3mf, o `partOf` en el
+// .paint.mjs) quedan cada una en su nodo, con ese nombre y su eje en `pivots`.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
@@ -53,7 +56,7 @@ const parseMatrix = (text) => (text ? text.trim().split(/\s+/).map(Number) : IDE
 const apply = (m, [x, y, z]) =>
 	[0, 1, 2].map((i) => x * m[i] + y * m[3 + i] + z * m[6 + i] + m[9 + i]);
 
-// { color, piece, corners } por triángulo; "piece" separa las piezas del modelo.
+// { color, piece, part, corners } por triángulo; "piece" separa las piezas del modelo.
 const triangles = [];
 let pieceCount = 0;
 
@@ -79,7 +82,7 @@ const addObject = (id, matrices) => {
 		const corners = ["v1", "v2", "v3"].map((attr) => vertices[num(triangle, attr)]);
 		const keys = corners.map((corner) => corner.map((n) => n.toFixed(4)).join());
 		if (new Set(keys).size < 3) continue; // triángulo sin área
-		triangles.push({ color, piece, corners });
+		triangles.push({ color, piece, part: object.getAttribute("partnumber") ?? "", corners });
 	}
 };
 
@@ -128,9 +131,28 @@ const texture = custom.image ? wrapImage() : bakeTexture(triangles, {
 	paint: custom.paint && (({ color, point }) => custom.paint({ color, point: toMillimeters(point) })),
 });
 
-// color -> { positions, uvs, indices, seen }
-const parts = new Map();
-for (const { color, corners, uvs } of triangles) {
+if (custom.partOf) {
+	const pieces = Map.groupBy(triangles, ({ piece }) => piece);
+	for (const [piece, list] of pieces) {
+		const name = custom.partOf(piece, list) ?? "";
+		for (const triangle of list) triangle.part = name;
+	}
+}
+// Eje de cada parte, de las medidas del modelo a las del .glb; sin eje, el origen.
+const pivotOf = (name) => {
+	const pivot = custom.pivots?.[name];
+	if (!pivot) return [0, 0, 0];
+	const [x, y, z] = custom.place(pivot).map((n, i) => (n - center[i]) * scale);
+	return [x, z, -y];
+};
+
+// Parte -> color -> { positions, uvs, indices, seen }; "" es lo que no se mueve.
+const nodes = new Map([["", new Map()]]);
+for (const { color, part: name, corners: placed, uvs } of triangles) {
+	if (!nodes.has(name)) nodes.set(name, new Map());
+	const parts = nodes.get(name);
+	const pivot = pivotOf(name);
+	const corners = placed.map((corner) => corner.map((n, i) => n - pivot[i]));
 	if (!parts.has(color)) parts.set(color, { positions: [], uvs: [], indices: [], seen: new Map() });
 	const part = parts.get(color);
 	corners.forEach((corner, i) => {
@@ -149,9 +171,9 @@ let offset = 0;
 const gltf = {
 	asset: { version: "2.0", generator: "3mf-to-glb.mjs" },
 	scene: 0,
-	scenes: [{ nodes: [0] }],
-	nodes: [{ mesh: 0 }],
-	meshes: [{ primitives: [] }],
+	scenes: [{ nodes: [] }],
+	nodes: [],
+	meshes: [],
 	materials: [],
 	accessors: [],
 	bufferViews: [],
@@ -178,7 +200,24 @@ const addAccessor = (array, target, accessor) =>
 	gltf.accessors.push({ bufferView: addBytes(Buffer.from(array.buffer), target), ...accessor }) - 1;
 const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 
-for (const [color, { positions: placed, uvs, indices }] of parts) {
+const materials = new Map();
+const addMaterial = (color) => {
+	if (!materials.has(color)) {
+		const rgb = [0, 2, 4].map((i) => toLinear(parseInt(color.slice(i, i + 2), 16) / 255));
+		gltf.materials.push({
+			name: color,
+			pbrMetallicRoughness: {
+				baseColorFactor: [...rgb, 1],
+				baseColorTexture: { index: 0 },
+				metallicFactor: 0,
+			},
+		});
+		materials.set(color, gltf.materials.length - 1);
+	}
+	return materials.get(color);
+};
+const addPrimitive = (color, { positions: placed, uvs, indices }) => {
+	if (placed.length > 65535) throw new Error("Demasiados vértices para un modelo low-poly.");
 	const [min, max] = bounds(placed);
 	const position = addAccessor(new Float32Array(placed.flat()), 34962, {
 		componentType: 5126,
@@ -198,21 +237,22 @@ for (const [color, { positions: placed, uvs, indices }] of parts) {
 		count: indices.length,
 		type: "SCALAR",
 	});
-	const rgb = [0, 2, 4].map((i) => toLinear(parseInt(color.slice(i, i + 2), 16) / 255));
-	gltf.materials.push({
-		name: color,
-		pbrMetallicRoughness: {
-			baseColorFactor: [...rgb, 1],
-			baseColorTexture: { index: 0 },
-			metallicFactor: 0,
-		},
-	});
-	gltf.meshes[0].primitives.push({
+	return {
 		attributes: { POSITION: position, TEXCOORD_0: uv },
 		indices: index,
-		material: gltf.materials.length - 1,
-	});
-	if (placed.length > 65535) throw new Error("Demasiados vértices para un modelo low-poly.");
+		material: addMaterial(color),
+	};
+};
+for (const [name, parts] of nodes) {
+	if (!parts.size) continue;
+	const primitives = [...parts].map(([color, part]) => addPrimitive(color, part));
+	gltf.nodes.push({ mesh: gltf.meshes.push({ primitives }) - 1 });
+	if (name) {
+		// La malla va dentro del nodo que se mueve, junto con las copias que le agrega
+		// el visor para el reflejo y la sombra.
+		gltf.nodes.push({ name, translation: pivotOf(name), children: [gltf.nodes.length - 1] });
+	}
+	gltf.scenes[0].nodes.push(gltf.nodes.length - 1);
 }
 
 gltf.images.push({ bufferView: addBytes(texture.png), mimeType: "image/png" });
@@ -235,7 +275,7 @@ head.writeUInt32LE(body.length + 12, 8);
 const output = input.replace(/\.3mf$/i, ".glb");
 writeFileSync(output, Buffer.concat([head, body]));
 console.log(
-	`${output}: ${triangleCount} triángulos, ${body.length + 12} bytes, colores ${[...parts.keys()].join(", ")}, textura ${custom.image ? texture.size : `${texture.size}x${texture.size}`}`
+	`${output}: ${triangleCount} triángulos, ${body.length + 12} bytes, colores ${[...materials.keys()].join(", ")}${nodes.size > 1 ? `, partes ${[...nodes.keys()].filter(Boolean).join(", ")}` : ""}, textura ${custom.image ? texture.size : `${texture.size}x${texture.size}`}`
 );
 if (triangleCount > MAX_TRIANGLES) {
 	console.warn(`Aviso: pasa de ${MAX_TRIANGLES} triángulos; simplifica el modelo para mantener el estilo PS1.`);

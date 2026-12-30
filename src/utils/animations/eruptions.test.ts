@@ -1,6 +1,7 @@
 import { BufferGeometry, Group, Mesh, PerspectiveCamera, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
-import { createEruptions, ERUPTION_MS, HOVER_COOLDOWN_MS, MAX_HEIGHT, SHARDS } from "./eruptions";
+import { createEruptions, ERUPTION_MS, MAX_HEIGHT, SHARDS } from "./eruptions";
+import { COOLDOWN_MS } from "./gesture";
 
 const FRAME_MS = 33;
 
@@ -11,6 +12,7 @@ const setup = () => {
 	const animation = createEruptions({
 		root: new Group(),
 		camera,
+		part: () => new Group(),
 		addPart: (geometry: BufferGeometry) => {
 			const mesh = new Mesh(geometry);
 			meshes.push(mesh);
@@ -57,10 +59,10 @@ describe("createEruptions", () => {
 		expect(flying().length).toBeGreaterThan(0);
 
 		animation.onEnter?.();
-		run(ERUPTION_MS - 600 + FRAME_MS);
+		run(ERUPTION_MS - 600);
 		expect(flying()).toHaveLength(0);
 
-		run(HOVER_COOLDOWN_MS - ERUPTION_MS);
+		run(COOLDOWN_MS);
 		animation.onEnter?.();
 		run(600);
 		expect(flying().length).toBeGreaterThan(0);
