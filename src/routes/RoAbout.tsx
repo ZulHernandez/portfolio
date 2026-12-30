@@ -243,41 +243,44 @@ const CoMusic = () => {
 					</div>
 				</div>
 			</div>
-			<div style={{ width: "100%" }}>
-				<span className="text-normal">
-					{t("about.music.recentlyListening")}
-					<br />
-					<br />
-					<br />
-				</span>
-				<div className="music-list" ref={musicListRef}>
-					{songs.map((song, index) => (
-						<CoCard
-							key={index}
-							cover={song.coverImage}
-							title={song.title}
-							author={song.artist}
-							url={song.url}
+			{/* Sin canciones (falta la clave, falló la petición o la lista está vacía) no hay bloque. */}
+			{songs.length > 0 && (
+				<div style={{ width: "100%" }}>
+					<span className="text-normal">
+						{t("about.music.recentlyListening")}
+						<br />
+						<br />
+						<br />
+					</span>
+					<div className="music-list" ref={musicListRef}>
+						{songs.map((song, index) => (
+							<CoCard
+								key={index}
+								cover={song.coverImage}
+								title={song.title}
+								author={song.artist}
+								url={song.url}
+							/>
+						))}
+					</div>
+					<div className="music-nav">
+						<CoBtn
+							type="secondary"
+							icon="block"
+							onClick={() => scrollMusic(-1)}
+							ariaLabel={t("about.carousel.prev")}
+							style={{ transform: "scale(0.5) rotate(180deg)" }}
 						/>
-					))}
+						<CoBtn
+							type="secondary"
+							icon="block"
+							onClick={() => scrollMusic(1)}
+							ariaLabel={t("about.carousel.next")}
+							style={{ transform: "scale(0.5)" }}
+						/>
+					</div>
 				</div>
-				<div className="music-nav">
-					<CoBtn
-						type="secondary"
-						icon="block"
-						onClick={() => scrollMusic(-1)}
-						ariaLabel={t("about.carousel.prev")}
-						style={{ transform: "scale(0.5) rotate(180deg)" }}
-					/>
-					<CoBtn
-						type="secondary"
-						icon="block"
-						onClick={() => scrollMusic(1)}
-						ariaLabel={t("about.carousel.next")}
-						style={{ transform: "scale(0.5)" }}
-					/>
-				</div>
-			</div>
+			)}
 		</div>
 	);
 };
