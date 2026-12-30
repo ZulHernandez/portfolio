@@ -5,25 +5,19 @@ import { resolveLang } from "../../utils/experienceData";
 
 import glass from "../../assets/imgs/about/salud/old-fashioned.svg";
 
-// Un trago real del catálogo, con los datos y el vaso del proyecto. Cada
-// ingrediente: color en ¡Salud! y mililitros, de arriba hacia abajo en el vaso.
-const DRINK = {
-	name: "mai tai",
-	calories: 271,
-	alcohol: 20.58,
-	ingredients: [
-		["#f7f6f4", 0.5], // solución salina
-		["#5a4a06", 0.5], // absenta
-		["#d8e5ec", 2.5], // crema de menta blanca
-		["#fbbc26", 7.5], // falernum
-		["#a73715", 7.5], // amaretto
-		["#ece5d7", 7.5], // jarabe de almendra
-		["#d1c665", 22.5], // jugo de limón
-		["#e87405", 15], // curaçao seco
-		["#ee9702", 30], // ron de piña
-		["#f09702", 30], // ron caribeño
-	] as [string, number][],
-};
+// Las capas de un mai tai del catálogo, de arriba hacia abajo: color y mililitros.
+const INGREDIENTS: [string, number][] = [
+	["#f7f6f4", 0.5],
+	["#5a4a06", 0.5],
+	["#d8e5ec", 2.5],
+	["#fbbc26", 7.5],
+	["#a73715", 7.5],
+	["#ece5d7", 7.5],
+	["#d1c665", 22.5],
+	["#e87405", 15],
+	["#ee9702", 30],
+	["#f09702", 30],
+];
 
 // Hueco del vaso old fashioned y qué parte de su altura se llena.
 const LIQUID = {
@@ -35,10 +29,10 @@ const LIQUID = {
 	fill: 0.875,
 };
 
-const total = DRINK.ingredients.reduce((sum, [, ml]) => sum + ml, 0);
+const total = INGREDIENTS.reduce((sum, [, ml]) => sum + ml, 0);
 const level = LIQUID.height * LIQUID.fill;
-const layers = DRINK.ingredients.map(([color, ml], index) => {
-	const above = DRINK.ingredients.slice(0, index).reduce((sum, [, prev]) => sum + prev, 0);
+const layers = INGREDIENTS.map(([color, ml], index) => {
+	const above = INGREDIENTS.slice(0, index).reduce((sum, [, prev]) => sum + prev, 0);
 	return {
 		color,
 		y: LIQUID.height - level + (above / total) * level,
@@ -47,15 +41,16 @@ const layers = DRINK.ingredients.map(([color, ml], index) => {
 	};
 });
 
-// Tarjeta con el estilo de las miniaturas de ¡Salud! (og-image.php en ese repo).
+// El arte sigue las miniaturas de ¡Salud! (og-image.php en ese repo): solo el
+// trago y el nombre. La descripción y el enlace van aparte, debajo.
 const CoSalud = () => {
 	const { t, i18n } = useTranslation();
 	const name = "¡Salud!";
 
 	return (
 		<article className="salud-card">
-			<div className="salud-card__drink" role="img" aria-label={t("about.projects.salud.imgAlt")}>
-				<svg viewBox="30 18 140 184">
+			<div className="salud-card__art">
+				<svg viewBox="30 18 140 184" role="img" aria-label={t("about.projects.salud.imgAlt")}>
 					<image href={glass} width="200" height="200" />
 					<clipPath id="salud-liquid">
 						<path d={LIQUID.path} />
@@ -66,27 +61,13 @@ const CoSalud = () => {
 						))}
 					</g>
 				</svg>
-				<div className="salud-card__swatches">
-					{DRINK.ingredients.map(([color], index) => (
-						<span key={index} style={{ backgroundColor: color }} />
-					))}
-				</div>
-			</div>
-			<div className="salud-card__body">
 				<h3>{name}</h3>
-				<p className="salud-card__name">{DRINK.name}</p>
-				<p className="salud-card__stats">
-					<span>
-						<b>{DRINK.calories}</b> kcal
-					</span>
-					<span>
-						<b>{DRINK.alcohol}%</b> alc./vol.
-					</span>
-				</p>
+			</div>
+			<div className="salud-card__foot">
 				<p className="text-normal">{t("about.projects.salud.text")}</p>
 				{/* El enlace cubre toda la tarjeta (ver .salud-card en _salud.scss). */}
 				<CoBtn
-					type="secondary"
+					type="primary"
 					text={t("about.projects.open", { name })}
 					link={`https://salud.zulhernandez.com/home/${resolveLang(i18n.language)}/lista`}
 					ariaLabel={t("about.projects.openAlt", { name })}

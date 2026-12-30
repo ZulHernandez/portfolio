@@ -1,183 +1,117 @@
 @use "variables" as *;
 @use "mixins" as *;
 
-// Tarjeta de ¡Salud! en Sobre mí, con el estilo de las miniaturas de ese proyecto:
-// papel con puntos, Outfit en minúsculas, rojo y círculos punteados.
+// Tarjeta de ¡Salud! en Sobre mí. El arte toma de las miniaturas de ese proyecto el
+// papel con puntos, la letra Outfit en minúsculas y el rojo.
 $salud-red: #ff3f3f;
-$salud-ink: #333333;
 
-@each $weight, $file in (400: "Regular", 600: "SemiBold", 700: "Bold", 900: "Black") {
-    @font-face {
-        font-display: swap;
-        font-family: "Outfit";
-        font-weight: $weight;
-        src: url(../assets/fonts/Outfit/Outfit-#{$file}.ttf);
-    }
+@font-face {
+    font-display: swap;
+    font-family: "Outfit";
+    font-weight: 900;
+    src: url(../assets/fonts/Outfit/Outfit-Black.ttf);
+}
+
+@mixin fnDots($size, $radius) {
+    background-image:
+        radial-gradient(circle, rgba(0, 0, 0, 0.12) $radius, transparent #{$radius + 0.4px}),
+        radial-gradient(circle, rgba(0, 0, 0, 0.12) $radius, transparent #{$radius + 0.4px});
+    background-size: $size $size;
+    background-position:
+        0 0,
+        calc($size / 2) calc($size / 2);
 }
 
 .salud-card {
-    @include fnFlex(row, flex-start, center, 6rem);
+    @include fnFlex(column, flex-start, stretch, 2.5rem);
+    @include fnCard();
+    @include fnMobileFull();
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
     box-sizing: border-box;
     width: 100%;
-    padding: 5rem 6rem;
-    border-radius: 2rem;
-    background-color: #fafafa;
-    box-shadow:
-        0 0 0 1px rgba($salud-ink, 0.08),
-        0 1rem 3rem rgba($salud-ink, 0.06);
-    transition: box-shadow 0.3s ease-in-out;
-    @include mobile {
-        flex-direction: column;
-        gap: 28px;
-        padding: 32px 20px 28px;
-    }
-    // Dos rejillas de puntos de 8px, desfasadas y giradas 15 grados.
-    &::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: -50%;
-        background-image:
-            radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px),
-            radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px);
-        background-size: 8px 8px;
-        background-position:
-            0 0,
-            4px 4px;
-        transform: rotate(15deg);
-        pointer-events: none;
-        // Más finos en celular, igual que en ¡Salud!
-        @include mobile {
-            background-image:
-                radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px),
-                radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px);
-            background-size: 6px 6px;
-            background-position:
-                0 0,
-                3px 3px;
-        }
-    }
     &:hover {
-        box-shadow:
-            0 0 0 1px rgba($salud-ink, 0.16),
-            0 1rem 4rem rgba($salud-ink, 0.14);
+        transform: none;
     }
     &:has(a:focus-visible) {
         outline: 0.3rem solid $red-800;
         outline-offset: 0.4rem;
     }
-    &__drink {
-        @include fnFlex(column, center, center, 3rem);
-        // Los puntos del papel se ven a través del vaso y del líquido.
-        mix-blend-mode: multiply;
-        flex: 0 0 30%;
+    &__art {
+        @include fnFlex(row, center, center, 7rem);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 5rem 4rem;
+        border-radius: 1rem;
+        background-color: #fafafa;
+        @include mobile {
+            flex-direction: column;
+            gap: 24px;
+            padding: 36px 16px 32px;
+        }
+        // Dos rejillas de puntos desfasadas y giradas 15 grados; más finas en
+        // celular, igual que en ¡Salud!
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -50%;
+            transform: rotate(15deg);
+            pointer-events: none;
+            @include fnDots(8px, 0.9px);
+            @include mobile {
+                @include fnDots(6px, 0.6px);
+            }
+        }
         svg {
-            width: 100%;
-            max-width: 26rem;
+            flex: none;
+            width: 27rem;
             height: auto;
+            // Los puntos del papel se ven a través del vaso y del líquido.
+            mix-blend-mode: multiply;
             transition: transform 0.3s ease-in-out;
             g {
                 mix-blend-mode: multiply;
             }
-        }
-        @include mobile {
-            flex: none;
-            gap: 20px;
-            svg {
-                width: 170px;
-                max-width: none;
+            @include mobile {
+                width: min(52vw, 260px);
             }
-        }
-    }
-    &:hover &__drink svg {
-        transform: scale(1.03);
-    }
-    // De cinco en cinco, como en ¡Salud!
-    &__swatches {
-        display: grid;
-        grid-template-columns: repeat(5, 28px);
-        gap: 14px;
-        span {
-            box-sizing: border-box;
-            height: 28px;
-            border: 3px dashed $salud-ink;
-            border-radius: 50%;
-        }
-    }
-    &__body {
-        @include fnFlex(column, center, flex-start, 0rem);
-        flex: 1;
-        min-width: 0;
-        @include mobile {
-            width: 100%;
-        }
-        h3,
-        .salud-card__name,
-        .salud-card__stats {
-            font-family: "Outfit", sans-serif;
-            text-transform: lowercase;
-            color: $salud-ink;
         }
         h3 {
-            width: 100%;
-            padding-bottom: 0.6rem;
-            border-bottom: 3px solid $salud-red;
-            font-size: 4.6rem;
+            padding-bottom: 0.12em;
+            border-bottom: 0.045em solid $salud-red;
+            font-family: "Outfit", sans-serif;
+            font-size: 12rem;
             font-weight: 900;
             line-height: 1.1;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
+            text-transform: lowercase;
             color: $salud-red;
             @include mobile {
-                font-size: 34px;
-                border-bottom-width: 2px;
+                font-size: min(17vw, 110px);
             }
         }
-        .text-normal {
-            margin: 2.4rem 0 2.6rem;
-            color: $salud-ink;
-            @include mobile {
-                margin: 18px 0 20px;
-            }
+    }
+    &:hover &__art svg {
+        transform: scale(1.03);
+    }
+    &__foot {
+        @include fnFlex(row, space-between, center, 5rem);
+        @include mobile {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
         }
         a {
+            flex: none;
             outline: none;
+            // Todo es enlace.
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 2rem;
+            }
         }
-    }
-    &__name {
-        margin-top: 0.6rem;
-        font-size: 10.4rem;
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: -0.045em;
-        @include mobile {
-            font-size: 76px;
-        }
-    }
-    &__stats {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: 3rem;
-        margin-top: 1rem;
-        font-size: 2.8rem;
-        line-height: 1.15;
-        white-space: nowrap;
-        b {
-            font-size: 1.85em;
-            font-weight: 600;
-        }
-        @include mobile {
-            column-gap: 16px;
-            margin-top: 8px;
-            font-size: min(4.3vw, 24px);
-        }
-    }
-    // Todo es enlace.
-    a::after {
-        content: "";
-        position: absolute;
-        inset: 0;
     }
 }

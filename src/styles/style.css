@@ -2524,205 +2524,139 @@ div:has(> .container-fluid:not(.grey):last-child) + .case-end::before {
 @font-face {
   font-display: swap;
   font-family: "Outfit";
-  font-weight: 400;
-  src: url(../assets/fonts/Outfit/Outfit-Regular.ttf);
-}
-@font-face {
-  font-display: swap;
-  font-family: "Outfit";
-  font-weight: 600;
-  src: url(../assets/fonts/Outfit/Outfit-SemiBold.ttf);
-}
-@font-face {
-  font-display: swap;
-  font-family: "Outfit";
-  font-weight: 700;
-  src: url(../assets/fonts/Outfit/Outfit-Bold.ttf);
-}
-@font-face {
-  font-display: swap;
-  font-family: "Outfit";
   font-weight: 900;
   src: url(../assets/fonts/Outfit/Outfit-Black.ttf);
 }
 .salud-card {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: flex-start;
-  align-items: center;
-  gap: 6rem;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 5rem 6rem;
+  align-items: stretch;
+  gap: 2.5rem;
+  background-color: #fff;
   border-radius: 2rem;
-  background-color: #fafafa;
-  box-shadow: 0 0 0 1px rgba(51, 51, 51, 0.08), 0 1rem 3rem rgba(51, 51, 51, 0.06);
-  transition: box-shadow 0.3s ease-in-out;
+  padding: 2.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.salud-card:hover {
+  box-shadow: 2rem 2rem 4rem #d2d2d2, -2rem -2rem 4rem #fff;
+  transform: scale(1.02);
 }
 @media (max-width: 860px) {
   .salud-card {
-    flex-direction: column;
-    gap: 28px;
-    padding: 32px 20px 28px;
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
-.salud-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -50%;
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px), radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px);
-  background-size: 8px 8px;
-  background-position: 0 0, 4px 4px;
-  transform: rotate(15deg);
-  pointer-events: none;
-}
-@media (max-width: 860px) {
-  .salud-card::before {
-    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px), radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px);
-    background-size: 6px 6px;
-    background-position: 0 0, 3px 3px;
-  }
+.salud-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
 }
 .salud-card:hover {
-  box-shadow: 0 0 0 1px rgba(51, 51, 51, 0.16), 0 1rem 4rem rgba(51, 51, 51, 0.14);
+  transform: none;
 }
 .salud-card:has(a:focus-visible) {
   outline: 0.3rem solid #ff2079;
   outline-offset: 0.4rem;
 }
-.salud-card__drink {
+.salud-card__art {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
-  mix-blend-mode: multiply;
-  flex: 0 0 30%;
+  gap: 7rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5rem 4rem;
+  border-radius: 1rem;
+  background-color: #fafafa;
 }
-.salud-card__drink svg {
-  width: 100%;
-  max-width: 26rem;
+@media (max-width: 860px) {
+  .salud-card__art {
+    flex-direction: column;
+    gap: 24px;
+    padding: 36px 16px 32px;
+  }
+}
+.salud-card__art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -50%;
+  transform: rotate(15deg);
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px), radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.9px, transparent 1.3px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+@media (max-width: 860px) {
+  .salud-card__art::before {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px), radial-gradient(circle, rgba(0, 0, 0, 0.12) 0.6px, transparent 1px);
+    background-size: 6px 6px;
+    background-position: 0 0, 3px 3px;
+  }
+}
+.salud-card__art svg {
+  flex: none;
+  width: 27rem;
   height: auto;
+  mix-blend-mode: multiply;
   transition: transform 0.3s ease-in-out;
 }
-.salud-card__drink svg g {
+.salud-card__art svg g {
   mix-blend-mode: multiply;
 }
 @media (max-width: 860px) {
-  .salud-card__drink {
-    flex: none;
-    gap: 20px;
-  }
-  .salud-card__drink svg {
-    width: 170px;
-    max-width: none;
+  .salud-card__art svg {
+    width: min(52vw, 260px);
   }
 }
-.salud-card:hover .salud-card__drink svg {
-  transform: scale(1.03);
-}
-.salud-card__swatches {
-  display: grid;
-  grid-template-columns: repeat(5, 28px);
-  gap: 14px;
-}
-.salud-card__swatches span {
-  box-sizing: border-box;
-  height: 28px;
-  border: 3px dashed #333333;
-  border-radius: 50%;
-}
-.salud-card__body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0rem;
-  flex: 1;
-  min-width: 0;
-}
-@media (max-width: 860px) {
-  .salud-card__body {
-    width: 100%;
-  }
-}
-.salud-card__body h3,
-.salud-card__body .salud-card__name,
-.salud-card__body .salud-card__stats {
+.salud-card__art h3 {
+  padding-bottom: 0.12em;
+  border-bottom: 0.045em solid #ff3f3f;
   font-family: "Outfit", sans-serif;
-  text-transform: lowercase;
-  color: #333333;
-}
-.salud-card__body h3 {
-  width: 100%;
-  padding-bottom: 0.6rem;
-  border-bottom: 3px solid #ff3f3f;
-  font-size: 4.6rem;
+  font-size: 12rem;
   font-weight: 900;
   line-height: 1.1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
   color: #ff3f3f;
 }
 @media (max-width: 860px) {
-  .salud-card__body h3 {
-    font-size: 34px;
-    border-bottom-width: 2px;
+  .salud-card__art h3 {
+    font-size: min(17vw, 110px);
   }
 }
-.salud-card__body .text-normal {
-  margin: 2.4rem 0 2.6rem;
-  color: #333333;
+.salud-card:hover .salud-card__art svg {
+  transform: scale(1.03);
+}
+.salud-card__foot {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5rem;
 }
 @media (max-width: 860px) {
-  .salud-card__body .text-normal {
-    margin: 18px 0 20px;
+  .salud-card__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 }
-.salud-card__body a {
+.salud-card__foot a {
+  flex: none;
   outline: none;
 }
-.salud-card__name {
-  margin-top: 0.6rem;
-  font-size: 10.4rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-@media (max-width: 860px) {
-  .salud-card__name {
-    font-size: 76px;
-  }
-}
-.salud-card__stats {
-  display: flex;
-  flex-wrap: wrap;
-  -moz-column-gap: 3rem;
-       column-gap: 3rem;
-  margin-top: 1rem;
-  font-size: 2.8rem;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-.salud-card__stats b {
-  font-size: 1.85em;
-  font-weight: 600;
-}
-@media (max-width: 860px) {
-  .salud-card__stats {
-    -moz-column-gap: 16px;
-         column-gap: 16px;
-    margin-top: 8px;
-    font-size: min(4.3vw, 24px);
-  }
-}
-.salud-card a::after {
+.salud-card__foot a::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: 2rem;
 }
 
 @font-face {
