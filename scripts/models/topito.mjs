@@ -14,7 +14,7 @@ import { createShapes } from "./shapes.mjs";
 import { write3mf } from "./write3mf.mjs";
 
 const OUTPUT = "src/assets/3d/TOPITO.3mf";
-const { pieces, loft, box, rod } = createShapes(place);
+const { pieces, loft, box, rod, part } = createShapes(place);
 
 // Perfil visto de lado, extruido a lo ancho.
 const extrude = (color, profile, z0, z1) =>
@@ -48,10 +48,12 @@ for (const side of [-1, 1]) {
 
 // Teclado.
 extrude(COLORS.deck, [[-45, 8], [-45, 12], [-9, 29], [-7, 8]], -40, 40);
-for (const { x, y, z } of KEYS) {
-	turned(COLORS.key, 6, [[y - 5, 3.4], [y, 4.8]], (up, a, b) => [x + a, up, z + b]);
-	dropFirstCap(6);
-}
+KEYS.forEach(({ x, y, z }, i) =>
+	part(`key${i}`, () => {
+		turned(COLORS.key, 6, [[y - 5, 3.4], [y, 4.8]], (up, a, b) => [x + a, up, z + b]);
+		dropFirstCap(6);
+	})
+);
 box(COLORS.key, [-46, -41.5], [10, 17], 24);
 
 // Canasta de tipos: medio abanico recargado en el frente del cuerpo.
@@ -73,24 +75,26 @@ for (const side of [-1, 1]) {
 	dropFirstCap(6);
 }
 
-// Carro, rodillo y perillas.
-box(COLORS.metal, [14, 38], [54, 59], 50);
-turned(COLORS.platen, 8, [[-49, 8], [49, 8]], (z, a, b) => [25 + a, 66 + b, z]);
-for (const side of [-1, 1]) {
-	turned(COLORS.deck, 6, [[side * 49, 6], [side * 56, 6]], (z, a, b) => [25 + a, 66 + b, z]);
-	dropFirstCap(6);
-}
+// Carro, con todo lo que se desliza junto: rodillo, perillas, hoja y palanca.
+part("carriage", () => {
+	box(COLORS.metal, [14, 38], [54, 59], 50);
+	turned(COLORS.platen, 8, [[-49, 8], [49, 8]], (z, a, b) => [25 + a, 66 + b, z]);
+	for (const side of [-1, 1]) {
+		turned(COLORS.deck, 6, [[side * 49, 6], [side * 56, 6]], (z, a, b) => [25 + a, 66 + b, z]);
+		dropFirstCap(6);
+	}
 
-// Hoja que sale del rodillo y se curva hacia atrás.
-const sheet = ([x, y]) => ({
-	color: COLORS.paper,
-	points: [[x, y, -30], [x, y, 30], [x + 0.8, y, 30], [x + 0.8, y, -30]],
+	// Hoja que sale del rodillo y se curva hacia atrás.
+	const sheet = ([x, y]) => ({
+		color: COLORS.paper,
+		points: [[x, y, -30], [x, y, 30], [x + 0.8, y, 30], [x + 0.8, y, -30]],
+	});
+	loft(SHEET.map(sheet), [COLORS.paper, COLORS.paper]);
+	rod(COLORS.metal, [16.5, 74, -44], [16.5, 74, 44], 0.9);
+
+	// Palanca de retorno, del lado izquierdo de quien escribe.
+	rod(COLORS.metal, [20, 60, -48], [2, 70, -58], 1.3);
+	rod(COLORS.metal, [3, 69.5, -57.5], [-12, 70, -58], 1.9);
 });
-loft(SHEET.map(sheet), [COLORS.paper, COLORS.paper]);
-rod(COLORS.metal, [16.5, 74, -44], [16.5, 74, 44], 0.9);
-
-// Palanca de retorno, del lado izquierdo de quien escribe.
-rod(COLORS.metal, [20, 60, -48], [2, 70, -58], 1.3);
-rod(COLORS.metal, [3, 69.5, -57.5], [-12, 70, -58], 1.9);
 
 write3mf(OUTPUT, Object.values(COLORS), pieces);

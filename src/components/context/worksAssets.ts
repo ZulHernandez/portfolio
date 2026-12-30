@@ -70,6 +70,7 @@ export const WORK_ASSETS: Record<string, WorkAssetEntry> = {
 			ambient: 0.66,
 			solid: true,
 			view: { spin: 0.95, tilt: 0.45 },
+			animation: "typing",
 		},
 		logos: [galileo],
 	},
