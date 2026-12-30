@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import useExperienceData from "../context/useExperienceData";
 import { COLLAB_LOGOS } from "../context/experienceAssets";
 import { formatDateRange, resolveLang } from "../../utils/experienceData";
+import { byStartDateDesc } from "../resume/resumeSheetData";
 
 // El nombre/logo/rol/fechas/bullets de cada colaboración vive en
 // public/data/experience.json (jobs con presence.collab === true), no aquí —
@@ -27,7 +28,7 @@ const CoColab = () => {
 	const { data } = useExperienceData();
 	const carrouselRef = useRef<HTMLDivElement>(null);
 
-	const colabs = (data?.jobs ?? []).filter((job) => job.presence.collab);
+	const colabs = (data?.jobs ?? []).filter((job) => job.presence.collab).sort(byStartDateDesc);
 
 	const scroll = (direction: 1 | -1) => {
 		carrouselRef.current?.scrollBy({ left: direction * SCROLL_AMOUNT, behavior: "smooth" });
